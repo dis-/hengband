@@ -1,0 +1,2099 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>憑依術師の移植案（仮仕様）: 試算の付録 · 変愚蛮怒 データ仕様</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-header">
+<div class="search-wrap"><input id="search" type="search" placeholder="ページ・モンスター名で検索 / search pages…" autocomplete="off" spellcheck="false"><div id="results" class="results"></div></div>
+</header>
+<div class="layout"><aside class="sidebar"><ul>
+<li><a href="index.html">🏠 ホーム / Home</a></li>
+</ul>
+<h3>📖 データ仕様 / Data Reference</h3>
+<ul>
+<li><a href="Races.html">🧬 種族 / Races</a></li>
+<li><a href="Classes.html">🧑‍🚀 職業 / Classes</a>
+<ul>
+<li><a href="Class-Magic.html">🎓 クラス別魔法 / Class Magic</a></li>
+</ul>
+</li>
+<li><a href="Personalities.html">🙂 性格 / Personalities</a></li>
+<li><a href="Monsters.html">👹 モンスター / Monsters</a>
+<ul>
+<li><a href="Monsters-by-Symbol.html">🔤 記号から / By symbol</a></li>
+<li><a href="Monsters-by-Name.html">🔎 名前で検索 / By name</a></li>
+<li><a href="Monster-Resistance.html">🛡️ 耐性表 / Resistance table</a></li>
+</ul>
+</li>
+<li><a href="Items.html">🗡️ アイテム / Items</a></li>
+<li><a href="Artifacts.html">💎 アーティファクト / Artifacts</a></li>
+<li><a href="Dungeons.html">🏰 ダンジョン / Dungeons</a></li>
+<li><a href="Quests.html">📜 クエスト / Quests</a></li>
+<li><a href="Terrain.html">🌲 地形 / Terrain</a></li>
+<li><a href="Spells.html">✨ 呪文 / Spells</a></li>
+<li><a href="Arena.html">🏟️ アリーナ（テルモラ闘技場） / Telmora Arena</a></li>
+<li><a href="GameModes.html">🎮 ゲームモード / Game Modes</a></li>
+<li><a href="GameOptions.html">⚙️ ゲームオプション / Game Options</a></li>
+<li><a href="Ironman.html">🛡️ 鉄人オプション / Ironman</a>
+<ul>
+<li><a href="Ironman-Shops.html">店を使用しない / Shops</a></li>
+<li><a href="Ironman-SmallestFloor.html">最小フロア / Smallest floor</a></li>
+<li><a href="Ironman-ForceArenaFloor.html">アリーナフロア強制 / Arena floor</a></li>
+<li><a href="Ironman-Rooms.html">常に特殊な部屋 / Unusual rooms</a></li>
+<li><a href="Nightmare.html">悪夢モード / Nightmare</a></li>
+<li><a href="Ironman-Downward.html">帰還・上り階段なし / Downward</a></li>
+</ul>
+</li>
+</ul>
+<h3><a href="Analysis.html">🔬 解析 / Analysis</a></h3>
+<ul>
+<li>⚔️ 戦闘 / Combat
+<ul>
+<li><a href="Analysis-MeleeWeapon.html">近接武器攻撃</a></li>
+<li><a href="Analysis-MartialArts.html">近接素手攻撃</a></li>
+<li><a href="Analysis-Shooting.html">射撃攻撃</a></li>
+<li><a href="Analysis-Critical.html">会心の一撃</a></li>
+<li><a href="Analysis-Blows.html">攻撃回数</a></li>
+<li><a href="Analysis-HitChance.html">命中率計算</a></li>
+<li><a href="Analysis-MagicAttribute.html">魔術属性攻撃</a></li>
+<li><a href="Analysis-ChaosEffect.html">カオス的効果</a></li>
+</ul>
+</li>
+<li>👹 モンスター / Monsters
+<ul>
+<li><a href="Analysis-MonsterGen.html">モンスター生成</a></li>
+<li><a href="Analysis-SpecialRooms.html">特殊部屋生成</a></li>
+<li><a href="Analysis-MonsterMelee.html">モンスターの近接攻撃</a></li>
+<li><a href="Analysis-MonsterSpells.html">モンスターの攻撃魔法</a></li>
+<li><a href="Analysis-MonsterFlags.html">モンスターフラグ</a></li>
+<li><a href="Analysis-MonsterAI.html">モンスターの行動決定</a></li>
+<li><a href="Analysis-MonsterDeath.html">モンスター死亡処理</a></li>
+<li><a href="Analysis-DrainCharge.html">敵打撃の充填魔力吸収処理</a></li>
+</ul>
+</li>
+<li>🧙 キャラクター / Character
+<ul>
+<li><a href="Analysis-Experience.html">経験値</a></li>
+<li><a href="Analysis-HitPoints.html">最大HP（ヒットポイント）</a></li>
+<li><a href="Analysis-StatMax.html">能力の最大値</a></li>
+<li><a href="Analysis-StatGain.html">能力が上昇時にどれだけ増えるか</a></li>
+<li><a href="Analysis-Skills.html">技能・熟練度</a></li>
+<li><a href="Analysis-Regen.html">自然回復</a></li>
+<li><a href="Analysis-Speed.html">加速内部値</a></li>
+<li><a href="Analysis-TimedEffects.html">一時的効果</a></li>
+<li><a href="Analysis-Stun.html">朦朧処理</a></li>
+<li><a href="Analysis-SavingThrow.html">魔法防御</a></li>
+<li><a href="Analysis-Mutation.html">突然変異</a></li>
+<li><a href="Analysis-Curse.html">呪い</a></li>
+<li><a href="Analysis-Android.html">アンドロイドのレベル</a></li>
+<li><a href="Analysis-Autoroller.html">オートローラー</a></li>
+<li><a href="Analysis-ChaosPatron.html">カオスパトロンからの報酬</a></li>
+<li><a href="Analysis-DarkRealmPenalty.html">暗黒領域の失敗ペナルティ</a></li>
+<li><a href="Analysis-ArmorManaPenalty.html">最大MPへの装備重量ペナルティ</a></li>
+<li><a href="Analysis-Riding.html">騎乗時処理</a></li>
+<li>🛡️ <a href="Resistances.html">プレイヤー耐性一覧 / Resistances</a></li>
+<li>🧬 <a href="Mutations.html">突然変異一覧 / Mutations</a>
+<ul>
+<li><a href="Mutations-Activatable.html">発動型</a> ・ <a href="Mutations-Random.html">ランダム発動型</a> ・ <a href="Mutations-Constant.html">常時型</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>🎒 アイテム / Items
+<ul>
+<li><a href="Analysis-ItemGeneration.html">アイテム生成（良品・優品・エゴ・アーティファクト）</a></li>
+<li><a href="Analysis-ItemLevel.html">アイテムレベルが決まるルール</a></li>
+<li><a href="Analysis-DeviceUse.html">魔法道具使用成功率</a></li>
+<li><a href="Analysis-EatMagic.html">魔力喰い</a></li>
+<li><a href="Analysis-WeaponRepair.html">折れた武器修復</a></li>
+<li><a href="Analysis-Recharge.html">魔力充填</a></li>
+</ul>
+</li>
+<li>⚙️ システム・その他 / System
+<ul>
+<li><a href="Score.html">スコアの算出方法 / Scoring</a></li>
+<li><a href="Analysis-FloorGeneration.html">フロア生成</a></li>
+<li><a href="Analysis-Store.html">店舗</a></li>
+<li><a href="Analysis-Rumor.html">噂</a></li>
+<li><a href="Analysis-Autopick.html">自動拾い</a></li>
+<li><a href="Analysis-Glass.html">ガラス地形</a></li>
+<li><a href="Analysis-AncientGrudge.html">太古の怨念</a></li>
+<li><a href="Analysis-WizardCommand.html">ウィザードコマンド</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-AttributeTypes.html">AttributeType 一覧</a></li>
+</ul>
+</li>
+<li>🛠️ 開発 / Development
+<ul>
+<li><a href="Analysis-BotJsonOutput.html">Bot向けJSON出力モード</a></li>
+<li><a href="Analysis-FixedQuestJsonc.html">固定クエストのJSONC移行</a></li>
+<li><a href="Analysis-ClassMagicAptitude.html">職業魔法の得意さの段階（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort.html">憑依術師の移植案（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort-Appendix.html">憑依術師の移植案（仮仕様）: 試算の付録</a></li>
+<li><a href="Development-Tests.html">テスト対象一覧 / Test targets</a></li>
+</ul>
+</li>
+</ul>
+</aside><main class="content"><h1>憑依術師の移植案（仮仕様）: 試算の付録</h1>
+<p><a href="Analysis.html">← 解析 / Analysis</a></p>
+<blockquote>
+<p>⚠️ <strong>仮仕様（検討中）</strong>。本家への提案前の設計案で、数値も含めて変わる可能性があります。実装はまだしていません。</p>
+</blockquote>
+<p><a href="Analysis-SnatcherPort.html">← 憑依術師の移植案（仮仕様）</a></p>
+<p>本文の設計案で数値を決める時に使った試算。変愚蛮怒の <code>lib/edit/MonraceDefinitions.jsonc</code> の全モンスターから、憑依できる種族を選んで計算した。章の番号（5.3、7 章、9 章など）は本文のもの。</p>
+<h2>付録 A. 身体のヒットダイスの分布</h2>
+<p><code>lib/edit/MonraceDefinitions.jsonc</code>（develop <code>4c4e4b104d</code>）の全 1419 種族に、採用した式（5.3。基本 5、還元率とシンボルの修正は移植元の半分）を当てた。数値は身体の分だけで、職業の分 2 は足していない。</p>
+<h3>A.1 憑依できる種族</h3>
+<p>1419 種族のうち、移植元の条件で憑依できるのは 930 種族（うちユニーク 282）。残り 489 種族の理由は次のとおり（重複あり）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>理由</th>
+<th>種族数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EMPTY_MIND</code></td>
+<td>217</td>
+</tr>
+<tr>
+<td>シンボル <code>j</code> <code>l</code> <code>s</code> <code>z</code> <code>G</code> <code>W</code></td>
+<td>167</td>
+</tr>
+<tr>
+<td>デーモン以外の <code>NONLIVING</code></td>
+<td>156</td>
+</tr>
+<tr>
+<td><code>WEIRD_MIND</code></td>
+<td>113</td>
+</tr>
+<tr>
+<td><code>QUANTUM</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td>ユニークかつ <code>QUESTOR</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GUARDIAN</code> フラグを持つ種族は、憑依できる 930 種族の中に 1 つも無い。</p>
+<h3>A.2 分布</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体のヒットダイス</th>
+<th>全体（930）</th>
+<th>非ユニーク（648）</th>
+<th>ユニーク（282）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 以下</td>
+<td>3（0.3%）</td>
+<td>3（0.5%）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5〜9</td>
+<td>244（26.2%）</td>
+<td>216（33.3%）</td>
+<td>28（9.9%）</td>
+</tr>
+<tr>
+<td>10〜14</td>
+<td>310（33.3%）</td>
+<td>247（38.1%）</td>
+<td>63（22.3%）</td>
+</tr>
+<tr>
+<td>15〜19</td>
+<td>219（23.5%）</td>
+<td>118（18.2%）</td>
+<td>101（35.8%）</td>
+</tr>
+<tr>
+<td>20〜24</td>
+<td>122（13.1%）</td>
+<td>43（6.6%）</td>
+<td>79（28.0%）</td>
+</tr>
+<tr>
+<td>25〜29</td>
+<td>30（3.2%）</td>
+<td>20（3.1%）</td>
+<td>10（3.5%）</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>2（0.2%）</td>
+<td>1（0.2%）</td>
+<td>1（0.4%）</td>
+</tr>
+<tr>
+<td>40 以上</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th></th>
+<th>最小</th>
+<th>中央</th>
+<th>90%</th>
+<th>95%</th>
+<th>99%</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体</td>
+<td>4</td>
+<td>13</td>
+<td>21</td>
+<td>23</td>
+<td>26</td>
+<td>33</td>
+</tr>
+<tr>
+<td>非ユニーク</td>
+<td>4</td>
+<td>12</td>
+<td>19</td>
+<td>22</td>
+<td>26</td>
+<td>33</td>
+</tr>
+<tr>
+<td>ユニーク</td>
+<td>5</td>
+<td>17</td>
+<td>23</td>
+<td>24</td>
+<td>27</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<h3>A.3 階層ごと</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>種族数</th>
+<th>中央</th>
+<th>90%</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜9</td>
+<td>149</td>
+<td>6</td>
+<td>9</td>
+<td>16</td>
+</tr>
+<tr>
+<td>10〜19</td>
+<td>130</td>
+<td>9</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr>
+<td>20〜29</td>
+<td>134</td>
+<td>12</td>
+<td>14</td>
+<td>17</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>154</td>
+<td>13</td>
+<td>16</td>
+<td>19</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>123</td>
+<td>16</td>
+<td>21</td>
+<td>23</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>153</td>
+<td>18</td>
+<td>23</td>
+<td>26</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>87</td>
+<td>22</td>
+<td>27</td>
+<td>33</td>
+</tr>
+</tbody>
+</table></div>
+<p>階層 0〜9 の最大 16 は『グレーター・ヘル=ビースト』（階層 1 なのに HP が大きいユニーク）。この身体のレベル上限は 11 なので、実害は小さい。</p>
+<h3>A.4 上位</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体のヒットダイス</th>
+<th>種族</th>
+<th>階層</th>
+<th>HP ダイス</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33</td>
+<td>パワー・ワイアーム</td>
+<td>90</td>
+<td>111d111</td>
+</tr>
+<tr>
+<td>30</td>
+<td>冥王『モルゴス』（ユニーク）</td>
+<td>100</td>
+<td>200d100</td>
+</tr>
+<tr>
+<td>28</td>
+<td>グレート・万色ワイアーム</td>
+<td>72</td>
+<td>100d70</td>
+</tr>
+<tr>
+<td>27</td>
+<td>リヴァイアサン</td>
+<td>76</td>
+<td>60d100</td>
+</tr>
+<tr>
+<td>27</td>
+<td>スカイ・ドレイク</td>
+<td>74</td>
+<td>60d100</td>
+</tr>
+<tr>
+<td>27</td>
+<td>幽体ワイアーム</td>
+<td>77</td>
+<td>60d100</td>
+</tr>
+<tr>
+<td>27</td>
+<td>地獄界ドラゴン『ティアマット』（ユニーク）</td>
+<td>80</td>
+<td>100d100</td>
+</tr>
+<tr>
+<td>27</td>
+<td>極楽界ドラゴン『バハムート』（ユニーク）</td>
+<td>86</td>
+<td>100d100</td>
+</tr>
+<tr>
+<td>27</td>
+<td>世界を喰らうもの『アルドゥイン』（ユニーク）</td>
+<td>73</td>
+<td>90d100</td>
+</tr>
+<tr>
+<td>26</td>
+<td>赤顎狼『カルハロス』（ユニーク）</td>
+<td>92</td>
+<td>75d200</td>
+</tr>
+<tr>
+<td>26</td>
+<td>鋼鉄ドラゴン</td>
+<td>55</td>
+<td>100d50</td>
+</tr>
+<tr>
+<td>26</td>
+<td>グレート・ヘル・ワイアーム</td>
+<td>66</td>
+<td>115d50</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>25 以上の 32 種族のうち 22 がドラゴン（<code>D</code>）。シンボルの修正 +5 が効いている。<code>D</code> は指輪・首・光源しか装備できないので、高い HP はその代償にあたる。</li>
+<li>冥王『モルゴス』は変愚蛮怒では <code>QUESTOR</code> ではないので、移植元の条件のままだと憑依できる。</li>
+<li>職業込みで 28 を超える身体は 9 種族、30 を超えるのは 2 種族（パワー・ワイアームの 35 と冥王『モルゴス』の 32）。</li>
+</ul>
+<p>下位はイーク（<code>y</code>、修正 −1）の 3 種族で、4。5 以下の身体は 39 種族あり、イークのほかに見習メイジ・見習プリーストなど序盤の人間（<code>p</code>）が入る。</p>
+<h3>A.5 シンボルごと（最大の高い順、上位と表に無いもの）</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>シンボル</th>
+<th>種族数</th>
+<th>中央</th>
+<th>最大</th>
+<th>表の修正（括弧の中は移植元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D</code></td>
+<td>69</td>
+<td>23</td>
+<td>33</td>
+<td>+5（+10）</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>33</td>
+<td>17</td>
+<td>30</td>
+<td>+2（+5）</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>29</td>
+<td>9</td>
+<td>26</td>
+<td>+1（+2）</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>33</td>
+<td>13</td>
+<td>25</td>
+<td>+1（+2）</td>
+</tr>
+<tr>
+<td><code>J</code></td>
+<td>13</td>
+<td>8</td>
+<td>25</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>38</td>
+<td>21</td>
+<td>25</td>
+<td>+2（+5）</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>37</td>
+<td>13</td>
+<td>24</td>
+<td>+1（+3）</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>9</td>
+<td>18</td>
+<td>24</td>
+<td>+4（+8）</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>12</td>
+<td>13</td>
+<td>24</td>
+<td>表に無い</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>9</td>
+<td>12</td>
+<td>23</td>
+<td>表に無い</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>3</td>
+<td>20</td>
+<td>22</td>
+<td>表に無い</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>15</td>
+<td>16</td>
+<td>22</td>
+<td>+1（+2）</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>167</td>
+<td>13</td>
+<td>22</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>表に無いシンボルで憑依できるのは、ほかに <code>&amp;</code> <code>#</code> <code>K</code> <code>Q</code> <code>m</code> <code>v</code> <code>c</code> <code>$</code> <code>F</code> <code>,</code> <code>I</code> <code>i</code> <code>N</code>（合わせて 44 種族）。壁（<code>#</code>）、硬貨（<code>$</code>）、キノコ（<code>,</code>）に化けたものも憑依できる。これらは光源しか装備できず、修正も付かない。</p>
+<h3>A.6 HP への換算</h3>
+<p>レベル 50、体力ランク 100%、耐久の修正を除いた基礎 HP（初期値 = 最大値 + 3 回、以後 49 回振る期待値）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>ヒットダイス（職業込み）</th>
+<th>基礎 HP</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>242</td>
+<td>最初の身体（見習戦士）。ただしレベル上限は 12</td>
+</tr>
+<tr>
+<td>10</td>
+<td>296</td>
+<td>比較: 人間のメイジ（種族 10 + 職業 0）</td>
+</tr>
+<tr>
+<td>19</td>
+<td>539</td>
+<td>比較: 人間の戦士（種族 10 + 職業 9）</td>
+</tr>
+<tr>
+<td>20</td>
+<td>566</td>
+<td>階層 50〜69 の身体の中央</td>
+</tr>
+<tr>
+<td>21</td>
+<td>593</td>
+<td>比較: 人間の狂戦士（10 + 11）。狂戦士はここにさらに倍率が掛かる</td>
+</tr>
+<tr>
+<td>25</td>
+<td>701</td>
+<td>階層 50〜69 の身体の 90%</td>
+</tr>
+<tr>
+<td>28</td>
+<td>782</td>
+<td>鋼鉄ドラゴン</td>
+</tr>
+<tr>
+<td>35</td>
+<td>971</td>
+<td>パワー・ワイアーム</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>終盤に普通に手に入る身体（階層 50〜69 の中央）で、基礎 HP は人間の戦士の約 1.05 倍。最上位のドラゴンで約 1.8 倍。耐久の修正を足した比は A.7 にある。</li>
+<li>ブレスの威力は現在 HP に比例する（火炎なら HP の 1/3）。HP が高い身体はブレスも強くなる。</li>
+</ul>
+<h3>A.7 数値を下げる前との比較</h3>
+<p>レベル 50、体力ランク 100%、耐久最大（耐久の修正 +600）での最大 HP。HP の行は、レベル 50 まで育つ身体（階層 40 以上の 363 種族）だけを数えた。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th></th>
+<th>移植元の数値</th>
+<th>採用した数値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ヒットダイス（職業込み、全 930 種族）最小 / 中央 / 90% / 最大</td>
+<td>9 / 20 / 33 / 53</td>
+<td>6 / 15 / 23 / 35</td>
+</tr>
+<tr>
+<td>HP 最小 / 10% / 中央 / 90% / 99% / 最大</td>
+<td>923 / 1193 / 1355 / 1625 / 1787 / 2057</td>
+<td>815 / 1031 / 1166 / 1328 / 1409 / 1571</td>
+</tr>
+<tr>
+<td>人間の戦士（1139）未満の身体</td>
+<td>10</td>
+<td>110</td>
+</tr>
+<tr>
+<td>人間のプリースト（950）未満の身体</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>人間のメイジ（896）未満の身体</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>比較の値は、人間のメイジ 896、プリースト 950、戦士 1139、狂戦士 2016。</p>
+<p>身体のレベル上限での HP を、同じレベルの人間の戦士と比べた割合（階層ごとの中央と最大）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>移植元の数値（中央 / 最大）</th>
+<th>採用した数値（中央 / 最大）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜9</td>
+<td>82% / 118%</td>
+<td>71% / 97%</td>
+</tr>
+<tr>
+<td>10〜19</td>
+<td>92% / 114%</td>
+<td>80% / 95%</td>
+</tr>
+<tr>
+<td>20〜29</td>
+<td>97% / 121%</td>
+<td>87% / 100%</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>104% / 128%</td>
+<td>90% / 104%</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>111% / 140%</td>
+<td>97% / 114%</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>118% / 152%</td>
+<td>102% / 121%</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>130% / 180%</td>
+<td>111% / 137%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>中央で見ると、階層 40 未満の身体は戦士を下回り、階層 50 以上で並ぶ。防具の枠が少ない身体ほどシンボルの修正で HP が高くなる形は残る。</li>
+<li>基本の値を 1 動かすと、レベル 50 の HP は 27 動く。</li>
+</ul>
+<h2>付録 B. 身体から得る速度の分布</h2>
+<p><strong>B.1〜B.4 は移植元の式（身体の加速 ÷ 2、0 方向へ切り捨て）での分布で、式を変える前の比較用。採用した式での分布は B.5。</strong> 対象は憑依できる 930 種族。</p>
+<h3>B.1 分布</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る速度</th>
+<th>全体（930）</th>
+<th>非ユニーク（648）</th>
+<th>ユニーク（282）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マイナス（−1〜−5）</td>
+<td>15（1.6%）</td>
+<td>13</td>
+<td>2</td>
+</tr>
+<tr>
+<td>0</td>
+<td>335（36.0%）</td>
+<td>289</td>
+<td>46</td>
+</tr>
+<tr>
+<td>+1〜+4</td>
+<td>92（9.9%）</td>
+<td>73</td>
+<td>19</td>
+</tr>
+<tr>
+<td>+5〜+9</td>
+<td>350（37.6%）</td>
+<td>231</td>
+<td>119</td>
+</tr>
+<tr>
+<td>+10〜+14</td>
+<td>122（13.1%）</td>
+<td>39</td>
+<td>83</td>
+</tr>
+<tr>
+<td>+15〜+19</td>
+<td>11（1.2%）</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>+20〜+24</td>
+<td>3（0.3%）</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>+25 以上</td>
+<td>2（0.2%）</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th></th>
+<th>最小</th>
+<th>中央</th>
+<th>90%</th>
+<th>95%</th>
+<th>99%</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体</td>
+<td>−5</td>
+<td>+5</td>
+<td>+10</td>
+<td>+10</td>
+<td>+15</td>
+<td>+30</td>
+</tr>
+<tr>
+<td>非ユニーク</td>
+<td>−5</td>
+<td>+2</td>
+<td>+7</td>
+<td>+10</td>
+<td>+10</td>
+<td>+25</td>
+</tr>
+<tr>
+<td>ユニーク</td>
+<td>−5</td>
+<td>+5</td>
+<td>+10</td>
+<td>+12</td>
+<td>+20</td>
+<td>+30</td>
+</tr>
+</tbody>
+</table></div>
+<h3>B.2 階層ごと</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>種族数</th>
+<th>中央</th>
+<th>90%</th>
+<th>最大</th>
+<th>非ユニークの最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜9</td>
+<td>149</td>
+<td>0</td>
+<td>+5</td>
+<td>+10</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>10〜19</td>
+<td>130</td>
+<td>0</td>
+<td>+5</td>
+<td>+10</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>20〜29</td>
+<td>134</td>
+<td>0</td>
+<td>+5</td>
+<td>+10</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>154</td>
+<td>+2</td>
+<td>+5</td>
+<td>+20</td>
+<td>+12</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>123</td>
+<td>+5</td>
+<td>+10</td>
+<td>+20</td>
+<td>+15</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>153</td>
+<td>+5</td>
+<td>+10</td>
+<td>+25</td>
+<td>+25</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>87</td>
+<td>+10</td>
+<td>+12</td>
+<td>+30</td>
+<td>+12</td>
+</tr>
+</tbody>
+</table></div>
+<p>序盤から +10 の身体がある（『スメアゴル』、巨大茶コウモリ）。ただし階層が低いのでレベル上限も低い。</p>
+<h3>B.3 +15 以上の身体（16 種族）</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る速度</th>
+<th>種族</th>
+<th>シンボル</th>
+<th>階層</th>
+<th>身体のヒットダイス</th>
+<th>装備</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+30</td>
+<td>せっかくだから『コンバット越前』（ユニーク）</td>
+<td><code>p</code></td>
+<td>85</td>
+<td>20</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>+25</td>
+<td>金のエンゼル</td>
+<td><code>A</code></td>
+<td>50</td>
+<td>20</td>
+<td>鎧・上着以外</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>『影のジャック』（ユニーク）</td>
+<td><code>p</code></td>
+<td>42</td>
+<td>22</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>『サンタクロース』（ユニーク）</td>
+<td><code>h</code></td>
+<td>57</td>
+<td>20</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>『ロレント』（ユニーク）</td>
+<td><code>p</code></td>
+<td>38</td>
+<td>17</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>+17</td>
+<td>&lt;コーン&gt;の渇血悪魔</td>
+<td><code>U</code></td>
+<td>55</td>
+<td>33</td>
+<td>鎧・上着以外</td>
+</tr>
+<tr>
+<td>+17</td>
+<td>大鷲王『ソロンドール』（ユニーク）</td>
+<td><code>B</code></td>
+<td>55</td>
+<td>24</td>
+<td>指輪・首</td>
+</tr>
+<tr>
+<td>+16</td>
+<td>風早彦『グワイヒア』（ユニーク）</td>
+<td><code>B</code></td>
+<td>40</td>
+<td>21</td>
+<td>指輪・首</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>冥王『モルゴス』（ユニーク）</td>
+<td><code>P</code></td>
+<td>100</td>
+<td>45</td>
+<td>武器・盾・弓・指輪・首・兜</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>地獄の王『メフィストフェレス』（ユニーク）</td>
+<td><code>U</code></td>
+<td>84</td>
+<td>32</td>
+<td>鎧・上着以外</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>風の帝王『パズズ』（ユニーク）</td>
+<td><code>B</code></td>
+<td>82</td>
+<td>27</td>
+<td>指輪・首</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>風に乗りて歩むもの『イタカ』（ユニーク）</td>
+<td><code>Y</code></td>
+<td>82</td>
+<td>27</td>
+<td>武器・盾・弓・指輪・首・兜</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>デス・モルド</td>
+<td><code>m</code></td>
+<td>47</td>
+<td>23</td>
+<td>光源だけ。動けない</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>疾翼『メネルドール』（ユニーク）</td>
+<td><code>B</code></td>
+<td>38</td>
+<td>20</td>
+<td>指輪・首</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>リンゴ嫌い『ブル・ゲイツ』（ユニーク）</td>
+<td><code>p</code></td>
+<td>52</td>
+<td>20</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>ゲイツの宿敵『スティーヴン・ジョーブツ』（ユニーク）</td>
+<td><code>p</code></td>
+<td>52</td>
+<td>20</td>
+<td>全部</td>
+</tr>
+</tbody>
+</table></div>
+<h3>B.4 読み取れること</h3>
+<ul>
+<li>99% の身体は +15 以下。+10 以上は 138 種族（14.8%）で、その大半（122）は +10〜+14。</li>
+<li><strong>問題になるのは「速くて、装備もほぼ全部使える」身体。</strong> 身体の速度は装備の速度に足されるので、指輪を着けられる身体なら、スピードの指輪の分がそのまま上に乗る。
+<ul>
+<li><strong>金のエンゼル</strong>（+25）は非ユニークで階層 50。レベル上限が 50 に届き、武器・盾・弓・指輪・兜・手・靴を使える。何度でも手に入る。</li>
+<li><strong>『コンバット越前』</strong>（+30）、<strong>『影のジャック』</strong>・<strong>『サンタクロース』</strong>（+20）は全部の枠を使える。『影のジャック』は階層 42 でレベル上限 50 に届く。</li>
+</ul>
+</li>
+<li>上限を +15 にすると、削られるのは B.3 の上から 8 種族だけで、残り 922 種族は変わらない。+20 にすると削られるのは 2 種族（『コンバット越前』と金のエンゼル）。</li>
+<li>遅い身体（マイナス）は 15 種族で、序盤のヘビとクリーピングコインが中心。</li>
+</ul>
+<h3>B.5 採用した式（加速 × 階層 ÷ 200）での分布</h3>
+<p>式は「身体の加速 × 身体の階層 ÷ 200」（0 方向へ切り捨て）。加速がマイナスの身体は移植元どおり「加速 ÷ 2」。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る速度</th>
+<th>移植元（半分）</th>
+<th>採用した式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マイナス（−1〜−5）</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>0</td>
+<td>335</td>
+<td>458（49.2%）</td>
+</tr>
+<tr>
+<td>+1〜+4</td>
+<td>92</td>
+<td>329（35.4%）</td>
+</tr>
+<tr>
+<td>+5〜+9</td>
+<td>350</td>
+<td>116（12.5%）</td>
+</tr>
+<tr>
+<td>+10〜+14</td>
+<td>122</td>
+<td>10（1.1%）</td>
+</tr>
+<tr>
+<td>+15〜+19</td>
+<td>11</td>
+<td>1</td>
+</tr>
+<tr>
+<td>+20 以上</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>中央／90%／95%／99%／最大</td>
+<td>+5／+10／+10／+15／+30</td>
+<td>0／+6／+8／+11／+25</td>
+</tr>
+</tbody>
+</table></div>
+<p>階層ごと（中央／90%／最大）:</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>移植元</th>
+<th>採用した式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜9</td>
+<td>0／+5／+10</td>
+<td>0／0／0</td>
+</tr>
+<tr>
+<td>10〜19</td>
+<td>0／+5／+10</td>
+<td>0／0／+1</td>
+</tr>
+<tr>
+<td>20〜29</td>
+<td>0／+5／+10</td>
+<td>0／+1／+2</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>+2／+5／+20</td>
+<td>0／+1／+7</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>+5／+10／+20</td>
+<td>+2／+4／+8</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>+5／+10／+25</td>
+<td>+3／+6／+12</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>+10／+12／+30</td>
+<td>+7／+10／+25</td>
+</tr>
+</tbody>
+</table></div>
+<p>+10 以上の身体（12 種族）:</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る速度</th>
+<th>移植元</th>
+<th>種族</th>
+<th>シンボル</th>
+<th>階層</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+25</td>
+<td>+30</td>
+<td>せっかくだから『コンバット越前』（ユニーク）</td>
+<td><code>p</code></td>
+<td>85</td>
+</tr>
+<tr>
+<td>+15</td>
+<td>+15</td>
+<td>冥王『モルゴス』（ユニーク）</td>
+<td><code>P</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+25</td>
+<td>金のエンゼル</td>
+<td><code>A</code></td>
+<td>50</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+15</td>
+<td>風の帝王『パズズ』（ユニーク）</td>
+<td><code>B</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+15</td>
+<td>風に乗りて歩むもの『イタカ』（ユニーク）</td>
+<td><code>Y</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+15</td>
+<td>地獄の王『メフィストフェレス』（ユニーク）</td>
+<td><code>U</code></td>
+<td>84</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+12</td>
+<td>『偉大なるクトゥルフ』（ユニーク）</td>
+<td><code>U</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>+12</td>
+<td>赤チォコヴォLv99</td>
+<td><code>B</code></td>
+<td>99</td>
+</tr>
+<tr>
+<td>+11</td>
+<td>+20</td>
+<td>『サンタクロース』（ユニーク）</td>
+<td><code>h</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td>+11</td>
+<td>+12</td>
+<td>赤顎狼『カルハロス』（ユニーク）</td>
+<td><code>C</code></td>
+<td>92</td>
+</tr>
+<tr>
+<td>+10</td>
+<td>+12</td>
+<td>狼『フェンリル』（ユニーク）</td>
+<td><code>C</code></td>
+<td>90</td>
+</tr>
+<tr>
+<td>+10</td>
+<td>+12</td>
+<td>時を統べる者『リチャード・ウォン』（ユニーク）</td>
+<td><code>p</code></td>
+<td>81</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>移植元の式から値が下がるのは 577 種族。下がり幅は 1〜2 が 167、3〜4 が 314、5〜9 が 89、10 以上が 7（プラスの加速を持つ身体だけの数）。</li>
+<li>非ユニークで手に入る最大は金のエンゼルと赤チォコヴォLv99 の +12。</li>
+<li>階層 29 以下の身体は最大でも +2、階層 39 以下でも最大 +7（『ロレント』）。移植元にあった「序盤から +10」の身体は無くなる。</li>
+<li>『コンバット越前』だけは +25 で残る。階層 85 で加速 +60 のため、この式では抑えられない。上限 +15 を併用すれば、削られるのはこの 1 種族だけ。</li>
+</ul>
+<h2>付録 C. 身体から得る AC の分布</h2>
+<p>移植元の式は「身体の AC ×（鎧・上着・兜・手・靴のうち装備できない枠の数）÷ 5」。全部の防具を着けられる身体には何も付かず、何も着けられない身体には身体の AC がそのまま付く。</p>
+<h3>C.1 装備できない防具の枠の数</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>装備できない枠</th>
+<th>種族数</th>
+<th>シンボル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0（何も付かない）</td>
+<td>354</td>
+<td><code>h</code> <code>k</code> <code>o</code> <code>p</code> <code>t</code> <code>u</code> <code>y</code> <code>L</code> <code>V</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td><code>n</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>54</td>
+<td><code>A</code> <code>U</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>86</td>
+<td><code>g</code> <code>O</code> <code>P</code> <code>T</code> <code>X</code> <code>Y</code></td>
+</tr>
+<tr>
+<td>5（身体の AC がそのまま付く）</td>
+<td>428</td>
+<td><code>b</code> <code>d</code> <code>f</code> <code>q</code> <code>r</code> <code>B</code> <code>C</code> <code>D</code> <code>H</code> <code>M</code> <code>R</code> <code>Z</code> と、表に無いシンボル</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C.2 分布</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る AC</th>
+<th>全体（930）</th>
+<th>非ユニーク（648）</th>
+<th>ユニーク（282）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>357（38.4%）</td>
+<td>225</td>
+<td>132</td>
+</tr>
+<tr>
+<td>1〜19</td>
+<td>63（6.8%）</td>
+<td>57</td>
+<td>6</td>
+</tr>
+<tr>
+<td>20〜39</td>
+<td>119（12.8%）</td>
+<td>100</td>
+<td>19</td>
+</tr>
+<tr>
+<td>40〜59</td>
+<td>96（10.3%）</td>
+<td>78</td>
+<td>18</td>
+</tr>
+<tr>
+<td>60〜79</td>
+<td>73（7.8%）</td>
+<td>59</td>
+<td>14</td>
+</tr>
+<tr>
+<td>80〜99</td>
+<td>70（7.5%）</td>
+<td>48</td>
+<td>22</td>
+</tr>
+<tr>
+<td>100〜149</td>
+<td>110（11.8%）</td>
+<td>58</td>
+<td>52</td>
+</tr>
+<tr>
+<td>150〜199</td>
+<td>36（3.9%）</td>
+<td>20</td>
+<td>16</td>
+</tr>
+<tr>
+<td>200 以上</td>
+<td>6（0.6%）</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th></th>
+<th>中央</th>
+<th>90%</th>
+<th>95%</th>
+<th>99%</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体</td>
+<td>27</td>
+<td>120</td>
+<td>140</td>
+<td>180</td>
+<td>220</td>
+</tr>
+<tr>
+<td>AC が付く身体だけ（573）</td>
+<td>60</td>
+<td>128</td>
+<td>150</td>
+<td>200</td>
+<td>220</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C.3 装備できない枠の数ごと</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>装備できない枠</th>
+<th>種族数</th>
+<th>身体の AC（中央／最大）</th>
+<th>得る AC（中央／90%／最大）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>354</td>
+<td>50 ／ 350</td>
+<td>0 ／ 0 ／ 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td>65 ／ 125</td>
+<td>13 ／ 25 ／ 25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>54</td>
+<td>100 ／ 230</td>
+<td>40 ／ 64 ／ 92</td>
+</tr>
+<tr>
+<td>4</td>
+<td>86</td>
+<td>70 ／ 177</td>
+<td>56 ／ 120 ／ 141</td>
+</tr>
+<tr>
+<td>5</td>
+<td>428</td>
+<td>70 ／ 220</td>
+<td>70 ／ 140 ／ 220</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C.4 階層ごと（AC が付く身体だけ）</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>種族数</th>
+<th>中央</th>
+<th>90%</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜9</td>
+<td>71</td>
+<td>15</td>
+<td>30</td>
+<td>41</td>
+</tr>
+<tr>
+<td>10〜19</td>
+<td>71</td>
+<td>30</td>
+<td>60</td>
+<td>80</td>
+</tr>
+<tr>
+<td>20〜29</td>
+<td>88</td>
+<td>50</td>
+<td>80</td>
+<td>100</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>98</td>
+<td>64</td>
+<td>100</td>
+<td>120</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>87</td>
+<td>88</td>
+<td>125</td>
+<td>220</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>96</td>
+<td>120</td>
+<td>155</td>
+<td>200</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>65</td>
+<td>100</td>
+<td>170</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C.5 上位</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>得る AC</th>
+<th>種族</th>
+<th>シンボル</th>
+<th>階層</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220</td>
+<td>『カルバノグの殺人兎』（ユニーク）</td>
+<td><code>r</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td>200</td>
+<td>猫の女神『バスト』（ユニーク）</td>
+<td><code>f</code></td>
+<td>62</td>
+</tr>
+<tr>
+<td>200</td>
+<td>スカイ・ドレイク</td>
+<td><code>D</code></td>
+<td>74</td>
+</tr>
+<tr>
+<td>200</td>
+<td>鋼鉄ドラゴン</td>
+<td><code>D</code></td>
+<td>55</td>
+</tr>
+<tr>
+<td>200</td>
+<td>幽体ワイアーム</td>
+<td><code>D</code></td>
+<td>77</td>
+</tr>
+<tr>
+<td>200</td>
+<td>『リュキアのキマイラ』（ユニーク）</td>
+<td><code>H</code></td>
+<td>65</td>
+</tr>
+<tr>
+<td>185</td>
+<td>『ゴヂラ』（ユニーク）</td>
+<td><code>R</code></td>
+<td>84</td>
+</tr>
+<tr>
+<td>185</td>
+<td>『タラスク』（ユニーク）</td>
+<td><code>R</code></td>
+<td>84</td>
+</tr>
+<tr>
+<td>180</td>
+<td>ベヒーモス</td>
+<td><code>H</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td>180</td>
+<td>リヴァイアサン</td>
+<td><code>D</code></td>
+<td>76</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C.6 読み取れること</h3>
+<ul>
+<li>得る AC は階層とともになだらかに上がり、終盤（階層 50 以上）で中央 100〜120、最大 200 前後。鎧・上着・兜・手・靴の 5 枠を失う代わりとして見れば、極端な値は無い。<strong>AC の式は移植元のままにし、上限も付けない（決定済み）。</strong></li>
+<li>全部の防具を着けられる身体（<code>p</code> <code>h</code> など 354 種族）には何も付かない。この中には身体の AC が 350 の『コンバット越前』もいるが、式の上では 0 になる。</li>
+<li>装備の表に無いシンボルの身体（96 種族。ヒットダイスの表には載っている <code>e</code> と <code>J</code> も、装備の表には無い）は「装備できない枠 5」として扱われ、身体の AC がそのまま付く。最大は <code>J</code>（ヘビ）と <code>S</code>（クモ）と <code>&amp;</code> の 160。</li>
+</ul>
+<h3>C.7 防具から得る AC との比較</h3>
+<p>式を変えないと決めた時の比較。基準は、手元の記録にあるレベル 44 の魔道具術師の装備（鎧 34、上着 24、兜 15、手 16、靴 26）。括弧の中は、鎧をアダマンタイト製プレート・メイル [40,+22] に替えた場合。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>失う枠</th>
+<th>シンボル</th>
+<th>防具の AC</th>
+<th>身体から得る AC（階層 50〜69 の中央 / 最大）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 枠全部</td>
+<td><code>D</code> <code>d</code> <code>H</code> <code>C</code> <code>R</code> など</td>
+<td>115（143）</td>
+<td>125 / 200</td>
+</tr>
+<tr>
+<td>兜以外の 4 枠</td>
+<td><code>g</code> <code>O</code> <code>P</code> <code>T</code> <code>X</code> <code>Y</code></td>
+<td>100（128）</td>
+<td>96 / 120</td>
+</tr>
+<tr>
+<td>鎧と上着の 2 枠</td>
+<td><code>A</code> <code>U</code></td>
+<td>58（86）</td>
+<td>60 / 92</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>中央では防具とほぼ釣り合う。150 以上になるのは 42 種族で、最大は『カルバノグの殺人兎』の 220。</li>
+<li>変愚蛮怒の打撃ダメージの軽減は AC 150 で頭打ち（6 割）になる。150 を超えた分は命中率にだけ効く。</li>
+<li>5 枠を失う身体は盾も持てないが、式は盾の分を数えていない。</li>
+<li>変愚蛮怒と移植元で、モンスターの AC は階層ごとの中央・90% がほぼ同じ。変愚蛮怒側で値が膨らんでいるわけではない。</li>
+<li>試した調整案は、還元率 3/4、還元率 1/2、上限 150、枠の重み（鎧 2・他 1）、階層 ÷ 100 を掛ける形。還元率を下げると中央が防具を下回り、階層を掛ける形は序盤の身体の AC がほぼ 0 になる。</li>
+<li>基準にした防具の AC は 1 キャラクター分だけで、戦士系の重装備の実測は取っていない。</li>
+</ul>
+<h2>付録 D. 素手の打撃の試算</h2>
+<p>身体の打撃で 1 ターンに与えるダメージを、憑依できる 930 種族について出した。武器を持てる身体は 502、持てない身体は 428。</p>
+<h3>D.1 前提</h3>
+<ul>
+<li>レベルは身体のレベル上限（階層 + 10、最大 50）。</li>
+<li>ダメージ修正は +20（腕力が最大で、指輪なし）、命中修正は +10。</li>
+<li>相手の AC は 120（階層 50〜69 のモンスターの中央に近い値）。命中率は変愚蛮怒の <code>hit_chance()</code> の式で出した。</li>
+<li>「表示上の合計」は全部の打撃が当たった時の合計、「期待値」は命中率を掛けた値。</li>
+<li>属性の打撃は、相手に耐性が無い前提。深層は耐性持ちが多いので、火炎や毒が中心の身体は実際にはこれより下がる。</li>
+<li>加速は入れていない。自爆する打撃は数えていない。</li>
+<li>指輪を使える身体は、指輪でダメージ修正や加速を足せる。この差は数に入れていない。</li>
+</ul>
+<h3>D.2 移植元のままと、決定した式の比較（武器を持てない身体）</h3>
+<p>期待値の「中央 / 上位 1 割 / 最大」。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体の階層</th>
+<th>種族数</th>
+<th>移植元のまま</th>
+<th>AC による軽減なし</th>
+<th>さらに命中 +レベル × 3</th>
+<th>さらにシンボル別の倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20〜29</td>
+<td>70</td>
+<td>23 / 39 / 124</td>
+<td>36 / 53 / 124</td>
+<td>48 / 69 / 159</td>
+<td>65 / 106 / 159</td>
+</tr>
+<tr>
+<td>30〜39</td>
+<td>63</td>
+<td>33 / 59 / 94</td>
+<td>56 / 75 / 94</td>
+<td>71 / 96 / 122</td>
+<td>102 / 170 / 262</td>
+</tr>
+<tr>
+<td>40〜49</td>
+<td>57</td>
+<td>57 / 93 / 150</td>
+<td>91 / 141 / 212</td>
+<td>115 / 168 / 278</td>
+<td>153 / 275 / 728</td>
+</tr>
+<tr>
+<td>50〜69</td>
+<td>78</td>
+<td>84 / 180 / 343</td>
+<td>137 / 240 / 379</td>
+<td>168 / 292 / 451</td>
+<td>255 / 452 / 874</td>
+</tr>
+<tr>
+<td>70 以上</td>
+<td>38</td>
+<td>94 / 211 / 649</td>
+<td>149 / 290 / 649</td>
+<td>191 / 364 / 788</td>
+<td>290 / 562 / 988</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>比べる相手: 手元の記録にあるレベル 44 の魔道具術師（★カタナ『斬鉄剣』を両手持ち、追加攻撃の指輪で 7 回攻撃）は、表示上 595、AC 120 の相手への期待値は約 470（命中率 79%）。</li>
+<li>移植元のままだと、武器を持てない身体の期待値は深層でも中央 84〜94 で、この武器持ちの 5 分の 1 ほどしかない。</li>
+<li>倍率を入れると、階層 40 以上の武器を持てない身体 173 種族の期待値は、中央 223、上位 1 割 442、最大 988。300 を超えるのは 40 種族、470 を超えるのは 15 種族。</li>
+</ul>
+<h3>D.3 装備の段階ごと・シンボルごと（階層 40 以上の身体の期待値）</h3>
+<p>装備の段階ごと。「中央 / 上位 1 割 / 最大」。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>使える装備の枠</th>
+<th>種族数（全体 / 階層 40 以上）</th>
+<th>倍率なし</th>
+<th>倍率あり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>武器を持てる（素手の時）</td>
+<td>502 / 190</td>
+<td>118 / 270 / 544</td>
+<td>118 / 270 / 544</td>
+</tr>
+<tr>
+<td>指輪 2 つと首</td>
+<td>269 / 117</td>
+<td>163 / 285 / 788</td>
+<td>220 / 365 / 788</td>
+</tr>
+<tr>
+<td>指輪か首だけ</td>
+<td>63 / 20</td>
+<td>131 / 229 / 374</td>
+<td>244 / 489 / 874</td>
+</tr>
+<tr>
+<td>光源だけ</td>
+<td>96 / 36</td>
+<td>110 / 249 / 364</td>
+<td>252 / 640 / 988</td>
+</tr>
+</tbody>
+</table></div>
+<p>シンボルごと。「中央 / 最大」。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>使える装備の枠</th>
+<th>シンボル</th>
+<th>倍率</th>
+<th>種族数（全体 / 階層 40 以上）</th>
+<th>倍率なし</th>
+<th>倍率あり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指輪 2 つと首</td>
+<td><code>C</code></td>
+<td>1</td>
+<td>29 / 8</td>
+<td>352 / 788</td>
+<td>352 / 788</td>
+</tr>
+<tr>
+<td></td>
+<td><code>D</code></td>
+<td>1.5</td>
+<td>69 / 62</td>
+<td>168 / 451</td>
+<td>224 / 650</td>
+</tr>
+<tr>
+<td></td>
+<td><code>d</code></td>
+<td>1.5</td>
+<td>39 / 1</td>
+<td>98 / 98</td>
+<td>120 / 120</td>
+</tr>
+<tr>
+<td></td>
+<td><code>B</code></td>
+<td>1.5</td>
+<td>33 / 14</td>
+<td>164 / 266</td>
+<td>226 / 372</td>
+</tr>
+<tr>
+<td></td>
+<td><code>H</code></td>
+<td>1.5</td>
+<td>37 / 17</td>
+<td>157 / 292</td>
+<td>209 / 411</td>
+</tr>
+<tr>
+<td></td>
+<td><code>f</code></td>
+<td>2</td>
+<td>16 / 4</td>
+<td>146 / 233</td>
+<td>239 / 413</td>
+</tr>
+<tr>
+<td></td>
+<td><code>r</code></td>
+<td>2</td>
+<td>23 / 3</td>
+<td>136 / 159</td>
+<td>218 / 264</td>
+</tr>
+<tr>
+<td></td>
+<td><code>Z</code></td>
+<td>2</td>
+<td>23 / 8</td>
+<td>85 / 109</td>
+<td>115 / 164</td>
+</tr>
+<tr>
+<td>指輪か首だけ</td>
+<td><code>q</code></td>
+<td>2.5</td>
+<td>23 / 6</td>
+<td>72 / 181</td>
+<td>119 / 372</td>
+</tr>
+<tr>
+<td></td>
+<td><code>M</code></td>
+<td>2.5</td>
+<td>9 / 4</td>
+<td>151 / 172</td>
+<td>296 / 348</td>
+</tr>
+<tr>
+<td></td>
+<td><code>R</code></td>
+<td>2.5</td>
+<td>25 / 10</td>
+<td>139 / 374</td>
+<td>265 / 874</td>
+</tr>
+<tr>
+<td>光源だけ</td>
+<td><code>e</code></td>
+<td>3</td>
+<td>15 / 7</td>
+<td>66 / 364</td>
+<td>120 / 988</td>
+</tr>
+<tr>
+<td></td>
+<td><code>J</code></td>
+<td>3</td>
+<td>13 / 1</td>
+<td>331 / 331</td>
+<td>913 / 913</td>
+</tr>
+<tr>
+<td></td>
+<td><code>#</code></td>
+<td>3</td>
+<td>8 / 4</td>
+<td>249 / 278</td>
+<td>640 / 728</td>
+</tr>
+<tr>
+<td></td>
+<td><code>w</code></td>
+<td>3</td>
+<td>12 / 5</td>
+<td>125 / 196</td>
+<td>270 / 562</td>
+</tr>
+<tr>
+<td></td>
+<td><code>S</code></td>
+<td>3</td>
+<td>9 / 4</td>
+<td>81 / 166</td>
+<td>138 / 393</td>
+</tr>
+<tr>
+<td></td>
+<td><code>E</code></td>
+<td>3</td>
+<td>3 / 2</td>
+<td>190 / 190</td>
+<td>463 / 463</td>
+</tr>
+<tr>
+<td></td>
+<td><code>m</code></td>
+<td>3</td>
+<td>2 / 2</td>
+<td>175 / 175</td>
+<td>419 / 419</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&amp;</code></td>
+<td>3</td>
+<td>3 / 3</td>
+<td>104 / 180</td>
+<td>259 / 433</td>
+</tr>
+<tr>
+<td></td>
+<td><code>$</code></td>
+<td>3</td>
+<td>12 / 2</td>
+<td>89 / 89</td>
+<td>161 / 161</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>b</code> と、光源だけのシンボルのうち階層 40 以上の身体が 1 種族以下の物（<code>c</code> <code>F</code> <code>I</code> <code>K</code> <code>N</code> <code>i</code> <code>v</code> <code>,</code>）、ダメージのある打撃を持たない <code>Q</code> は省いた。</li>
+<li><code>q</code> と <code>Z</code> は倍率を掛けても中央が 120 前後で、他のシンボルより低い。元のダイスが小さいためで、段階の中で揃えるためにそのままにした。</li>
+<li>種族数の少ないシンボルが多いので、シンボルごとの中央は目安として見る。</li>
+</ul>
+<h3>D.4 上位（倍率を入れた時の期待値）</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>期待値</th>
+<th>表示上の合計</th>
+<th>身体</th>
+<th>シンボル</th>
+<th>階層</th>
+<th>倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>988</td>
+<td>1520</td>
+<td>『シアエガ』（ユニーク）</td>
+<td><code>e</code></td>
+<td>80</td>
+<td>3</td>
+</tr>
+<tr>
+<td>913</td>
+<td>1344</td>
+<td>ミドガルドの大蛇『ヨルムンガンド』（ユニーク）</td>
+<td><code>J</code></td>
+<td>75</td>
+<td>3</td>
+</tr>
+<tr>
+<td>874</td>
+<td>1267</td>
+<td>双子のひわいなるもの『ツァール』（ユニーク）</td>
+<td><code>R</code></td>
+<td>55</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>788</td>
+<td>1160</td>
+<td>地獄の番犬『ケルベロス』（ユニーク）</td>
+<td><code>C</code></td>
+<td>94</td>
+<td>1</td>
+</tr>
+<tr>
+<td>728</td>
+<td>1088</td>
+<td>木の鬚『ファンゴルン』（ユニーク）</td>
+<td><code>#</code></td>
+<td>47</td>
+<td>3</td>
+</tr>
+<tr>
+<td>650</td>
+<td>942</td>
+<td>グレート・ヘル・ワイアーム</td>
+<td><code>D</code></td>
+<td>66</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>640</td>
+<td>956</td>
+<td>ナイアルラトホテップの化身『アフトゥ』（ユニーク）</td>
+<td><code>#</code></td>
+<td>56</td>
+<td>3</td>
+</tr>
+<tr>
+<td>614</td>
+<td>890</td>
+<td>グレート・バイル・ワイアーム / ストーム / アイス</td>
+<td><code>D</code></td>
+<td>64</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>562</td>
+<td>839</td>
+<td>甲鱗のワーム</td>
+<td><code>w</code></td>
+<td>88</td>
+<td>3</td>
+</tr>
+<tr>
+<td>544</td>
+<td>800</td>
+<td>バルログの長『ゴスモグ』（ユニーク。武器を持てる）</td>
+<td><code>U</code></td>
+<td>95</td>
+<td>1</td>
+</tr>
+<tr>
+<td>536</td>
+<td>800</td>
+<td>エント</td>
+<td><code>#</code></td>
+<td>46</td>
+<td>3</td>
+</tr>
+<tr>
+<td>526</td>
+<td>774</td>
+<td>赤顎狼『カルハロス』（ユニーク）</td>
+<td><code>C</code></td>
+<td>92</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>上位 3 つは光源だけか首だけの身体で、どれもユニーク。打撃は <code>HURT</code> 系だけなので、属性の耐性で下がることは無い。その代わり指輪を使えず、加速や耐性を装備で足せない。</li>
+<li>非ユニークで高いのは、グレート・ヘル・ワイアーム 650、グレート・ワイアーム 3 種 614、甲鱗のワーム 562、エント 536。エントは階層 46 で手に入る。</li>
+<li>『ケルベロス』は 4 回とも火炎、グレート・ワイアームは 4 回のうち 2 回が属性で、耐性のある相手には大きく下がる。</li>
+<li>主な身体の期待値: 鋼鉄ドラゴン 268、パワー・ワイアーム 314、スカイ・ドレイク 291、グレート・万色ワイアーム 229、ベヒーモス 209、『カルバノグの殺人兎』 264。</li>
+</ul>
+<h2>付録 E. 武器を持った時の打撃回数の試算</h2>
+<h3>E.1 計算の形</h3>
+<p>変愚蛮怒の <code>calc_num_blow()</code> は、職業ごとの「最大回数・基準の重さ・係数」と、腕力・器用・武器の重さから打撃回数を出す。腕力の指数は「腕力の表の値 × 係数 ÷ max(武器の重さ, 基準の重さ)」、器用の指数は器用の表の値で、この 2 つで表を引き、最大回数で頭打ちにする。</p>
+<p>移植元の憑依術師は「5 回・70・係数 40」。移植元の他の職業は、戦士 6・70・50、パラディン 5・70・45、魔法戦士 5・70・40、レンジャー 5・70・35、プリースト 5・100・30、メイジ 3・100・20。</p>
+<h3>E.2 設定ごとの打撃回数</h3>
+<p>腕力と器用が同じ値の時の打撃回数。武器の重さごとに「3 ポンド / 7 / 12 / 18 / 25 / 40」。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>設定</th>
+<th>18/50</th>
+<th>18/100</th>
+<th>18/150</th>
+<th>18/200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 回・70・係数 4（移植元の直訳。パラディン並み）</td>
+<td>3 / 3 / 3 / 2 / 2 / 1</td>
+<td>5 / 5 / 5 / 4 / 3 / 3</td>
+<td>5 / 5 / 5 / 5 / 5 / 4</td>
+<td>5 / 5 / 5 / 5 / 5 / 5</td>
+</tr>
+<tr>
+<td>5 回・70・係数 3（採用。5 回の身体）</td>
+<td>3 / 3 / 2 / 2 / 1 / 1</td>
+<td>5 / 5 / 4 / 4 / 3 / 2</td>
+<td>5 / 5 / 5 / 5 / 5 / 4</td>
+<td>5 / 5 / 5 / 5 / 5 / 4</td>
+</tr>
+<tr>
+<td>4 回・70・係数 3（採用。4 回の身体）</td>
+<td>3 / 3 / 2 / 2 / 1 / 1</td>
+<td>4 / 4 / 4 / 4 / 3 / 2</td>
+<td>4 / 4 / 4 / 4 / 4 / 4</td>
+<td>4 / 4 / 4 / 4 / 4 / 4</td>
+</tr>
+<tr>
+<td>5 回・100・係数 3（プリースト、魔道具術師）</td>
+<td>3 / 3 / 2 / 2 / 1 / 1</td>
+<td>4 / 4 / 4 / 4 / 3 / 2</td>
+<td>5 / 5 / 5 / 5 / 5 / 4</td>
+<td>5 / 5 / 5 / 5 / 5 / 4</td>
+</tr>
+<tr>
+<td>3 回・100・係数 2（メイジ、青魔道師）</td>
+<td>2 / 2 / 2 / 1 / 1 / 1</td>
+<td>3 / 3 / 3 / 3 / 2 / 2</td>
+<td>3 / 3 / 3 / 3 / 3 / 3</td>
+<td>3 / 3 / 3 / 3 / 3 / 3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>能力値が 18/150 に届けば、25 ポンドまでの武器はどの設定でも最大回数に張り付く。終盤の打撃回数は最大回数で決まる。</li>
+<li>係数と基準の重さの違いが出るのは、18/100 前後の中盤と、40 ポンド級の重い武器だけ。</li>
+<li>身体の腕力・器用の修正（巨人 <code>P</code> は腕力 +4・器用 −2、トロル <code>T</code> は腕力 +5・器用 −3 など）の差は、装備で能力値が +5 されると消え、どのシンボルも最大回数になる。</li>
+</ul>
+<h3>E.3 ダメージの目安</h3>
+<p>比べる相手は付録 D.2 と同じレベル 44 の魔道具術師（職業の打撃の技能は 48 + レベルごと 1.3 で、憑依術師の 42 + 1.3 とほぼ同じ）。1 回あたり表示上 85、AC 120 の相手への命中率 79%。同じ武器を持った時の 1 ターンの期待値は次のとおり。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>最大回数</th>
+<th>期待値</th>
+<th>追加攻撃の指輪（+2）を着けた時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 回</td>
+<td>約 336</td>
+<td>約 470</td>
+</tr>
+<tr>
+<td>4 回</td>
+<td>約 269</td>
+<td>約 403</td>
+</tr>
+<tr>
+<td>3 回</td>
+<td>約 201</td>
+<td>約 336</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>武器を持てない身体の素手は、中央が 220〜252、上位 1 割が 365〜640（付録 D.3）。4 回の身体は、良い武器を持って中央より少し上の位置になる。</li>
+<li>武器の熟練度（上限は熟練者で、命中修正 +10）は、比べる相手の命中修正の中に元々含まれる程度の差なので、別には入れていない。</li>
+</ul>
+<hr>
+<blockquote>
+<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/MonraceDefinitions.jsonc</code>, <code>src/combat/attack-accuracy.cpp</code>, <code>src/combat/attack-power-table.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
+生成 / Generated: 2026-12-05 23:45 UTC · hengband <code>e8c2e42724</code> · <code>tools/generate-wiki.mjs</code></p>
+</blockquote>
+</main></div>
+<script src="app.js"></script>
+</body></html>

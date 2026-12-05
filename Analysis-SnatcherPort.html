@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>憑依術師の移植案（仮仕様） · 変愚蛮怒 データ仕様</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-header">
+<div class="search-wrap"><input id="search" type="search" placeholder="ページ・モンスター名で検索 / search pages…" autocomplete="off" spellcheck="false"><div id="results" class="results"></div></div>
+</header>
+<div class="layout"><aside class="sidebar"><ul>
+<li><a href="index.html">🏠 ホーム / Home</a></li>
+</ul>
+<h3>📖 データ仕様 / Data Reference</h3>
+<ul>
+<li><a href="Races.html">🧬 種族 / Races</a></li>
+<li><a href="Classes.html">🧑‍🚀 職業 / Classes</a>
+<ul>
+<li><a href="Class-Magic.html">🎓 クラス別魔法 / Class Magic</a></li>
+</ul>
+</li>
+<li><a href="Personalities.html">🙂 性格 / Personalities</a></li>
+<li><a href="Monsters.html">👹 モンスター / Monsters</a>
+<ul>
+<li><a href="Monsters-by-Symbol.html">🔤 記号から / By symbol</a></li>
+<li><a href="Monsters-by-Name.html">🔎 名前で検索 / By name</a></li>
+<li><a href="Monster-Resistance.html">🛡️ 耐性表 / Resistance table</a></li>
+</ul>
+</li>
+<li><a href="Items.html">🗡️ アイテム / Items</a></li>
+<li><a href="Artifacts.html">💎 アーティファクト / Artifacts</a></li>
+<li><a href="Dungeons.html">🏰 ダンジョン / Dungeons</a></li>
+<li><a href="Quests.html">📜 クエスト / Quests</a></li>
+<li><a href="Terrain.html">🌲 地形 / Terrain</a></li>
+<li><a href="Spells.html">✨ 呪文 / Spells</a></li>
+<li><a href="Arena.html">🏟️ アリーナ（テルモラ闘技場） / Telmora Arena</a></li>
+<li><a href="GameModes.html">🎮 ゲームモード / Game Modes</a></li>
+<li><a href="GameOptions.html">⚙️ ゲームオプション / Game Options</a></li>
+<li><a href="Ironman.html">🛡️ 鉄人オプション / Ironman</a>
+<ul>
+<li><a href="Ironman-Shops.html">店を使用しない / Shops</a></li>
+<li><a href="Ironman-SmallestFloor.html">最小フロア / Smallest floor</a></li>
+<li><a href="Ironman-ForceArenaFloor.html">アリーナフロア強制 / Arena floor</a></li>
+<li><a href="Ironman-Rooms.html">常に特殊な部屋 / Unusual rooms</a></li>
+<li><a href="Nightmare.html">悪夢モード / Nightmare</a></li>
+<li><a href="Ironman-Downward.html">帰還・上り階段なし / Downward</a></li>
+</ul>
+</li>
+</ul>
+<h3><a href="Analysis.html">🔬 解析 / Analysis</a></h3>
+<ul>
+<li>⚔️ 戦闘 / Combat
+<ul>
+<li><a href="Analysis-MeleeWeapon.html">近接武器攻撃</a></li>
+<li><a href="Analysis-MartialArts.html">近接素手攻撃</a></li>
+<li><a href="Analysis-Shooting.html">射撃攻撃</a></li>
+<li><a href="Analysis-Critical.html">会心の一撃</a></li>
+<li><a href="Analysis-Blows.html">攻撃回数</a></li>
+<li><a href="Analysis-HitChance.html">命中率計算</a></li>
+<li><a href="Analysis-MagicAttribute.html">魔術属性攻撃</a></li>
+<li><a href="Analysis-ChaosEffect.html">カオス的効果</a></li>
+</ul>
+</li>
+<li>👹 モンスター / Monsters
+<ul>
+<li><a href="Analysis-MonsterGen.html">モンスター生成</a></li>
+<li><a href="Analysis-SpecialRooms.html">特殊部屋生成</a></li>
+<li><a href="Analysis-MonsterMelee.html">モンスターの近接攻撃</a></li>
+<li><a href="Analysis-MonsterSpells.html">モンスターの攻撃魔法</a></li>
+<li><a href="Analysis-MonsterFlags.html">モンスターフラグ</a></li>
+<li><a href="Analysis-MonsterAI.html">モンスターの行動決定</a></li>
+<li><a href="Analysis-MonsterDeath.html">モンスター死亡処理</a></li>
+<li><a href="Analysis-DrainCharge.html">敵打撃の充填魔力吸収処理</a></li>
+</ul>
+</li>
+<li>🧙 キャラクター / Character
+<ul>
+<li><a href="Analysis-Experience.html">経験値</a></li>
+<li><a href="Analysis-HitPoints.html">最大HP（ヒットポイント）</a></li>
+<li><a href="Analysis-StatMax.html">能力の最大値</a></li>
+<li><a href="Analysis-StatGain.html">能力が上昇時にどれだけ増えるか</a></li>
+<li><a href="Analysis-Skills.html">技能・熟練度</a></li>
+<li><a href="Analysis-Regen.html">自然回復</a></li>
+<li><a href="Analysis-Speed.html">加速内部値</a></li>
+<li><a href="Analysis-TimedEffects.html">一時的効果</a></li>
+<li><a href="Analysis-Stun.html">朦朧処理</a></li>
+<li><a href="Analysis-SavingThrow.html">魔法防御</a></li>
+<li><a href="Analysis-Mutation.html">突然変異</a></li>
+<li><a href="Analysis-Curse.html">呪い</a></li>
+<li><a href="Analysis-Android.html">アンドロイドのレベル</a></li>
+<li><a href="Analysis-Autoroller.html">オートローラー</a></li>
+<li><a href="Analysis-ChaosPatron.html">カオスパトロンからの報酬</a></li>
+<li><a href="Analysis-DarkRealmPenalty.html">暗黒領域の失敗ペナルティ</a></li>
+<li><a href="Analysis-ArmorManaPenalty.html">最大MPへの装備重量ペナルティ</a></li>
+<li><a href="Analysis-Riding.html">騎乗時処理</a></li>
+<li>🛡️ <a href="Resistances.html">プレイヤー耐性一覧 / Resistances</a></li>
+<li>🧬 <a href="Mutations.html">突然変異一覧 / Mutations</a>
+<ul>
+<li><a href="Mutations-Activatable.html">発動型</a> ・ <a href="Mutations-Random.html">ランダム発動型</a> ・ <a href="Mutations-Constant.html">常時型</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>🎒 アイテム / Items
+<ul>
+<li><a href="Analysis-ItemGeneration.html">アイテム生成（良品・優品・エゴ・アーティファクト）</a></li>
+<li><a href="Analysis-ItemLevel.html">アイテムレベルが決まるルール</a></li>
+<li><a href="Analysis-DeviceUse.html">魔法道具使用成功率</a></li>
+<li><a href="Analysis-EatMagic.html">魔力喰い</a></li>
+<li><a href="Analysis-WeaponRepair.html">折れた武器修復</a></li>
+<li><a href="Analysis-Recharge.html">魔力充填</a></li>
+</ul>
+</li>
+<li>⚙️ システム・その他 / System
+<ul>
+<li><a href="Score.html">スコアの算出方法 / Scoring</a></li>
+<li><a href="Analysis-FloorGeneration.html">フロア生成</a></li>
+<li><a href="Analysis-Store.html">店舗</a></li>
+<li><a href="Analysis-Rumor.html">噂</a></li>
+<li><a href="Analysis-Autopick.html">自動拾い</a></li>
+<li><a href="Analysis-Glass.html">ガラス地形</a></li>
+<li><a href="Analysis-AncientGrudge.html">太古の怨念</a></li>
+<li><a href="Analysis-WizardCommand.html">ウィザードコマンド</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-AttributeTypes.html">AttributeType 一覧</a></li>
+</ul>
+</li>
+<li>🛠️ 開発 / Development
+<ul>
+<li><a href="Analysis-BotJsonOutput.html">Bot向けJSON出力モード</a></li>
+<li><a href="Analysis-FixedQuestJsonc.html">固定クエストのJSONC移行</a></li>
+<li><a href="Analysis-ClassMagicAptitude.html">職業魔法の得意さの段階（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort.html">憑依術師の移植案（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort-Appendix.html">憑依術師の移植案（仮仕様）: 試算の付録</a></li>
+<li><a href="Development-Tests.html">テスト対象一覧 / Test targets</a></li>
+</ul>
+</li>
+</ul>
+</aside><main class="content"><h1>憑依術師の移植案（仮仕様）</h1>
+<p><a href="Analysis.html">← 解析 / Analysis</a></p>
+<blockquote>
+<p>⚠️ <strong>仮仕様（検討中）</strong>。本家への提案前の設計案で、数値も含めて変わる可能性があります。実装はまだしていません。</p>
+</blockquote>
+<ul>
+<li>移植元: XAngband 1.3.1 の職業「憑依術師（Snatcher）」（<a href="https://github.com/nickmcconnell/AngbandPlus/tree/XAngband">https://github.com/nickmcconnell/AngbandPlus/tree/XAngband</a>、<code>src/snatch.c</code>・<code>src/mspells3.c</code> ほか）</li>
+<li>移植先: 変愚蛮怒 develop</li>
+<li>状態: 設計案。身体から得る速度・HP・AC と、近接（素手の打撃・打撃回数・熟練度）は、変愚蛮怒のモンスターデータで試算して数値を決めた。まだ決めていない点は 9 章にまとめてある。</li>
+<li>試算の表は <a href="Analysis-SnatcherPort-Appendix.html">付録（試算）</a> に分けた。</li>
+</ul>
+<p>憑依術師は、弱らせたモンスターの身体を奪い、その身体の能力・魔法・打撃で戦う職業。身体のシンボルによって装備できる枠が変わり、身体の階層でレベルの上限が決まる。</p>
+<h2>1. 方針</h2>
+<ol>
+<li><strong>仕様は移植元を土台にする。</strong> 変えるのは、変愚蛮怒に同じ概念が無い箇所と、そのままでは破綻する箇所だけにする。変える箇所は「9. 判断が要る点」にまとめた。</li>
+<li><strong>モンスター魔法の実行は青魔道師の実装を使い回す。</strong> 移植元の威力式（術者レベル = レベル×2、ブレスは現在 HP 依存）は青魔法の式とほぼ同じなので、効果のコードを新しく書かない。</li>
+<li><strong>身体に依存する計算は 1 つのクラスに集める。</strong> <code>player-status.cpp</code> などの各所に <code>if (憑依術師)</code> を散らさず、各所からは「身体の情報を返す関数」を 1 行呼ぶだけにする。</li>
+<li><strong>移植元の「シンボルごとの表」は 1 つの表にまとめる。</strong> 装備できる枠・能力値修正・技能修正・ヒットダイス修正・素手の打撃のダイス倍率・武器を持った時の最大の打撃回数を、シンボルをキーにした 1 つの定義にする。</li>
+</ol>
+<h2>2. 全体の構成</h2>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>部品</th>
+<th>置き場所（新規）</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SnatcherData</code></td>
+<td><code>src/player-info/snatcher-data.h</code></td>
+<td>今の身体の <code>MonraceId</code> を持つ。セーブ対象</td>
+</tr>
+<tr>
+<td><code>SnatcherBody</code></td>
+<td><code>src/player-info/snatcher-body.h/.cpp</code></td>
+<td>身体から速度・AC・耐性・能力値・技能・ヒットダイス・装備枠・レベル上限を計算する。状態を持たない</td>
+</tr>
+<tr>
+<td>身体の表</td>
+<td><code>src/player-info/snatcher-body-table.cpp</code></td>
+<td>シンボルごとの装備枠・修正値</td>
+</tr>
+<tr>
+<td>憑依の実行</td>
+<td><code>src/mind/mind-snatcher.h/.cpp</code></td>
+<td>成否判定、身体の入れ替え、後始末</td>
+</tr>
+<tr>
+<td>魔法コマンド</td>
+<td><code>src/mind/mind-snatcher.cpp</code></td>
+<td>魔法の一覧と選択、青魔法の実行部の呼び出し</td>
+</tr>
+<tr>
+<td>素手打撃</td>
+<td><code>src/player-attack/snatcher-attack.h/.cpp</code></td>
+<td>身体の打撃で攻撃する</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SnatcherBody</code> はプレイヤーの参照から作り、憑依術師でなければ「身体なし」として全部 0 や空を返す。呼び出し側に職業の判定を書かせないためである。</p>
+<pre><code class="language-cpp">class SnatcherBody {
+public:
+    SnatcherBody(const PlayerType &amp;player);
+    bool exists() const;                       // 憑依術師で、身体が有効か
+    const MonraceDefinition &amp;monrace() const;
+    int speed_bonus() const;                   // 加速 × 階層 / 200（マイナスは加速 / 2）
+    int ac_bonus() const;
+    int stat_bonus(int stat) const;
+    SnatcherSkillBonus skill_bonus() const;    // 解除・魔道具・魔防・隠密・探索・知覚・打撃・射撃・赤外線
+    TrFlags tr_flags() const;
+    int hit_dice_sides() const;
+    int max_level() const;                     // min(50, 階層 + 10)
+    bool can_use_slot(inventory_slot_type slot) const;
+    bool can_cast() const;                     // 能力フラグが 1 つでもあるか
+    bool can_move() const;                     // NEVER_MOVE でないか
+    std::span&lt;const MonsterBlow&gt; blows() const;
+};
+</code></pre>
+<h2>3. データとセーブ</h2>
+<ul>
+<li><code>PlayerClassType::SNATCHER = 29</code> を足す。</li>
+<li><code>ClassSpecificData</code>（<code>src/player-info/class-specific-data.h</code>）に <code>std::shared_ptr&lt;SnatcherData&gt;</code> を足す。中身は <code>MonraceId body</code> だけ。</li>
+<li>保存は賞金首と同じく <code>wr_s16b(enum2i(body))</code>、読み込みは <code>i2enum&lt;MonraceId&gt;(rd_s16b())</code>。書き手と読み手は <code>PlayerClassSpecificDataWriter</code> / <code>PlayerClassSpecificDataLoader</code> に 1 つずつ足す（足さないとコンパイルが通らない）。</li>
+<li><code>SAVEFILE_VERSION</code> を 32 → 33 に上げる。古い実行ファイルが職業 29 のセーブを読んで壊れるのを防ぐため。</li>
+<li>読み込んだ ID が無効（定義から消えた種族など）なら、最初の身体に戻す。</li>
+<li>最初の身体は移植元と同じ「見習戦士」（ID 43、階層 2）。<code>PlayerClass::init_specific_data()</code> で入れる。</li>
+</ul>
+<h2>4. 憑依</h2>
+<h3>4.1 操作</h3>
+<ul>
+<li>クラスパワー「ボディ・チェンジ」（<code>RC_IDX_CLASS_0</code>、レベル 1、難度 0、能力値は知能）。</li>
+<li>コストは移植元どおり「MP があれば今の MP 全部、無ければ今の HP の 1/3」。</li>
+<li>方向を選び、射線上の最初のモンスターを対象にする。移植元は専用の属性（<code>GF_SNATCH</code>）のボルトだったが、変愚蛮怒では属性を足さない。属性を足すと効果の表や説明の表に波及し、モンスターが使う道も開いてしまうためである。<code>ProjectionPath</code>（<code>src/target/projection-path-calculator.h</code>）で経路を出し、最初に当たったモンスターに対して判定する。</li>
+<li><code>NEVER_MOVE</code> の身体にいる間は、クラスパワー「フェイズ・ドア」（<code>RC_IDX_CLASS_1</code>、コスト 5、距離 5）を足す。</li>
+</ul>
+<h3>4.2 効かない相手</h3>
+<p>移植元の条件を変愚蛮怒のフラグに読み替える。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>移植元</th>
+<th>変愚蛮怒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ユニークかつクエスト対象</td>
+<td><code>MonsterKindType::UNIQUE</code> かつ <code>MonsterMiscType::QUESTOR</code></td>
+</tr>
+<tr>
+<td><code>EMPTY_MIND</code> / <code>WEIRD_MIND</code></td>
+<td><code>MonsterMiscType::EMPTY_MIND</code> / <code>WEIRD_MIND</code></td>
+</tr>
+<tr>
+<td><code>QUANTUM</code></td>
+<td><code>MonsterKindType::QUANTUM</code></td>
+</tr>
+<tr>
+<td>デーモン以外の <code>NONLIVING</code></td>
+<td><code>NONLIVING</code> かつ <code>DEMON</code> でない</td>
+</tr>
+<tr>
+<td>シンボル <code>j</code> <code>l</code> <code>s</code> <code>z</code> <code>G</code> <code>W</code></td>
+<td>同じ（変愚蛮怒でも <code>j</code> はゼリー、<code>l</code> は水棲）</td>
+</tr>
+</tbody>
+</table></div>
+<p>変愚蛮怒で足す条件（理由つき、9 章で確認したい）:</p>
+<ul>
+<li><strong>ダンジョンの主</strong>（<code>DungeonDefinition::final_guardian</code>、<code>MonsterMiscType::GUARDIAN</code>）。憑依は通常の死亡処理を通らないので、主の報酬と制覇の記録が抜ける。</li>
+<li><strong>闘技場とモンスター闘技場の中</strong>。勝敗の処理が死亡処理に載っている。</li>
+<li><strong>乗っているモンスター</strong>と<strong>カメレオンが化けている最中のモンスター</strong>。前者は足場が消え、後者は身体の種族が定まらない。</li>
+</ul>
+<h3>4.3 成否</h3>
+<p>移植元どおり。</p>
+<ul>
+<li>相手の HP が最大の 1/5 を超えていれば「もっと弱らせないと。」で失敗。</li>
+<li>自分の力 = レベル×2。相手が恐怖していれば +レベル、混乱していれば +レベル。</li>
+<li>相手の抵抗 = (階層+1)×5×現在HP ÷ (2×最大HP)。ユニークまたは <code>QUESTOR</code> は 4 倍。</li>
+<li><code>1d(自分の力)</code> が抵抗以上なら成功。乱数は 1 回だけ引く。</li>
+<li>失敗したら相手は怒る（ペットや友好的な相手は敵対する）。</li>
+</ul>
+<p>この判定は乱数の値を引数に取る純粋な関数に切り出し、単体テストを書く。</p>
+<h3>4.4 成功した時の処理</h3>
+<p>順番を固定する。</p>
+<ol>
+<li>相手が持っていたアイテムをその場に落とす（<code>monster_drop_carried_objects</code>）。移植元には無いが、盗まれた品が消えるのを防ぐ。</li>
+<li>撃破の記録を付ける。<code>MonsterDamageProcessor</code>（<code>src/monster/monster-damage.cpp</code>）の中にある次の処理を、憑依からも呼べる関数に切り出して使う。
+<ul>
+<li>ユニークは倒した扱い（<code>MonraceList::kill_unique_monster</code>）。クローンは除く。</li>
+<li><code>NAZGUL</code> は <code>max_num</code> を 1 減らす。</li>
+<li>撃破数を増やす。ユニークは日記に書く。</li>
+<li><code>QuestCompletionChecker</code> でクエストの達成を判定する。</li>
+</ul>
+</li>
+<li>経験値とドロップは与えない（移植元どおり）。</li>
+<li><code>delete_monster_idx</code> で相手を消す。</li>
+<li><code>SnatcherData::body</code> を書き換え、<code>move_player_effect</code> で相手のいたマスへ移る。</li>
+<li>装備を整理する（4.5）。</li>
+<li><code>MonraceDefinition::probe_lore()</code> でその種族の思い出を全部開く。</li>
+<li>日記に「○○に憑依した」と書く。</li>
+<li>能力・HP・MP・視界・地図の再計算と再描画を要求し、<code>check_experience</code> を呼ぶ（レベル上限が下がればレベルが下がる）。</li>
+</ol>
+<h3>4.5 持ち物の扱い</h3>
+<p>移植元は<strong>持ち物と装備を全部、元いた場所に落とす</strong>。変愚蛮怒では次の形を勧める（9 章の 1）。</p>
+<ul>
+<li>ザックの中身は持ったままにする。</li>
+<li>新しい身体で使えない枠の装備だけを外してザックへ入れる。入りきらない分は足元に落ちる（既存の溢れ処理）。</li>
+<li>呪われていて外せない装備は外さない。その枠は「装備しているが、外したら着け直せない」状態になる。憑依を呪い外しに使えないようにするため。</li>
+</ul>
+<h2>5. 身体から得るもの</h2>
+<h3>5.1 既存の仕組みへの差し込み口</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>式（移植元）</th>
+<th>差し込む場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度</td>
+<td>身体の加速 × 身体の階層 ÷ 200。加速がマイナスなら加速 ÷ 2（<strong>移植元と違う。下の注と<a href="Analysis-SnatcherPort-Appendix.html">付録 B.5</a></strong>）</td>
+<td><code>PlayerSpeed::class_bonus()</code></td>
+</tr>
+<tr>
+<td>AC</td>
+<td>身体の AC ×（鎧・上着・兜・手・靴のうち使えない枠の数）÷ 5。移植元のままで、上限も付けない（決定済み。<a href="Analysis-SnatcherPort-Appendix.html">付録 C</a>）</td>
+<td><code>calc_to_ac()</code></td>
+</tr>
+<tr>
+<td>能力値</td>
+<td>シンボルの表 + フラグ分</td>
+<td><code>PlayerBasicStatistics::class_bonus()</code></td>
+</tr>
+<tr>
+<td>技能</td>
+<td>シンボルの表。打撃は素手の時だけ +レベル × 3（移植元は +レベル。決定済み。7 章）</td>
+<td><code>player-status.cpp</code> の <code>calc_disarming</code> などの各関数</td>
+</tr>
+<tr>
+<td>耐性・能力</td>
+<td>下の対応表</td>
+<td><code>PlayerClass::tr_flags()</code> の <code>case SNATCHER</code></td>
+</tr>
+<tr>
+<td>壁抜け・壁掘り</td>
+<td><code>PASS_WALL</code> / <code>KILL_WALL</code></td>
+<td><code>has_pass_wall()</code> / <code>has_kill_wall()</code>（乗馬用の分岐の隣）</td>
+</tr>
+<tr>
+<td>最大 HP</td>
+<td>5.3</td>
+<td><code>update_max_hitpoints()</code>（変身の分岐の隣）</td>
+</tr>
+<tr>
+<td>最大 MP</td>
+<td>6.3</td>
+<td><code>update_max_mana()</code></td>
+</tr>
+<tr>
+<td>レベル上限</td>
+<td>min(50, 階層 + 10)</td>
+<td><code>check_experience()</code> のレベルアップの条件、経験値の表示</td>
+</tr>
+<tr>
+<td>打撃回数</td>
+<td>素手なら身体の打撃の数。武器を持った時は、最大回数を装備の段階別に決める（決定済み。7 章）</td>
+<td><code>calc_num_blow()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>速度の式について。移植元は「身体の加速の半分」だが、変愚蛮怒では加速の大きい身体が多く、装備をほぼ全部使える身体（金のエンゼルなど）で常時 +20 以上になる。そこで「加速 × 階層 ÷ 200」に変える（決定済み）。階層 100 の身体で移植元と同じ半分になり、浅い階層の身体ほど割合が下がる。変愚蛮怒の最大階層は 100 なので、移植元の値を超える身体は無い。加速がマイナスの身体は、不利を残すために移植元どおり半分のままにする。</p>
+<p>種族クラッコンのレベルによる加速は、移植元と同じく憑依術師には付けない。</p>
+<h3>5.2 フラグの対応</h3>
+<p>変愚蛮怒のモンスターは耐性フラグが細かいので、移植元の「ブレスを持つ属性は耐性あり」に加えて、<code>RESIST_*</code> フラグも読む。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>身体のフラグ</th>
+<th>プレイヤーが得るもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IMMUNE_ACID/ELEC/FIRE/COLD/POISON</code></td>
+<td>その属性の耐性（免疫ではない。移植元どおり）</td>
+</tr>
+<tr>
+<td><code>RESIST_*</code>、または同じ属性のブレス</td>
+<td>その属性の耐性（閃光・暗黒・破片・轟音・カオス・地獄・因果混乱・劣化）</td>
+</tr>
+<tr>
+<td><code>NO_FEAR</code> / <code>NO_CONF</code></td>
+<td>恐怖耐性 / 混乱耐性</td>
+</tr>
+<tr>
+<td><code>NO_SLEEP</code></td>
+<td>麻痺知らず</td>
+</tr>
+<tr>
+<td><code>NO_STUN</code></td>
+<td>轟音耐性</td>
+</tr>
+<tr>
+<td>時間のブレス</td>
+<td>経験値保持</td>
+</tr>
+<tr>
+<td><code>REFLECTING</code> / <code>REGENERATE</code></td>
+<td>反射 / 急回復</td>
+</tr>
+<tr>
+<td>オーラ（火・電・冷）</td>
+<td>対応するオーラ</td>
+</tr>
+<tr>
+<td><code>CAN_FLY</code></td>
+<td>浮遊</td>
+</tr>
+<tr>
+<td>明かりのフラグ</td>
+<td>永久光源</td>
+</tr>
+<tr>
+<td><code>ORC</code></td>
+<td>暗黒耐性</td>
+</tr>
+<tr>
+<td><code>TROLL</code> / <code>GIANT</code></td>
+<td>腕力維持</td>
+</tr>
+<tr>
+<td><code>UNDEAD</code></td>
+<td>地獄耐性と経験値保持</td>
+</tr>
+<tr>
+<td><code>NONLIVING</code></td>
+<td>経験値保持</td>
+</tr>
+<tr>
+<td><code>DEMON</code></td>
+<td>透明視</td>
+</tr>
+<tr>
+<td><code>HURT_LITE/FIRE/COLD</code></td>
+<td><code>TR_VUL_LITE/FIRE/COLD</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>弱点について、移植元は「ダメージ 2 倍」を各所に直に書いていた。変愚蛮怒には弱点フラグ（<code>TR_VUL_*</code>）があるので、それに載せる。倍率は既存の計算（<code>calc_basic_element_damage_rate</code>）に従い 4/3 倍になる。弱点の表示（<code>player_vulnerability_flags</code>）は今は種族しか見ていないので、職業の分も見るように直す。</p>
+<p>能力値のフラグ分は移植元どおり（<code>SMART</code> で知・賢 +4、<code>STUPID</code> で −4、<code>POWERFUL</code> で知・賢 +2、<code>MOVE_BODY</code> で器 +2、<code>KILL_BODY</code> で腕 +2、<code>OPEN_DOOR</code> で器 +1、<code>BASH_DOOR</code> で腕 +1、<code>ELDRITCH_HORROR</code> で魅 −10、魔法なしで耐 +1）。</p>
+<h3>5.3 HP</h3>
+<ul>
+<li>移植元は、憑依のたびにヒットダイスを計算し直して HP の表を振り直す。これだと憑依をやり直して HP を引き直せる。</li>
+<li>変愚蛮怒では<strong>振り直さない</strong>。変身（<code>mimic_form</code>）と同じく、最大 HP に「身体込みのヒットダイス ÷ 元のヒットダイス」を掛ける。乱数を使わないので、同じ身体なら同じ HP になる。</li>
+<li>身体のヒットダイスの式は、移植元の形のまま数値を下げる（<strong>決定済み</strong>。括弧の中は移植元の値）。
+<ul>
+<li>基本 5（9）。身体の平均 HP が約 1.48 倍になるごとに +1（平均 20 を起点。移植元と同じ）。</li>
+<li>非ユニークは 平均 HP ÷ 666（÷ 333）を加算、ユニークは 平均 HP ÷ 1332（÷ 666）を加算。</li>
+<li>非ユニークで魔法を持たなければ +1（移植元と同じ）。</li>
+<li>シンボルの修正は移植元の半分（0 の方へ切り捨て）。<code>D</code> +5、<code>d</code> <code>M</code> +4、<code>P</code> <code>T</code> <code>U</code> <code>g</code> <code>Z</code> +2、<code>q</code> <code>u</code> <code>H</code> <code>O</code> <code>X</code> <code>e</code> <code>f</code> <code>n</code> <code>B</code> <code>C</code> <code>Y</code> +1、<code>y</code> −1。移植元で −1 だった <code>t</code> <code>L</code> は 0 になる。</li>
+<li>職業の分 2 を足す。<strong>種族の分と性格の分は足さない（決定済み）。</strong></li>
+</ul>
+</li>
+<li>移植元との違いが 1 つある。移植元は、キャラクター作成時だけ他の職業と同じ「種族 + 職業」のヒットダイスを使い、最初に憑依した時から身体の式に切り替わる。変愚蛮怒では作成時から身体の式を使う（最初の身体は見習戦士）。種族は HP に一切関係しない。</li>
+<li>移植元では、石仮面などで種族が変わると「種族 + 職業」に戻って身体の分が消える。これは抜けと見て引き継がない。憑依術師は、種族が変わっても身体の式のままにする。倍率で決める方式なら、種族のヒットダイスは掛け算の分母と分子で打ち消し合うので、<code>change_race()</code> に分岐は要らない。</li>
+<li>数値を下げた理由: 移植元の数値のままだと、レベル 50 まで育つ身体の中央で人間の戦士の約 1.2 倍、最上位のドラゴンで約 1.8 倍の HP になる（体力ランク 100%・耐久最大での比較。<a href="Analysis-SnatcherPort-Appendix.html">付録 A.7</a>）。採用した数値では、中央が戦士とほぼ同じ、最上位で約 1.4 倍になる。</li>
+<li>変愚蛮怒の全種族でこの式を計算した結果は<a href="Analysis-SnatcherPort-Appendix.html">付録 A</a> にある。<strong>最大でも 33（職業込み 35）で、99% の身体は 26 以下に収まるので、上限は付けない。</strong></li>
+<li>最初の身体（見習戦士）は職業込みで 8。人間のメイジ（10）より低く、レベル 1 の HP は体力ランク 100% で 21 になる（人間のメイジ 26、戦士 49）。</li>
+<li>平均 HP は移植元と同じく「ダイスの数 ×（面 + 1）÷ 2」で出す。変愚蛮怒には HP が常に最大になる種族（<code>FORCE_MAXHP</code>）が多いが、それを反映して実際の HP で計算すると最大が 33 から 44 に伸びるので、反映しない。</li>
+</ul>
+<h3>5.4 装備できる枠</h3>
+<ul>
+<li>シンボルごとの表は移植元のものをそのまま使う。変愚蛮怒の枠への対応は、武器 = 利き手、盾 = 逆の手、指輪 2 つ、首、光源、鎧、上着、兜、手、靴。光源は常に使える。</li>
+<li>表に無いシンボルは「光源だけ、修正なし」。変愚蛮怒にはアリ（<code>a</code>）、ムカデ（<code>c</code>）、目（<code>e</code>）、精霊（<code>E</code>）、ヘビ（<code>J</code>）など、移植元の表に無いシンボルが多い。まずは移植元どおりにして、表の拡張は別の作業にする。</li>
+<li>差し込む場所:
+<ul>
+<li><code>item_tester_hook_wear()</code>（<code>src/object-hook/hook-armor.cpp</code>）で、使えない枠の品を装備の候補から外す。</li>
+<li><code>do_cmd_wield()</code> の手・指輪の選び直しで、使えない方を選ばせない。</li>
+<li>装備の一覧（<code>show_equipment</code>、サブウィンドウ）で、使えない枠に「(装備不可)」と出す。</li>
+</ul>
+</li>
+</ul>
+<h3>5.5 その他</h3>
+<ul>
+<li><code>NEVER_MOVE</code> の身体では歩けない。隣の敵への攻撃はできる（移動コマンドの処理に分岐を 1 つ）。</li>
+<li>アンデッドの身体は食べ物でほとんど満腹にならない（移植元どおり）。</li>
+<li>自分のマスを調べて <code>r</code> で、身体の思い出を見られる。</li>
+<li>左の枠の称号の位置に身体の名前を出す。キャラクターの記録にも「現在 ○○ に憑依している」と出す。</li>
+<li>地図上の自分の表示を身体のシンボルにするかは任意（<code>set_term_color()</code> の 1 か所で切り替えられる）。移植元には無い。</li>
+</ul>
+<h2>6. 魔法</h2>
+<h3>6.1 使える魔法</h3>
+<ul>
+<li>身体の <code>ability_flags</code> をそのまま一覧にする。<code>SPECIAL</code> と未使用の枠は外す。</li>
+<li>身体に魔法が 1 つも無ければ「この身体では呪文が使えない！」。</li>
+</ul>
+<h3>6.2 コスト・失敗率・実行</h3>
+<ul>
+<li>レベル・MP・失敗率・能力値は既存の <code>monster_powers</code> の表（<code>src/mspell/monster-power-table.cpp</code>）を使う。移植元の表とは数値が少し違うが、変愚蛮怒の中で揃える方を優先する。</li>
+<li>失敗率は青魔法の式（<code>calculate_blue_magic_failure_probability</code>）を使う。ただしこの関数は知能に固定なので、能力値を引数に取るように直し、魔法ごとの <code>use_stat</code>（ブレスは耐久など）を渡す。移植元も魔法ごとに能力値が違う。</li>
+<li>ブレスのコストは、移植元どおり現在 HP が 500 未満だと下がる（HP 0 で 3/8、HP 500 以上で満額）。対象は <code>RF_ABILITY_BREATH_MASK</code> で決める。</li>
+<li>実行は <code>cast_learned_spell(player, spell, true)</code> を呼ぶ。威力は青魔法と同じになる（術者レベルは疑似レベル×2、ブレスは現在 HP 依存で上限つき）。</li>
+<li>失敗した時は何も起きない（移植元どおり）。青魔法の「失敗した召喚は敵として出る」は使わない。</li>
+<li>召喚した相手はペット。移植元で敵として出る「特別な強敵の召喚」は、青魔法の実装（成功すればペット）に合わせる。</li>
+<li>仲間の召喚（<code>S_KIN</code>）は、今は種族から決まるシンボルで仲間を選ぶ（<code>PlayerRace::get_summon_symbol()</code>）。憑依術師なら身体のシンボルを使うように <code>summon-checker.cpp</code> を直す。</li>
+</ul>
+<h3>6.3 MP</h3>
+<ul>
+<li><code>ClassMagicDefinitions.jsonc</code> には <code>spell_type: &quot;NONE&quot;</code> ではなく、MP を持つ設定で登録する（能力値は知能、鎧の重さの上限 400）。</li>
+<li>最大 MP はレベルをそのまま使う組（<code>update_max_mana()</code> の先頭の分岐）に入れる。身体に魔法が無ければ 0。<code>SMART</code> で +25%、<code>STUPID</code> で −25%。</li>
+</ul>
+<h3>6.4 一覧の画面</h3>
+<p>青魔法の画面は「ボルト・ボール・ブレス・召喚・その他」の 5 分類が前提で、加速や回復などの自己強化はどの分類にも入らない。身体 1 つの魔法は多くても 20 個程度なので、分類なしの 1 枚の一覧を新しく作る（名前・能力値・MP・失敗率・効果の説明）。説明は <code>learnt_info()</code> を使う。</p>
+<h3>6.5 初めてプレイヤーが使えるようになる魔法</h3>
+<p>次の魔法は、青魔法では実装はあるのに覚えられず、プレイヤーが使う道が無かった。憑依術師で初めて使えるようになるので、バランスの確認が要る（9 章の 4）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>魔法</th>
+<th>青魔法の実装の効果</th>
+<th>表の MP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加速</td>
+<td>レベル + 1d(20+レベル) ターン</td>
+<td>—</td>
+</tr>
+<tr>
+<td>治癒</td>
+<td>レベル×4 回復、朦朧と出血を治す</td>
+<td>—</td>
+</tr>
+<tr>
+<td>無敵化</td>
+<td>4 + 1d4 ターン</td>
+<td>—</td>
+</tr>
+<tr>
+<td>時を止める</td>
+<td>時間停止</td>
+<td>999（実質使えない）</td>
+</tr>
+<tr>
+<td>ショート・テレポート / テレポート</td>
+<td>距離 10 / レベル×5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>叫ぶ</td>
+<td>周囲を起こす（自分に不利）</td>
+<td>1</td>
+</tr>
+<tr>
+<td>死者復活</td>
+<td>周囲の死体を起こす</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7. 素手の打撃</h2>
+<ul>
+<li>利き手に武器が無い時、身体の打撃（最大 4 回）を順に使う。武器を持てば通常の攻撃になる。</li>
+<li>1 回ごとに命中判定をし、ダメージは「打撃のダイス × シンボル別の倍率 + 自分のダメージ修正」。会心は無い。</li>
+<li><strong>相手の AC によるダメージの軽減はしない（決定済み。移植元と違う）。</strong> 移植元は、効果が <code>HURT</code> の打撃を相手の AC で減らす（AC 150 で頭打ちの 6 割減。モンスターがプレイヤーを殴る時と同じ式）。変愚蛮怒のプレイヤーの近接にはこの軽減が元々無く、深層の相手では半分近く減ってしまうので外す。AC は命中率にだけ効く。</li>
+<li>属性の打撃は <code>project()</code> で当てるので、相手の属性の耐性が既存の処理のまま効く。火炎なら、火炎の免疫（<code>IM_FIRE</code>）を持つ相手にはダメージ修正も含めた全体が 9 分の 1 になり、火炎が弱点（<code>HURT_FIRE</code>）の相手には 2 倍になる。全耐性（<code>RES_ALL</code>）の相手には 0。武器の属性の倍打と違い、耐性のある相手に素のダメージは残らない（移植元と同じ。この形のままにすることは決定済み）。火炎の免疫を持つモンスターは階層 40〜79 で約半分、80 以上で約 8 割なので、属性の打撃が中心の身体（『ケルベロス』など）は深層で大きく下がる。</li>
+<li>盗み・食料や明かりを食べる打撃はダメージ 0。ダイスの無い打撃でも、ダメージ修正の分は入る。</li>
+<li><strong>命中の技能は、職業の値にシンボルの修正を足し、素手の時だけ +レベル × 3（決定済み。移植元は +レベル）。</strong> 武器の命中修正が無い分を補う。レベル 50 で AC 120 の相手への命中率は 51〜57% から 67〜69% に上がる（武器持ちは 8 割弱）。</li>
+<li><strong>打撃のダイスには、シンボル別の倍率を掛ける（決定済み。移植元には無い）。</strong> 倍率はシンボルごとの表に持つ。掛けるのはダイスの分だけで、ダメージ修正には掛けない。値は下の表（決定済み。試算は<a href="Analysis-SnatcherPort-Appendix.html">付録 D</a>）。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>使える装備の枠</th>
+<th>シンボル</th>
+<th>倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>武器を持てる</td>
+<td><code>g</code> <code>h</code> <code>k</code> <code>n</code> <code>o</code> <code>p</code> <code>t</code> <code>u</code> <code>y</code> <code>A</code> <code>L</code> <code>O</code> <code>P</code> <code>T</code> <code>U</code> <code>V</code> <code>X</code> <code>Y</code> など</td>
+<td>1 倍</td>
+</tr>
+<tr>
+<td>武器は持てないが、指輪 2 つと首は使える</td>
+<td><code>C</code>（犬）</td>
+<td>1 倍</td>
+</tr>
+<tr>
+<td>同上</td>
+<td><code>D</code> <code>d</code>（ドラゴン）、<code>B</code>（鳥）、<code>H</code>（合成獣）</td>
+<td>1.5 倍</td>
+</tr>
+<tr>
+<td>同上</td>
+<td><code>f</code>（猫）、<code>r</code>（げっ歯類）、<code>Z</code>（ハウンド）</td>
+<td>2 倍</td>
+</tr>
+<tr>
+<td>指輪か首のどちらかしか使えない</td>
+<td><code>q</code>（四足獣。指輪だけ）、<code>b</code>（コウモリ）<code>M</code>（ヒドラ）<code>R</code>（爬虫類。首だけ）</td>
+<td>2.5 倍</td>
+</tr>
+<tr>
+<td>光源しか使えない</td>
+<td><code>e</code>（目）、<code>J</code>（蛇）と、装備の表に無いシンボル全部</td>
+<td>3 倍</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>装備の制限が強い身体ほど、倍率を高くする（決定済み）。</strong> 階層 40 以上の身体の期待ダメージの中央は、武器を持てる身体の素手が 118、指輪 2 つと首を使える身体が 220、指輪か首だけの身体が 244、光源だけの身体が 252 になる（<a href="Analysis-SnatcherPort-Appendix.html">付録 D.3</a>）。</li>
+<li>指輪 2 つと首を使える身体の中では、打撃のほかにブレスや魔法が強いドラゴンなどを 1.5 倍、打撃のダイスが小さい猫・げっ歯類・ハウンドを 2 倍にした。<code>C</code>（犬）は深層の身体の元のダイスが大きく、倍率なしでこの段階の他のシンボルの 2 倍の位置にいるので 1 倍にした。</li>
+<li>武器を持てる身体の素手は 1 倍のままにする。武器を持てば通常の攻撃になる。</li>
+<li>打撃の効果（毒、麻痺、経験値吸収、盗みなど）は属性に変換して <code>project()</code> で当てる。変換は、モンスター同士の打撃で使っている <code>decide_monster_attack_effect()</code>（<code>src/melee/melee-switcher.cpp</code>）から「効果 → 属性」の部分を切り出して共有する。変愚蛮怒で増えた効果もこれで揃う。</li>
+<li>全体の形は変異の追加攻撃（<code>natural_attack()</code>、<code>src/cmd-action/cmd-attack.cpp</code>）に倣う。</li>
+<li><code>NEVER_BLOW</code> の身体は素手で攻撃できない。</li>
+<li>自爆する打撃（<code>EXPLODE</code>）は飛ばす（9 章の 5）。</li>
+<li><strong>武器を持った時の打撃回数は、最大回数を装備の段階別に決める（決定済み。移植元は一律 5 回）。</strong> 基準の重さは 70、係数は 3 にする。試算は<a href="Analysis-SnatcherPort-Appendix.html">付録 E</a>。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>使える装備の枠</th>
+<th>シンボル</th>
+<th>種族数</th>
+<th>最大回数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部（<code>n</code> は靴だけ使えない）</td>
+<td><code>h</code> <code>k</code> <code>n</code> <code>o</code> <code>p</code> <code>t</code> <code>u</code> <code>y</code> <code>L</code> <code>V</code></td>
+<td>362</td>
+<td>4 回</td>
+</tr>
+<tr>
+<td>鎧と上着を使えない</td>
+<td><code>A</code> <code>U</code></td>
+<td>54</td>
+<td>4 回</td>
+</tr>
+<tr>
+<td>鎧・上着・手・靴を使えない</td>
+<td><code>g</code> <code>O</code> <code>P</code> <code>T</code> <code>X</code> <code>Y</code></td>
+<td>86</td>
+<td>5 回</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>素手の打撃と同じく、装備の制限が強い身体ほど打点が高くなるようにした。全部の枠を使える人型は防具と指輪で耐性も加速も足せるので 4 回に抑え、防具をほとんど使えない巨人やトロルなどだけ 5 回にする。</li>
+<li>係数は、移植元の 40 を変愚蛮怒の 1 桁の尺度に直すと 4（パラディン並み）になるが、3 にする。移植元の 40 は移植元の魔法戦士と同じ値で、変愚蛮怒の魔法戦士は 3 なので、そちらに合わせた。係数が効くのは能力値が 18/100 前後の中盤と重い武器だけで、終盤は最大回数で決まる。</li>
+<li>実装: <code>class_info</code> には 5・70・3 を入れ、最大回数はシンボルごとの表に持つ。<code>calc_num_blow()</code> で、騎兵が乗馬中に値を差し替えている分岐の隣に、憑依術師の最大回数を表の値に差し替える分岐を足す。</li>
+<li><strong>武器の熟練度と技能の上限は、魔法戦士と同じ値にする（決定済み。移植元には概念が無い）。</strong> 打撃回数の係数を魔法戦士に合わせたので、熟練度もそれに揃える。<code>ClassSkillDefinitions.jsonc</code> の魔法戦士の記録をそのまま写す。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>初期値</th>
+<th>上限</th>
+<th>効き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近接武器（剣・鈍器・長柄・掘削）</td>
+<td>未熟</td>
+<td>熟練者</td>
+<td>命中修正。未熟 −20、初心者 ±0、熟練者 +10</td>
+</tr>
+<tr>
+<td>同上の例外（スモール・ソード、ショート・ソード、サーベル）</td>
+<td>初心者</td>
+<td>達人</td>
+<td>達人で命中修正 +20。初期装備のショート・ソードがここに入る</td>
+</tr>
+<tr>
+<td>弓</td>
+<td>未熟</td>
+<td>初心者</td>
+<td>射撃の命中修正</td>
+</tr>
+<tr>
+<td>格闘</td>
+<td>0</td>
+<td>4000（初心者）</td>
+<td>素手の時の命中修正。0 で −20、4000 で ±0</td>
+</tr>
+<tr>
+<td>二刀流</td>
+<td>0</td>
+<td>6000（熟練者）</td>
+<td>両手に武器を持った時の命中の減り。0 で −100、6000 で −63</td>
+</tr>
+<tr>
+<td>乗馬</td>
+<td>0</td>
+<td>2000</td>
+<td>乗馬中の命中の減りと加速</td>
+</tr>
+<tr>
+<td>盾</td>
+<td>1000</td>
+<td>7000</td>
+<td>盾を持った時の AC。レベル 50 で上限なら +10</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>身体の打撃は素手の扱いにして、格闘の技能を効かせ、既存の素手と同じ条件（相手の階層 + 10 がレベルを超える時）で伸ばす。初期値が 0 なので命中修正は −20 から始まり、100 回ほど攻撃すると上限の 4000（±0）に届く。<a href="Analysis-SnatcherPort-Appendix.html">付録 D</a> の試算は ±0 の状態の値。</li>
+<li>二刀流は上限まで鍛えても命中修正が −63 前後（命中の技能にして −190 ほど）残るので、そのままでは実用にならない。二刀流の減りを半分にする装備（手の枠に着ける「源氏の」防具など）を使えば成り立つが、5 回攻撃の身体（<code>g</code> <code>O</code> <code>P</code> <code>T</code> <code>X</code> <code>Y</code>）は手の枠を使えない。打撃回数の上限が実質倍になるのは、全部の枠を使える 4 回攻撃の身体が、その装備を手に入れた時に限られる。</li>
+<li>乗馬の技能を持つが、乗馬中の憑依は禁止する方向（9 章の 3）。</li>
+</ul>
+<h2>8. 職業を足すために触る場所</h2>
+<h3>8.1 触らないとビルドか起動か CI が落ちる</h3>
+<ul>
+<li><code>src/player-info/class-types.h</code>: 列挙に <code>SNATCHER = 29</code>。</li>
+<li><code>default</code> の無い <code>switch</code> に <code>case</code> を足す: <code>class-ability-info.cpp</code>、<code>random-art-generator.cpp</code>、<code>avatar.cpp</code>、<code>simple-perception.cpp</code>（2 か所）。</li>
+<li><code>lib/edit/ClassSkillDefinitions.jsonc</code>: ID 29 の記録（武器の熟練度と技能）。魔法戦士（ID 6）の記録と同じ値にする（決定済み。7 章）。</li>
+<li><code>lib/edit/ClassMagicDefinitions.jsonc</code> と <code>src/definitions-reader/magic-tokens-table.cpp</code>。</li>
+<li><code>schema/ClassMagicDefinitions.schema.json</code> と <code>schema/ClassSkillDefinitions.schema.json</code>。</li>
+<li>セーブの書き手と読み手（3 章）。</li>
+<li><strong>プレイヤーのタイル。</strong> <code>src/view/original-player-tiles.h</code> に <code>static_assert(PLAYER_ICONS == 58)</code> があり、職業が 30 になると 60 で落ちる。しかもタイル画像の上で、プレイヤーの行（295 行目から）のすぐ後ろにアイテムの図鑑（353 行目から）が置かれているので、2 行増やすと重なる。図鑑の位置をずらして画像を作り直す必要がある。<strong>コード以外で一番手間がかかるのはここ。</strong></li>
+<li><code>src/test/view/test-original-tiles.cpp</code> の 58 と 928 を 60 と 960 に。</li>
+</ul>
+<h3>8.2 表に 1 件ずつ足す</h3>
+<ul>
+<li><code>class_info</code>（能力値修正は全部 0、技能は移植元の値、ヒットダイス 2、経験値 30、ペット維持 25、打撃回数は 5・70・3）。</li>
+<li><code>player_titles</code>（レベル帯ごとの称号 10 個）。</li>
+<li><code>class_explanations</code>（職業の説明。移植元のヘルプの文を使う）。</li>
+<li><code>player_init</code>（初期装備: ショートソード、レザー・スケイル・メイル、マジック・ミサイルの魔法棒）。</li>
+<li>各種族の <code>choice</code>（29 番のビット）。</li>
+<li><code>PlayerClass::init_specific_data()</code>、<code>tr_flags()</code>。</li>
+<li>魔法コマンド（<code>input-key-processor.cpp</code> の <code>m</code> の分岐、反魔法の時の呼び名）。</li>
+<li>クラスパワーの登録と実行（<code>class-racial-switcher.cpp</code>、<code>racial-switcher.cpp</code>）。</li>
+<li>自分についての知識（<code>class-ability-info.cpp</code>）、キャラクターの記録（<code>special-class-dump.cpp</code>）。</li>
+<li>デバッグコマンド（身体を番号で指定して切り替える。移植元にもある。動作確認に必須）。</li>
+</ul>
+<h3>8.3 任意</h3>
+<ul>
+<li><code>lib/pref/xtra-new.prf</code>・<code>xtra-xxx.prf</code>（8x8・16x16 タイル）、<code>picktype.prf</code>。</li>
+<li>町のクエスト報酬の職業ごとの条件（書かなければ職業別の報酬が無いだけ）。</li>
+<li>ヘルプ（<code>raceclas.txt</code>・<code>jraceclas.txt</code> ほか。元素使いもまだ載っていない）。</li>
+</ul>
+<h3>8.4 新しいソースを足す時</h3>
+<p><code>src/Makefile.am</code>、<code>HengbandCore.vcxproj</code> と <code>.filters</code>、テストなら <code>hengband_test_SOURCES</code> と <code>HengbandTest.vcxproj</code> に登録し、<code>check-vcxproj.py</code> で確かめる。</p>
+<h2>9. 判断が要る点</h2>
+<p>移植元と違う形を勧める箇所と、バランスに関わる箇所。どれも勧める方を先に書く。</p>
+<ol>
+<li><strong>憑依した時の持ち物</strong>: 使えない装備だけ外す（勧め）／ 移植元どおり全部落とす。</li>
+<li><strong>HP</strong>: 振り直さず倍率で決める（勧め）／ 移植元どおり憑依のたびに振り直す。種族と性格のヒットダイスは足さない（決定済み）。式の数値は、基本 5、還元率とシンボルの修正は移植元の半分（決定済み。5.3）。この数値では身体のヒットダイスが最大 33 なので、上限は付けない。</li>
+<li><strong>憑依できない相手の追加</strong>: ダンジョンの主・闘技場・乗馬中・カメレオンを禁止（勧め）／ 移植元の条件だけ。</li>
+<li><strong>自己強化の魔法</strong>（加速・治癒・無敵化・テレポートなど）: 表の値のまま使えるようにする（勧め。移植元でも使える）／ 一部を外すか、コストを上げる。</li>
+<li><strong>自爆する打撃</strong>: 飛ばす（勧め）／ 使うと身体を失う、などの仕様を作る。</li>
+<li><strong>速度</strong>: 式は「加速 × 階層 ÷ 200」に決定済み（<a href="Analysis-SnatcherPort-Appendix.html">付録 B.5</a>）。残る判断は 2 つ。(a) 加速がマイナスの身体は移植元どおり半分のままにする（勧め）／ マイナスにも同じ式を当てる（序盤の遅い身体の不利がほぼ消える）。(b) 上限 +15 を併用する（勧め。削られるのは『コンバット越前』の +25 だけ）／ 併用しない。</li>
+<li><strong>武器の熟練度と技能の上限</strong>（移植元に概念が無い）: 決定済み。魔法戦士と同じ値にする（7 章）。</li>
+<li><strong>地図上の自分の表示</strong>: 変えない（勧め。移植元どおり）／ 身体のシンボルにする。</li>
+<li><strong>表に無いシンボルの身体</strong>: 光源だけ・修正なし（勧め。移植元どおり）／ 変愚蛮怒のシンボルに合わせて表を広げる。</li>
+<li><strong>素手の打撃</strong>: 決定済み（7 章）。相手の AC による軽減をやめる。素手の命中を +レベル × 3 にする。ダイスにシンボル別の倍率を掛け、装備の制限が強い身体ほど高くする（指輪 2 つと首を使える身体は 1〜2 倍、指輪か首だけは 2.5 倍、光源だけは 3 倍）。</li>
+<li><strong>武器を持った時の打撃回数</strong>: 決定済み（7 章）。最大回数を装備の段階別にする（全部の枠を使える身体と、鎧と上着だけ使えない身体は 4 回。鎧・上着・手・靴を使えない身体は 5 回）。基準の重さ 70、係数 3。</li>
+</ol>
+<h2>10. 進め方</h2>
+<p>本家の決まり（1 つの論理的な変更ごとにコミットを分け、各コミットが単独でビルドとテストを通る）に合わせる。</p>
+<p><strong>先に出す PR（動きを変えない整理）</strong></p>
+<ol>
+<li>青魔法の失敗率の関数に能力値の引数を足す。</li>
+<li>打撃の「効果 → 属性」の変換を切り出す。</li>
+<li>撃破の記録（ユニークの撃破、撃破数、クエスト判定）を切り出す。</li>
+</ol>
+<p><strong>本体の PR（コミットを段階に分ける）</strong></p>
+<ol>
+<li>職業の枠とセーブ（列挙、表、JSON、タイル、<code>SnatcherData</code>）。この時点では最初の身体に固定。</li>
+<li>身体からの能力（速度・AC・能力値・技能・フラグ・HP・MP・レベル上限）とデバッグコマンド。</li>
+<li>装備できる枠の制限。</li>
+<li>素手の打撃。</li>
+<li>魔法。</li>
+<li>憑依のクラスパワー。</li>
+<li>ヘルプと pref。</li>
+</ol>
+<p>職業の選択画面には 1 のコミットから出てしまうので、途中の段階を本家に入れることはしない（1 本の PR にまとめる）。</p>
+<h2>11. テスト</h2>
+<p><strong>単体テスト</strong>（<code>src/test/</code> に、乱数のシードを固定して）</p>
+<ul>
+<li>憑依の成否の計算（力、抵抗、ユニークの 4 倍、恐怖・混乱の加算、HP 1/5 の境界）。</li>
+<li>身体のヒットダイス（HP の小さい種族、大きい種族、ユニーク、上限）。</li>
+<li>フラグの対応（合成したモンスター定義を渡して、得られる <code>TR_*</code> を確かめる）。</li>
+<li>装備できる枠（表にあるシンボル、無いシンボル、光源）。</li>
+<li>レベル上限（階層 0、40、41 以上）。</li>
+<li>速度（加速 0、プラス、マイナス、階層 0・50・100 の境界、切り捨ての向き）。</li>
+<li><code>SnatcherData</code> のセーブと読み込みの往復、無効な ID の読み込み。</li>
+</ul>
+<p><strong>ゲームを動かしての確認</strong>（制御サーバ、<code>tools/bot/hbctl.py</code>）</p>
+<ul>
+<li>デバッグコマンドで身体を切り替え、速度・AC・耐性・HP・MP・装備の表示が変わること。</li>
+<li>弱らせた敵に憑依して、位置・持ち物・思い出・日記・撃破数が期待どおりになること。</li>
+<li>ユニークに憑依した後、そのユニークが二度と出ないこと。</li>
+<li>クエストの対象（非ユニーク）に憑依してクエストが達成になること。</li>
+<li>上限の低い身体に移ってレベルが下がり、強い身体に移って戻ること。</li>
+<li>動けない身体で歩けず、フェイズ・ドアが出ること。</li>
+<li>魔法の無い身体で MP が 0 になり、ある身体でブレス・召喚・自己強化が使えること。</li>
+<li>日本語版と英語版の両方でビルドが通ること。Windows は <code>-warnAsError /t:Rebuild</code> で確かめること。</li>
+</ul>
+<h2>12. まだ確かめていないこと</h2>
+<ul>
+<li>スコアサーバが新しい職業名を受け付けるか。</li>
+<li>タイル画像の作り直しの手間（行が重なることは確かめたが、ずらす作業の量は見ていない）。</li>
+<li>移植元の称号（レベル帯ごとの 10 個）の文面。</li>
+<li>移植元で、表の「レベル」に達していない魔法を選べるかどうか（失敗率に効くことだけ確かめた）。</li>
+</ul>
+<hr>
+<blockquote>
+<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: XAngband 1.3.1 <code>src/snatch.c</code>, <code>src/mspells3.c</code>, <code>src/cmd1.c</code>; 変愚蛮怒 <code>src/player/player-status.cpp</code>, <code>lib/edit/MonraceDefinitions.jsonc</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
+生成 / Generated: 2026-12-05 23:45 UTC · hengband <code>e8c2e42724</code> · <code>tools/generate-wiki.mjs</code></p>
+</blockquote>
+</main></div>
+<script src="app.js"></script>
+</body></html>
