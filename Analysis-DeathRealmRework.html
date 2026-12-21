@@ -318,7 +318,7 @@
 <td>1</td>
 <td>9（仮）</td>
 <td>攻撃・回復</td>
-<td>隣の敵 1 体から生命力を吸い、HP を回復する</td>
+<td>隣の敵 1 体から生命力を吸い、HP と満腹度を回復する</td>
 </tr>
 <tr>
 <td>暗視</td>
@@ -484,7 +484,7 @@
 <td>9（仮）</td>
 <td>30（仮）</td>
 <td>追加</td>
-<td>隣の敵 1 体から生命力を吸い、与えたダメージの分だけ HP を回復する</td>
+<td>隣の敵 1 体から生命力を吸う。ダメージ Lv×2。与えた分だけ HP が回復し、満腹度も上がる</td>
 </tr>
 <tr>
 <td>アンデッド従属</td>
@@ -756,9 +756,9 @@
 </ul>
 <h3>吸血</h3>
 <ul>
-<li>決まっていること: 1 冊目に置く、射程の短い吸血攻撃。名前は吸血鬼の種族能力「吸血」に合わせる。</li>
-<li>仮の値: 隣の敵 1 体が対象。ダメージ Lv＋1d(Lv)。与えた分だけ HP を回復する。満腹度は上げない。基準 Lv9・9MP・難度 30（恐慌の枠）。</li>
-<li>補足: 吸血鬼の種族能力「吸血」（隣の敵 1 体から Lv×2 を吸い、同じ量の HP を回復して満腹度も上がる。吸血鬼への変身と突然変異でも同じ能力を得る）と同じ処理で作れる。生命のない敵には効かない。名前は同じになるが、ダメージと満腹度の扱いをそろえるかどうかは決まっていない。</li>
+<li>決まっていること: 1 冊目に置く、射程の短い吸血攻撃。名前・威力・満腹度の扱いを、吸血鬼の種族能力「吸血」に合わせる。隣の敵 1 体が対象で、ダメージは Lv×2。与えた分だけ HP が回復し、満腹度がダメージ×100（上限 5000）だけ上がる。</li>
+<li>仮の値: 基準 Lv9・9MP・難度 30（恐慌の枠）。</li>
+<li>補足: 種族能力の「吸血」は、吸血鬼への変身と突然変異でも得られる。同じ処理をそのまま呼べば、満腹のときは HP が回復しない点、満腹度が食べ過ぎの手前で止まる点、生命のない敵には効かない点も同じになる。種族能力は Lv2 から使えて消費が 1＋Lv/3 MP なので、吸血鬼と、吸血鬼変化の間は、種族能力の方が安い。</li>
 </ul>
 <h3>暗視</h3>
 <ul>
@@ -1007,7 +1007,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-21 08:33 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-21 08:36 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
