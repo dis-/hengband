@@ -495,10 +495,10 @@
 <tr>
 <td>暗黒の霧</td>
 <td>3（仮）</td>
-<td>未定</td>
-<td>未定</td>
+<td>3（仮）</td>
+<td>30（仮）</td>
 <td>追加</td>
-<td>暗黒の球。半径 2（仮）</td>
+<td>暗黒の球（半径 2）。ダメージ 10＋Lv/2（仮）</td>
 </tr>
 <tr>
 <td>不死者の目</td>
@@ -784,8 +784,76 @@
 <h3>暗黒の霧</h3>
 <ul>
 <li>決まっていること: 1 冊目に置く弱い暗黒の球。悪臭雲の代わりになる。</li>
-<li>仮の値: 半径 2。基準 Lv・MP・難度・威力は悪臭雲（Lv3・3MP・難度 27・ダメージ 10＋Lv/2）を引き継ぐ案。</li>
-<li>補足: 属性が毒から暗黒に替わる。領域の名前に合う攻撃が 1 冊目から並ぶ（暗黒の霧・暗黒の矢・闇の掌握・暗黒の嵐）。</li>
+<li>仮の値: 基準 Lv3・3MP・難度 30。ダメージは 10＋Lv/2（Lv3 で 11、Lv10 で 15、Lv20 で 20、Lv50 で 35）。半径 2。</li>
+<li>序盤の攻撃呪文との比較:</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>呪文</th>
+<th>領域</th>
+<th>基準 Lv</th>
+<th>MP</th>
+<th>難度</th>
+<th>ダメージ</th>
+<th>形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暗黒の霧</td>
+<td>暗黒（案）</td>
+<td>3（仮）</td>
+<td>3（仮）</td>
+<td>30（仮）</td>
+<td>10＋Lv/2（仮）</td>
+<td>暗黒の球（半径 2）</td>
+</tr>
+<tr>
+<td>悪臭雲（削除する）</td>
+<td>暗黒</td>
+<td>3</td>
+<td>3</td>
+<td>27</td>
+<td>10＋Lv/2</td>
+<td>毒の球（半径 2）</td>
+</tr>
+<tr>
+<td>呪殺弾</td>
+<td>暗黒</td>
+<td>2</td>
+<td>2</td>
+<td>25</td>
+<td>(3＋(Lv−1)/5)d4</td>
+<td>地獄の劫火の球（半径 0）</td>
+</tr>
+<tr>
+<td>稲妻</td>
+<td>自然</td>
+<td>3</td>
+<td>3</td>
+<td>25</td>
+<td>(3＋(Lv−1)/5)d4</td>
+<td>電撃の短いビーム</td>
+</tr>
+<tr>
+<td>魔力炸裂</td>
+<td>カオス</td>
+<td>9</td>
+<td>6</td>
+<td>50</td>
+<td>3d5＋Lv×1.25（メイジ系の職業は Lv×1.5）</td>
+<td>魔力の球（半径 2、Lv30 から 3）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>威力: 悪臭雲の式をそのまま引き継いでいる。Lv3 で 11 は、同じ時期の呪殺弾と稲妻（平均 7.5）より大きい。Lv が上がっても伸びは小さく、Lv20 で 20、Lv50 で 35 にとどまる。</li>
+<li>属性の通り: 式は同じでも、毒より暗黒の方が通る敵が多い。レベル 1〜15 のモンスター 351 種のうち、毒の免疫を持つのは 98 種（約 28%）で、ダメージは 1/9 になる。暗黒耐性を持つのは 33 種（約 9%）である。</li>
+<li>MP: 悪臭雲と同じ 3MP。1 冊目の呪文は、MP が基準 Lv とほぼ同じである。</li>
+<li>難度: 悪臭雲（27）より通る敵が多いので 3 上げて、1 冊目の Lv5 以降の呪文（アンデッド従属など）と同じ 30 にしている。</li>
+<li>職業ごとの値: 聖騎士・練気術師・魔法戦士は Lv4・3MP・難度 33、修行僧・盗賊・赤魔道師は Lv5・4MP・難度 36、レンジャーは Lv6・4MP・難度 39、ハイメイジは Lv1・2MP・難度 24、プリーストは Lv2・3MP・難度 27 になる。</li>
+<li>補足: 属性が毒から暗黒に替わる。領域の名前に合う攻撃が 1 冊目から並ぶ（暗黒の霧・暗黒の矢・闇の掌握・暗黒の嵐）。暗黒の球は、当たったマスの明かりを消す。明るい部屋で使うと、その場所が暗くなる。同じ 1 冊目の不死者の目（暗視）があれば、暗くなった場所も見える。</li>
 </ul>
 <h3>急速回復</h3>
 <ul>
@@ -1711,7 +1779,7 @@
 <tr>
 <td>6</td>
 <td>追加する呪文の MP・難度・持続</td>
-<td>暗黒の霧・無生物感知の MP と難度が未定。ほかも仮の値が多い</td>
+<td>無生物感知の MP と難度が未定。ほかも仮の値が多い</td>
 </tr>
 <tr>
 <td>7</td>
@@ -1805,7 +1873,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-21 18:17 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-21 18:20 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
