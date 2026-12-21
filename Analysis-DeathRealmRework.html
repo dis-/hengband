@@ -504,7 +504,7 @@
 <td>不死者の目</td>
 <td>5（仮）</td>
 <td>5（仮）</td>
-<td>30（仮）</td>
+<td>40（仮）</td>
 <td>追加</td>
 <td>一定時間、暗視を得る</td>
 </tr>
@@ -801,7 +801,102 @@
 <h3>不死者の目</h3>
 <ul>
 <li>決まっていること: 1 冊目に置く、暗視の呪文。名前は「不死者の目」。</li>
-<li>仮の値: 基準 Lv5・5MP・難度 30（黒い眠りの枠）。忍者が常に持つ暗視（明かりの届かない暗闇でも見える能力）を、一定時間だけ得る読み。</li>
+<li>仮の値: 基準 Lv5・5MP・難度 40。持続は 50＋1d50 ターン。忍者が常に持つ暗視（明かりの届かない暗闇でも見える能力）を、一定時間だけ得る読み。</li>
+<li>暗視の中身: 視線の通るマスが、明かりが無くても見える。見えた壁は地図に残る。暗闇のダンジョンで視界が狭くなる制限も受けない。</li>
+<li>視覚を補う既存の呪文との比較:</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>呪文</th>
+<th>領域</th>
+<th>基準 Lv</th>
+<th>MP</th>
+<th>難度</th>
+<th>持続</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不死者の目</td>
+<td>暗黒（案）</td>
+<td>5（仮）</td>
+<td>5（仮）</td>
+<td>40（仮）</td>
+<td>50＋1d50（仮）</td>
+<td>暗視</td>
+</tr>
+<tr>
+<td>赤外線視力</td>
+<td>匠</td>
+<td>1</td>
+<td>1</td>
+<td>20</td>
+<td>100＋1d100</td>
+<td>赤外線視力の増強</td>
+</tr>
+<tr>
+<td>感知のカード</td>
+<td>トランプ</td>
+<td>11</td>
+<td>12</td>
+<td>30</td>
+<td>25＋1d30</td>
+<td>テレパシー</td>
+</tr>
+<tr>
+<td>透明視認</td>
+<td>匠</td>
+<td>12</td>
+<td>12</td>
+<td>45</td>
+<td>24＋1d24</td>
+<td>透明なものが見える</td>
+</tr>
+<tr>
+<td>テレパシー</td>
+<td>匠</td>
+<td>12</td>
+<td>12</td>
+<td>45</td>
+<td>25＋1d30</td>
+<td>テレパシー</td>
+</tr>
+<tr>
+<td>悪魔の目</td>
+<td>悪魔</td>
+<td>12</td>
+<td>12</td>
+<td>45</td>
+<td>30＋1d25</td>
+<td>テレパシー</td>
+</tr>
+<tr>
+<td>精神感知</td>
+<td>仙術</td>
+<td>14</td>
+<td>10</td>
+<td>60</td>
+<td>25＋1d30</td>
+<td>テレパシー</td>
+</tr>
+<tr>
+<td>透明視認</td>
+<td>秘術</td>
+<td>28</td>
+<td>20</td>
+<td>60</td>
+<td>24＋1d24</td>
+<td>透明なものが見える</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>MP: 1 冊目の呪文は、MP が基準 Lv とほぼ同じである（邪悪感知 1、呪殺弾 2、アンデッド従属 10）。それに合わせて 5MP にしている。</li>
+<li>難度: 赤外線視力は温血の敵しか見えないが、暗視は地形も冷血の敵も見える。赤外線視力（20）よりはっきり強く、透明視認（45）に近い価値と見て、その少し下の 40 にしている。</li>
+<li>持続: 探索のあいだ張り続けて使う呪文なので、戦闘の前に唱えるテレパシーや透明視認（25〜55 ターン前後）より長くしている。明かりの代わりになる分、赤外線視力（100＋1d100）の半分にしている。5MP で平均 75 ターンなので、1MP あたり 15 ターンになる。</li>
+<li>職業ごとの値: 聖騎士・練気術師・魔法戦士は Lv6・6MP・難度 43、修行僧・盗賊・赤魔道師は Lv8・7MP・難度 46、レンジャーは Lv9・7MP・難度 49、ハイメイジは Lv2・4MP・難度 34、プリーストは Lv4・4MP・難度 37 になる。</li>
 <li>補足: 暗視は今は忍者の固定の能力で、時限効果としては存在しない。この読みなら新しい時限効果が要る。赤外線視力の強化と読むなら既存の時限効果で足りる。</li>
 </ul>
 <h3>暗黒の矢（基準 Lv・威力・MP・難度の変更）</h3>
@@ -1671,7 +1766,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-21 18:10 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-21 18:14 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
