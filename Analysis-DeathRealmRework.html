@@ -511,8 +511,8 @@
 <tr>
 <td>急速回復</td>
 <td>7（仮）</td>
-<td>未定</td>
-<td>未定</td>
+<td>7（仮）</td>
+<td>30（仮）</td>
 <td>追加</td>
 <td>一定時間、急速回復を得る</td>
 </tr>
@@ -790,7 +790,46 @@
 <h3>急速回復</h3>
 <ul>
 <li>決まっていること: 1 冊目に置く。</li>
-<li>仮の値: 一定時間、急速回復を得る。既存の時限の急速回復をそのまま使える。持続は未定。</li>
+<li>仮の値: 基準 Lv7・7MP・難度 30。持続は 80＋1d80 ターン。一定時間、急速回復を得る。既存の時限の急速回復をそのまま使える。</li>
+<li>急速回復の中身: HP と MP の自然回復が 2 倍になる。その代わり、満腹度が速く減る。装備の急速回復とは重ならない。</li>
+<li>既存の呪文との比較: 時限の急速回復を得る呪文は、匠の回復力強化だけである。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>呪文</th>
+<th>領域</th>
+<th>基準 Lv</th>
+<th>MP</th>
+<th>難度</th>
+<th>持続</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急速回復</td>
+<td>暗黒（案）</td>
+<td>7（仮）</td>
+<td>7（仮）</td>
+<td>30（仮）</td>
+<td>80＋1d80（仮）</td>
+</tr>
+<tr>
+<td>回復力強化</td>
+<td>匠</td>
+<td>2</td>
+<td>2</td>
+<td>20</td>
+<td>80＋1d80</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>MP: 1 冊目の呪文は、MP が基準 Lv とほぼ同じである。それに合わせて 7MP にしている。平均 120 ターン続くので、1MP あたり約 17 ターンになる。</li>
+<li>難度: 匠の回復力強化（20）は基準 Lv2 の呪文である。基準 Lv7 に合わせて、1 冊目の同じあたりの呪文（アンデッド従属の 30、吸血の仮の値 30）にそろえている。</li>
+<li>持続: 回復力強化と同じにしている。</li>
+<li>職業ごとの値: 聖騎士・練気術師・魔法戦士は Lv9・8MP・難度 33、修行僧・盗賊・赤魔道師は Lv11・9MP・難度 36、レンジャーは Lv12・10MP・難度 39、ハイメイジは Lv3・5MP・難度 24、プリーストは Lv5・6MP・難度 27 になる。</li>
+<li>補足: 満腹度が速く減る分は、同じ 1 冊目の吸血で補える。装備で急速回復を持っていると、この呪文の効果は無い。</li>
 </ul>
 <h3>吸血</h3>
 <ul>
@@ -1672,7 +1711,7 @@
 <tr>
 <td>6</td>
 <td>追加する呪文の MP・難度・持続</td>
-<td>暗黒の霧・急速回復・無生物感知の MP と難度が未定。ほかも仮の値が多い</td>
+<td>暗黒の霧・無生物感知の MP と難度が未定。ほかも仮の値が多い</td>
 </tr>
 <tr>
 <td>7</td>
@@ -1766,7 +1805,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-21 18:14 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-21 18:17 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
