@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>職業魔法の習得レベル・消費MP・難易度（得意さの段階） · 変愚蛮怒 データ仕様</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-header">
+<div class="search-wrap"><input id="search" type="search" placeholder="ページ・モンスター名で検索 / search pages…" autocomplete="off" spellcheck="false"><div id="results" class="results"></div></div>
+</header>
+<div class="layout"><aside class="sidebar"><ul>
+<li><a href="index.html">🏠 ホーム / Home</a></li>
+</ul>
+<h3>📖 データ仕様 / Data Reference</h3>
+<ul>
+<li><a href="Races.html">🧬 種族 / Races</a></li>
+<li><a href="Classes.html">🧑‍🚀 職業 / Classes</a>
+<ul>
+<li><a href="Class-Magic.html">🎓 クラス別魔法 / Class Magic</a></li>
+</ul>
+</li>
+<li><a href="Personalities.html">🙂 性格 / Personalities</a></li>
+<li><a href="Monsters.html">👹 モンスター / Monsters</a>
+<ul>
+<li><a href="Monsters-by-Symbol.html">🔤 記号から / By symbol</a></li>
+<li><a href="Monsters-by-Name.html">🔎 名前で検索 / By name</a></li>
+<li><a href="Monster-Resistance.html">🛡️ 耐性表 / Resistance table</a></li>
+</ul>
+</li>
+<li><a href="Items.html">🗡️ アイテム / Items</a></li>
+<li><a href="Artifacts.html">💎 アーティファクト / Artifacts</a></li>
+<li><a href="Dungeons.html">🏰 ダンジョン / Dungeons</a></li>
+<li><a href="Quests.html">📜 クエスト / Quests</a></li>
+<li><a href="Terrain.html">🌲 地形 / Terrain</a></li>
+<li><a href="Spells.html">✨ 呪文 / Spells</a></li>
+<li><a href="Arena.html">🏟️ アリーナ（テルモラ闘技場） / Telmora Arena</a></li>
+<li><a href="GameModes.html">🎮 ゲームモード / Game Modes</a></li>
+<li><a href="GameOptions.html">⚙️ ゲームオプション / Game Options</a></li>
+<li><a href="Ironman.html">🛡️ 鉄人オプション / Ironman</a>
+<ul>
+<li><a href="Ironman-Shops.html">店を使用しない / Shops</a></li>
+<li><a href="Ironman-SmallestFloor.html">最小フロア / Smallest floor</a></li>
+<li><a href="Ironman-ForceArenaFloor.html">アリーナフロア強制 / Arena floor</a></li>
+<li><a href="Ironman-Rooms.html">常に特殊な部屋 / Unusual rooms</a></li>
+<li><a href="Nightmare.html">悪夢モード / Nightmare</a></li>
+<li><a href="Ironman-Downward.html">帰還・上り階段なし / Downward</a></li>
+</ul>
+</li>
+</ul>
+<h3><a href="Analysis.html">🔬 解析 / Analysis</a></h3>
+<ul>
+<li>⚔️ 戦闘 / Combat
+<ul>
+<li><a href="Analysis-MeleeWeapon.html">近接武器攻撃</a></li>
+<li><a href="Analysis-MartialArts.html">近接素手攻撃</a></li>
+<li><a href="Analysis-Shooting.html">射撃攻撃</a></li>
+<li><a href="Analysis-Critical.html">会心の一撃</a></li>
+<li><a href="Analysis-Blows.html">攻撃回数</a></li>
+<li><a href="Analysis-HitChance.html">命中率計算</a></li>
+<li><a href="Analysis-MagicAttribute.html">魔術属性攻撃</a></li>
+<li><a href="Analysis-ChaosEffect.html">カオス的効果</a></li>
+</ul>
+</li>
+<li>👹 モンスター / Monsters
+<ul>
+<li><a href="Analysis-MonsterGen.html">モンスター生成</a></li>
+<li><a href="Analysis-SpecialRooms.html">特殊部屋生成</a></li>
+<li><a href="Analysis-MonsterMelee.html">モンスターの近接攻撃</a></li>
+<li><a href="Analysis-MonsterSpells.html">モンスターの攻撃魔法</a></li>
+<li><a href="Analysis-MonsterFlags.html">モンスターフラグ</a></li>
+<li><a href="Analysis-MonsterAI.html">モンスターの行動決定</a></li>
+<li><a href="Analysis-MonsterDeath.html">モンスター死亡処理</a></li>
+<li><a href="Analysis-DrainCharge.html">敵打撃の充填魔力吸収処理</a></li>
+</ul>
+</li>
+<li>🧙 キャラクター / Character
+<ul>
+<li><a href="Analysis-Experience.html">経験値</a></li>
+<li><a href="Analysis-HitPoints.html">最大HP（ヒットポイント）</a></li>
+<li><a href="Analysis-StatMax.html">能力の最大値</a></li>
+<li><a href="Analysis-StatGain.html">能力が上昇時にどれだけ増えるか</a></li>
+<li><a href="Analysis-Skills.html">技能・熟練度</a></li>
+<li><a href="Analysis-Regen.html">自然回復</a></li>
+<li><a href="Analysis-Speed.html">加速内部値</a></li>
+<li><a href="Analysis-TimedEffects.html">一時的効果</a></li>
+<li><a href="Analysis-Stun.html">朦朧処理</a></li>
+<li><a href="Analysis-SavingThrow.html">魔法防御</a></li>
+<li><a href="Analysis-Mutation.html">突然変異</a></li>
+<li><a href="Analysis-Curse.html">呪い</a></li>
+<li><a href="Analysis-Android.html">アンドロイドのレベル</a></li>
+<li><a href="Analysis-Autoroller.html">オートローラー</a></li>
+<li><a href="Analysis-ChaosPatron.html">カオスパトロンからの報酬</a></li>
+<li><a href="Analysis-ClassMagicDerivation.html">職業魔法の習得レベル・消費MP・難易度（得意さの段階）</a></li>
+<li><a href="Analysis-DarkRealmPenalty.html">暗黒領域の失敗ペナルティ</a></li>
+<li><a href="Analysis-ArmorManaPenalty.html">最大MPへの装備重量ペナルティ</a></li>
+<li><a href="Analysis-Riding.html">騎乗時処理</a></li>
+<li>🛡️ <a href="Resistances.html">プレイヤー耐性一覧 / Resistances</a></li>
+<li>🧬 <a href="Mutations.html">突然変異一覧 / Mutations</a>
+<ul>
+<li><a href="Mutations-Activatable.html">発動型</a> ・ <a href="Mutations-Random.html">ランダム発動型</a> ・ <a href="Mutations-Constant.html">常時型</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>🎒 アイテム / Items
+<ul>
+<li><a href="Analysis-ItemGeneration.html">アイテム生成（良品・優品・エゴ・アーティファクト）</a></li>
+<li><a href="Analysis-ItemLevel.html">アイテムレベルが決まるルール</a></li>
+<li><a href="Analysis-DeviceUse.html">魔法道具使用成功率</a></li>
+<li><a href="Analysis-EatMagic.html">魔力喰い</a></li>
+<li><a href="Analysis-WeaponRepair.html">折れた武器修復</a></li>
+<li><a href="Analysis-Recharge.html">魔力充填</a></li>
+</ul>
+</li>
+<li>⚙️ システム・その他 / System
+<ul>
+<li><a href="Score.html">スコアの算出方法 / Scoring</a></li>
+<li><a href="Analysis-FloorGeneration.html">フロア生成</a></li>
+<li><a href="Analysis-Store.html">店舗</a></li>
+<li><a href="Analysis-Rumor.html">噂</a></li>
+<li><a href="Analysis-Autopick.html">自動拾い</a></li>
+<li><a href="Analysis-Glass.html">ガラス地形</a></li>
+<li><a href="Analysis-AncientGrudge.html">太古の怨念</a></li>
+<li><a href="Analysis-WizardCommand.html">ウィザードコマンド</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-LaunchOptions.html">起動オプション</a></li>
+<li><a href="Analysis-AttributeTypes.html">AttributeType 一覧</a></li>
+</ul>
+</li>
+<li>🛠️ 開発 / Development
+<ul>
+<li><a href="Analysis-BotJsonOutput.html">Bot向けJSON出力モード</a></li>
+<li><a href="Analysis-FixedQuestJsonc.html">固定クエストのJSONC移行</a></li>
+<li><a href="Analysis-ClassMagicAptitude.html">職業魔法の得意さの段階（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort.html">憑依術師の移植案（仮仕様）</a></li>
+<li><a href="Analysis-SnatcherPort-Appendix.html">憑依術師の移植案（仮仕様）: 試算の付録</a></li>
+<li><a href="Analysis-DeathRealmRework.html">暗黒領域の調整案（仮仕様）</a></li>
+<li><a href="Development-Tests.html">テスト対象一覧 / Test targets</a></li>
+</ul>
+</li>
+</ul>
+</aside><main class="content"><h1>職業魔法の習得レベル・消費MP・難易度（得意さの段階）</h1>
+<p><a href="Analysis.html">← 解析 / Analysis</a></p>
+<blockquote>
+<p>✅ <strong>本家の <code>develop</code> にマージ済みの内容です</strong>（<a href="https://github.com/hengband/hengband/issues/5905">Issue #5905</a>、2026 年 11 月 23 日に完了）。
+検討中だった設計案は <a href="Analysis-ClassMagicAptitude.html">職業魔法の得意さの段階（仮仕様）</a> に残してあります。このページは、そのうち実際に入ったものを、入った形でまとめます。</p>
+</blockquote>
+<h2>要点</h2>
+<ul>
+<li>職業別の魔法の値（習得レベル・消費MP・難易度・初回経験値倍率）は、定義ファイルに 1 つずつ書かれた数値ではなくなりました。
+<strong>魔法の基準値</strong>と<strong>職業×領域の得意さの段階</strong>から、ゲームの読み込み時に式で求めます。</li>
+<li>基準値は <code>lib/edit/SpellDefinitions.jsonc</code> の各魔法（13 領域 × 32 = 416 魔法）にあります。
+魔法領域 10 個は移行前のメイジの値、歌・武芸・呪術は移行前の固定の表（<code>technic_info</code>）の値です。</li>
+<li>段階は <code>lib/edit/ClassMagicDefinitions.jsonc</code> の職業×領域に整数で 1 つ書きます。0 が基準値のまま（メイジ相当）、<strong>正が得意、負が不得意</strong>です。</li>
+<li>式は 1 つで、段階 1 つあたりの動き（<code>aptitude_steps</code>）の 3 つの数だけを持ちます。段階ごとの表は持ちません。</li>
+<li>仮仕様の式・動きの 3 つの数・職業×領域の段階・例外は、<strong>どれも変わらずに入りました</strong>。
+変わったのは定義の書き方の細部と、読み込み時の検査です（下の「仮仕様から変わった点」）。</li>
+<li><code>ClassMagicDefinitions.jsonc</code> は 18,951 行から 793 行になりました。魔法を追加・調整するときは、基準値を 1 か所直せば全職業に反映されます。</li>
+</ul>
+<h2>導出の式</h2>
+<p>式は <code>src/spell/magic-aptitude.cpp</code> の <code>derive_magic_by_aptitude()</code> で、整数演算です。
+L・M・D は <code>aptitude_steps</code> の 3 つ、a はその魔法に使う段階です
+（魔法ごとの段階があればそれ、無ければ領域の段階。第二領域用の表では、領域の段階の代わりに <code>aptitude_as_second</code> を使います）。</p>
+<pre><code class="language-text">動き        = 基準Lv × (50 − 基準Lv) × L × a / 5000 を、0 から遠い側へ四捨五入
+learn_level = 基準Lv − 動き を 1〜50 に収める
+mana_cost   = 基準MP × (100 − M × a) / 100 を四捨五入し、1 以上にする
+difficulty  = 基準の難易度 − D × a を 0〜100 に収める
+first_cast_exp_rate = 基準のまま
+</code></pre>
+<p>今の定義の L・M・D は次のとおりです。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>記号</th>
+<th>項目</th>
+<th>値</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td><code>learn_level_percent</code></td>
+<td>30</td>
+<td>習得レベルの動き（基準 × (50 − 基準) / 50 に対する百分率）</td>
+</tr>
+<tr>
+<td>M</td>
+<td><code>mana_cost_percent</code></td>
+<td>15</td>
+<td>消費MP の倍率の動き（百分率）</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>difficulty</code></td>
+<td>3</td>
+<td>難易度の動き</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>習得レベルは「基準 × (50 − 基準) / 50 × (L × 段階)%」だけ動きます。基準が 25 のとき最も大きく動き、1 や 50 に近いほど動きが小さくなります。
+基準が 50 の魔法は、段階によらず 50 です。不得意な職業でも高位の魔法がレベル 50 に張り付きにくいので、巻ごとの倍率のような特例はありません。</li>
+<li>動きの四捨五入は 0 から遠い側へ行うので、得意と不得意で動きが対称になります。</li>
+<li>消費MP の倍率 <code>100 − M × a</code> が 1 未満になる段階と、消費MP が 2047 を超える組み合わせは、読み込みのエラーです（今の定義では起きません）。</li>
+<li>習得できない魔法（下の「習得できる巻と習得できない魔法」）は式を通さず、習得できないままです。</li>
+</ul>
+<h2>段階ごとの早見表</h2>
+<p>今の L・M・D で求めた値です。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>段階</th>
+<th>−3</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>+1</th>
+<th>+2</th>
+<th>+3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>消費MP</td>
+<td>×145%</td>
+<td>×130%</td>
+<td>×115%</td>
+<td>×100%</td>
+<td>×85%</td>
+<td>×70%</td>
+<td>×55%</td>
+</tr>
+<tr>
+<td>難易度</td>
+<td>+9</td>
+<td>+6</td>
+<td>+3</td>
+<td>0</td>
+<td>−3</td>
+<td>−6</td>
+<td>−9</td>
+</tr>
+</tbody>
+</table></div>
+<p>習得レベル（左端が基準の習得レベル）:</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>基準 Lv</th>
+<th>−3</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>+1</th>
+<th>+2</th>
+<th>+3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9</td>
+<td>8</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>12</td>
+<td>11</td>
+<td>9</td>
+<td>7</td>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>17</td>
+<td>15</td>
+<td>12</td>
+<td>10</td>
+<td>8</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>20</td>
+<td>17</td>
+<td>15</td>
+<td>12</td>
+<td>9</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>24</td>
+<td>21</td>
+<td>18</td>
+<td>15</td>
+<td>12</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr>
+<td>20</td>
+<td>31</td>
+<td>27</td>
+<td>24</td>
+<td>20</td>
+<td>16</td>
+<td>13</td>
+<td>9</td>
+</tr>
+<tr>
+<td>25</td>
+<td>36</td>
+<td>33</td>
+<td>29</td>
+<td>25</td>
+<td>21</td>
+<td>17</td>
+<td>14</td>
+</tr>
+<tr>
+<td>30</td>
+<td>41</td>
+<td>37</td>
+<td>34</td>
+<td>30</td>
+<td>26</td>
+<td>23</td>
+<td>19</td>
+</tr>
+<tr>
+<td>35</td>
+<td>44</td>
+<td>41</td>
+<td>38</td>
+<td>35</td>
+<td>32</td>
+<td>29</td>
+<td>26</td>
+</tr>
+<tr>
+<td>40</td>
+<td>47</td>
+<td>45</td>
+<td>42</td>
+<td>40</td>
+<td>38</td>
+<td>35</td>
+<td>33</td>
+</tr>
+<tr>
+<td>45</td>
+<td>49</td>
+<td>48</td>
+<td>46</td>
+<td>45</td>
+<td>44</td>
+<td>42</td>
+<td>41</td>
+</tr>
+<tr>
+<td>48</td>
+<td>50</td>
+<td>49</td>
+<td>49</td>
+<td>48</td>
+<td>47</td>
+<td>47</td>
+<td>46</td>
+</tr>
+<tr>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<h2>職業×領域の段階</h2>
+<p><code>develop</code> の定義から生成した表です。職業名から、その職業の全魔法の今の値（<a href="Class-Magic.html">クラス別魔法</a>）に移動できます。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>職業</th>
+<th>領域</th>
+<th>段階</th>
+<th>第二領域に選んだときの段階</th>
+<th>習得できる巻</th>
+<th>魔法ごとの段階</th>
+<th>習得できない魔法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Class-Magic-mage.html">メイジ</a></td>
+<td>生命</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-priest.html">プリースト</a></td>
+<td>生命</td>
+<td>+2</td>
+<td>+1</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>+1</td>
+<td>0</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>+1</td>
+<td>0</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>+1</td>
+<td>0</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-rogue.html">盗賊</a></td>
+<td>仙術</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>6</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-ranger.html">レンジャー</a></td>
+<td>仙術</td>
+<td>−3</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>−3</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>4</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−3</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>6</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>−3</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>5</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>−3</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-paladin.html">パラディン</a></td>
+<td>暗黒</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>1 魔法は +2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-warrior-mage.html">魔法戦士</a></td>
+<td>生命</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-chaos-warrior.html">混沌の戦士</a></td>
+<td>カオス</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-monk.html">修行僧</a></td>
+<td>生命</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-high-mage.html">ハイ=メイジ</a></td>
+<td>生命</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>+2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-tourist.html">観光客</a></td>
+<td>秘術</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>1 魔法は +3</td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-beastmaster.html">魔獣使い</a></td>
+<td>トランプ</td>
+<td>−2</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>14 魔法は 0</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-sorcerer.html">スペルマスター</a></td>
+<td>生命</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-red-mage.html">赤魔道師</a></td>
+<td>生命</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>仙術</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>カオス</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>トランプ</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>秘術</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>悪魔</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>−2</td>
+<td>—</td>
+<td>2 冊目まで</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="Class-Magic-forcetrainer.html">練気術師</a></td>
+<td>生命</td>
+<td>0</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>自然</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>暗黒</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>匠</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>破邪</td>
+<td>−1</td>
+<td>—</td>
+<td>4 冊すべて</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>メイジとスペルマスターは全領域が段階 0 で、基準値そのものです。</li>
+<li>プリーストは、第一領域に選んだ領域が一回り得意になります（生命は第一領域で +2・第二領域で +1、暗黒・悪魔・破邪は第一領域で +1・第二領域で 0）。</li>
+<li>赤魔道師は、秘術以外の 9 領域が 2 冊目までです。</li>
+<li>「魔法ごとの段階」と「習得できない魔法」の中身は次の表のとおりです。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>職業</th>
+<th>領域</th>
+<th>扱い</th>
+<th>魔法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>盗賊</td>
+<td>仙術</td>
+<td>習得できない</td>
+<td>無傷の球</td>
+</tr>
+<tr>
+<td>盗賊</td>
+<td>暗黒</td>
+<td>習得できない</td>
+<td>反魂の術、抹殺、死の言魂、経験値復活、周辺抹殺、地獄の劫火</td>
+</tr>
+<tr>
+<td>盗賊</td>
+<td>トランプ</td>
+<td>習得できない</td>
+<td>サイバーデーモンのカード、地獄のカード、古代ドラゴンのカード</td>
+</tr>
+<tr>
+<td>盗賊</td>
+<td>匠</td>
+<td>習得できない</td>
+<td>癒し、魔法の鎧、属性への免疫</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>仙術</td>
+<td>習得できない</td>
+<td>怪物追放、無傷の球</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>カオス</td>
+<td>習得できない</td>
+<td>悪魔召喚、魔力の嵐、ログルスのブレス、虚無召来</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>暗黒</td>
+<td>習得できない</td>
+<td>抹殺、暗黒の嵐、経験値復活、周辺抹殺、地獄の劫火、幽体化</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>トランプ</td>
+<td>習得できない</td>
+<td>怪物追放、サイバーデーモンのカード、デーモンのカード、地獄のカード、古代ドラゴンのカード</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>秘術</td>
+<td>習得できない</td>
+<td>千里眼</td>
+</tr>
+<tr>
+<td>レンジャー</td>
+<td>悪魔</td>
+<td>習得できない</td>
+<td>破滅の手、グレーターデーモン召喚、炎の嵐、地獄嵐、深淵招来、魔王変化</td>
+</tr>
+<tr>
+<td>パラディン</td>
+<td>破邪</td>
+<td>段階 +2（領域は −1）</td>
+<td>啓明</td>
+</tr>
+<tr>
+<td>観光客</td>
+<td>秘術</td>
+<td>段階 +3（領域は −1）</td>
+<td>鑑定</td>
+</tr>
+<tr>
+<td>観光客</td>
+<td>秘術</td>
+<td>習得できない</td>
+<td>電撃、軽傷の治癒、魔法 感知、重傷の治癒、テレポート・レベル、元素の球、全感知、千里眼</td>
+</tr>
+<tr>
+<td>魔獣使い</td>
+<td>トランプ</td>
+<td>段階 0（領域は −2）</td>
+<td>蜘蛛のカード、動物のカード、移動のカード、カミカゼのカード、スピード・モンスター、位置交換のカード、爬虫類のカード、モンスターのカード、ハウンドのカード、予見のカード、知識のカード、回復モンスター、ドラゴンのカード、古代ドラゴンのカード</td>
+</tr>
+<tr>
+<td>魔獣使い</td>
+<td>トランプ</td>
+<td>習得できない</td>
+<td>幻霊召喚、アンデッドのカード、サイバーデーモンのカード、隕石のカード、デーモンのカード、地獄のカード</td>
+</tr>
+</tbody>
+</table></div>
+<h2>第一領域と第二領域</h2>
+<p>同じ領域を第一領域にも第二領域にも選べる職業では、位置によって値を変えられます。</p>
+<ul>
+<li>読み込み時に、職業ごとに<strong>第一領域用</strong>と<strong>第二領域用</strong>の 2 つの表を作ります（<code>player_magic</code> の <code>info</code> と <code>info_second</code>）。
+<code>aptitude_as_second</code> を書いた領域だけ、2 つの表の中身が違います。今の定義で違うのは、プリーストの生命・暗黒・悪魔・破邪です。</li>
+<li><code>aptitude_as_second</code> を書けるのは、その職業が第一領域にも第二領域にも選べる領域だけです。</li>
+<li>魔法ごとの段階（<code>overrides</code>）は、2 つの表の両方に効きます。</li>
+<li>どちらの表を引くかは <code>PlayerRealm::position_of()</code> が領域の位置から決めます。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>領域の状態</th>
+<th>引く表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二領域として選んでいる</td>
+<td>第二領域用</td>
+</tr>
+<tr>
+<td>第一領域として選んでいる</td>
+<td>第一領域用</td>
+</tr>
+<tr>
+<td>選んでいない（スペルマスター・赤魔道師）</td>
+<td>第一領域用</td>
+</tr>
+<tr>
+<td>選んでいない（ほかの職業）で、第二領域に選べる領域</td>
+<td>第二領域用</td>
+</tr>
+<tr>
+<td>選んでいない（ほかの職業）で、第二領域に選べない領域</td>
+<td>第一領域用</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>選んでいない領域の行は、まだ選んでいない領域の魔法書を読んだときの表示に効きます。
+たとえば、生命が第一領域のプリーストが破邪の魔法書を読むと、破邪を第二領域に選んだときの値（段階 0）が出ます。</li>
+<li>スポイラーの職業別魔法表は、2 つの表の値が違う領域について、第一領域用の表に続けて「（第二領域）」の表も出します。</li>
+</ul>
+<h2>習得できる巻と習得できない魔法</h2>
+<ul>
+<li><strong><code>max_book</code>（習得できる巻数）</strong>: この巻より後ろの魔法書は、読むことも学ぶことも唱えることもできません（<code>PlayerRealm::can_use_book()</code>）。
+以前は赤魔道師を名指しした固定の条件でしたが、どの職業のどの領域にも書ける値になりました。今これを持つのは赤魔道師だけです。</li>
+<li><strong><code>unlearnable</code>（習得できない魔法）</strong>: 習得できる巻にあるが、その職業は習得できない魔法の一覧です。</li>
+<li>習得できない魔法は、「習得レベル 99」ではなく<strong>習得レベルの値が無い</strong>ことで表します。
+<code>magic_type</code> の習得レベルは <code>tl::optional</code> の private なメンバーで、<code>is_learnable()</code> と <code>can_learn_at(level)</code> で判定します。
+スポイラーでは習得レベルを <code>--</code> と書きます。</li>
+<li>魔法を使わない職業は、<code>first_spell_level</code> に 99 を書くのではなく、項目ごと省略します。魔法書を使う職業では省略できません。</li>
+</ul>
+<h2>技能領域（歌・武芸・呪術）</h2>
+<ul>
+<li>歌・武芸・呪術は <code>ClassMagicDefinitions.jsonc</code> には書きません（書くと読み込みのエラーです）。段階は常に 0 で、職業によらず基準値のままです。</li>
+<li>ソースに固定されていた表 <code>technic_info</code>（<code>src/spell/technic-info-table.cpp</code>）は削除されました。
+起動時に、全職業の表の技能領域の行へ基準値を写します（<code>player_magic::set_technic_base_values()</code>）。値は移行前と同じです。</li>
+</ul>
+<h2>データ形式</h2>
+<p><code>ClassMagicDefinitions.jsonc</code> は、ルートの <code>aptitude_steps</code> と、職業ごとの領域の要素（段階と例外）になりました。
+職業単位の項目（<code>spell_type</code>、<code>magic_status</code>、<code>armour_weight_limit</code> など）は以前のままです。次は実際の定義からの抜粋です。</p>
+<pre><code class="language-jsonc">{
+  &quot;version&quot;: 2,
+  // 段階 1 つあたりの動き
+  &quot;aptitude_steps&quot;: { &quot;learn_level_percent&quot;: 30, &quot;mana_cost_percent&quot;: 15, &quot;difficulty&quot;: 3 },
+  &quot;classes&quot;: [
+    {
+      &quot;name&quot;: &quot;MAGE&quot;,
+      // ... 職業単位の項目 ...
+      &quot;realms&quot;: [{ &quot;name&quot;: &quot;LIFE&quot; }, { &quot;name&quot;: &quot;SORCERY&quot; } /* ... 段階 0 は領域名だけ ... */],
+    },
+    {
+      &quot;name&quot;: &quot;PRIEST&quot;,
+      // ...
+      &quot;realms&quot;: [
+        { &quot;name&quot;: &quot;LIFE&quot;, &quot;aptitude&quot;: 2, &quot;aptitude_as_second&quot;: 1 }, // 第一領域なら +2、第二領域なら +1
+        { &quot;name&quot;: &quot;SORCERY&quot;, &quot;aptitude&quot;: -1 },
+        { &quot;name&quot;: &quot;DEATH&quot;, &quot;aptitude&quot;: 1, &quot;aptitude_as_second&quot;: 0 },
+        // ...
+      ],
+    },
+    {
+      &quot;name&quot;: &quot;ROGUE&quot;,
+      // ...
+      &quot;realms&quot;: [
+        { &quot;name&quot;: &quot;SORCERY&quot;, &quot;aptitude&quot;: -2, &quot;unlearnable&quot;: [&quot;Globe_of_Invulnerability&quot;] }, // 習得できない魔法
+        // ...
+      ],
+    },
+    {
+      &quot;name&quot;: &quot;PALADIN&quot;,
+      // ...
+      &quot;realms&quot;: [
+        { &quot;name&quot;: &quot;DEATH&quot;, &quot;aptitude&quot;: -1 },
+        { &quot;name&quot;: &quot;CRUSADE&quot;, &quot;aptitude&quot;: -1, &quot;overrides&quot;: [{ &quot;spell_tag&quot;: &quot;Revelation&quot;, &quot;aptitude&quot;: 2 }] }, // この魔法だけ別の段階
+      ],
+    },
+    {
+      &quot;name&quot;: &quot;RED_MAGE&quot;,
+      // ...
+      &quot;realms&quot;: [
+        { &quot;name&quot;: &quot;LIFE&quot;, &quot;aptitude&quot;: -2, &quot;max_book&quot;: 2 }, // 2 冊目まで
+        { &quot;name&quot;: &quot;ARCANE&quot;, &quot;aptitude&quot;: -1 },
+        // ...
+      ],
+    },
+  ],
+}
+</code></pre>
+<p>ルートの項目:</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>意味</th>
+<th>範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>定義の版。2 でなければ読み込みません</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>aptitude_steps.learn_level_percent</code></td>
+<td>習得レベルの動き（L）</td>
+<td>0〜100</td>
+</tr>
+<tr>
+<td><code>aptitude_steps.mana_cost_percent</code></td>
+<td>消費MP の倍率の動き（M）</td>
+<td>0〜50</td>
+</tr>
+<tr>
+<td><code>aptitude_steps.difficulty</code></td>
+<td>難易度の動き（D）</td>
+<td>0〜20</td>
+</tr>
+<tr>
+<td><code>classes</code></td>
+<td>職業の定義。職業の ID 順に、魔法を使わない職業も含めて全職業を書く</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>領域（<code>classes[].realms[]</code>）の項目:</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>意味</th>
+<th>範囲</th>
+<th>省略時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>領域名（魔法の 10 領域）。同じ職業に同じ領域は 1 回だけ</td>
+<td>—</td>
+<td>省略不可</td>
+</tr>
+<tr>
+<td><code>aptitude</code></td>
+<td>得意さの段階</td>
+<td>−9〜9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>aptitude_as_second</code></td>
+<td>第二領域として選んだときの段階</td>
+<td>−9〜9</td>
+<td><code>aptitude</code> と同じ</td>
+</tr>
+<tr>
+<td><code>max_book</code></td>
+<td>習得できる巻数</td>
+<td>1〜3（4 は書かずに省略する）</td>
+<td>4（全巻）</td>
+</tr>
+<tr>
+<td><code>unlearnable</code></td>
+<td>習得できる巻にあるが習得できない魔法の呪文タグの一覧</td>
+<td>—</td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>overrides</code></td>
+<td>領域の段階の代わりに別の段階を使う魔法の一覧（<code>spell_tag</code> と <code>aptitude</code>）</td>
+<td>段階は −9〜9</td>
+<td>なし</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SpellDefinitions.jsonc</code> の各魔法には、基準値の 4 項目が加わりました（どれも必須）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>意味</th>
+<th>範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learn_level</code></td>
+<td>基準の習得レベル</td>
+<td>1〜50</td>
+</tr>
+<tr>
+<td><code>mana_cost</code></td>
+<td>基準の消費MP</td>
+<td>1〜2047</td>
+</tr>
+<tr>
+<td><code>difficulty</code></td>
+<td>基準の難易度</td>
+<td>0〜100</td>
+</tr>
+<tr>
+<td><code>first_cast_exp_rate</code></td>
+<td>初回経験値倍率</td>
+<td>0〜2047</td>
+</tr>
+</tbody>
+</table></div>
+<p>項目の説明と式は、リポジトリの <code>lib/edit/ClassMagicDefinitions.md</code> にもあります。</p>
+<h2>定義の検査</h2>
+<p>ゲームの読み込みと CI（<code>.github/scripts/validate_json.py</code>）の両方が、同じことを確かめます。誤りがあれば、職業・領域・魔法の名前を出して止まります。</p>
+<p>そろっていること:</p>
+<ul>
+<li>全職業のレコードがあること（魔法を使わない職業も <code>realms</code> を空にして書く）。</li>
+<li>職業が第一領域か第二領域に選べる魔法領域が、過不足なく書かれていること（スペルマスターと赤魔道師は 10 領域すべて、魔法を使わない職業は空）。
+選べる領域の表はソースの <code>player-realm.cpp</code> にあり、CI もそれを読みます。</li>
+<li><code>SpellDefinitions.jsonc</code> に 13 領域 × 32 魔法がそろっていて、呪文 ID と魔法書（1 冊に 8 魔法、4 冊まで）の対応が合っていること。</li>
+</ul>
+<p>エラーになる書き方（書かなくても同じ結果になる冗長な書き方も弾きます）:</p>
+<ul>
+<li>同じ領域を 2 度書く。技能領域（歌・武芸・呪術）を書く。</li>
+<li><code>aptitude_as_second</code> に <code>aptitude</code> と同じ値を書く。第一領域にも第二領域にも選べる領域ではないのに <code>aptitude_as_second</code> を書く。</li>
+<li><code>max_book</code> に省略時と同じ 4 を書く。</li>
+<li>同じ魔法を <code>unlearnable</code> と <code>overrides</code> に合わせて 2 回以上書く（習得できない魔法に上書きは書けません）。</li>
+<li><code>max_book</code> より後ろの巻の魔法を <code>unlearnable</code> や <code>overrides</code> に書く（書かなくても習得できません）。</li>
+<li>上書きの段階が、領域の段階（第一領域・第二領域の両方）と同じ。</li>
+<li>導いた値が範囲外になる段階（消費MP の倍率が 1 未満、消費MP が 2047 超）。</li>
+</ul>
+<h2>移行で変わった値</h2>
+<p>値が変わったのは、段階へ移行した 1 本の PR（<a href="https://github.com/hengband/hengband/pull/6160">#6160</a>）だけです。移行の前後を全件比べた結果は次のとおりです。</p>
+<ul>
+<li>比べたのは 2,912 行です（第一領域用の表 2,784 行と、プリーストの第二領域用の表 128 行）。</li>
+<li>習得できる魔法・できない魔法は、1 つも変わっていません。</li>
+<li>2,034 行で値が変わりました。そのうち 1,001 行（第一領域用の表だけなら 930 行）が大きな変化です。
+大きな変化とは、習得レベル ±3 以上、消費MP 25% 以上かつ差 3 以上、難易度 ±10 以上のいずれかです。</li>
+<li>メイジの値は変わっていません（基準値がメイジの値なので）。歌・武芸・呪術の値も変わっていません。</li>
+<li>スペルマスターは、メイジと違っていた破邪の 2 行だけが変わり、メイジと同じになりました（呪い退散の消費MP 25 → 35、太陽の槍の習得レベル 30 → 31）。</li>
+<li>新たに習得レベル 50 になったのは、基準が 50 の生命「究極の耐性」だけです（プリースト 45 → 50、ハイ=メイジ 49 → 50）。</li>
+</ul>
+<p>移行前の職業別の値は手調整で、どの式でも完全には再現できません。段階は、職業×領域ごとに移行前の値に最も近いものを機械的に選び、
+そこから職業の性格と一貫性で手を入れて決めたものです。次の箇所は、移行前より強くなる・弱くなるのを承知で決めています。</p>
+<ul>
+<li>プリースト: 第一領域に選んだ領域が一回り強くなりました。暗黒・悪魔は大きく強くなりました。</li>
+<li>パラディン: 暗黒が魔法戦士と同じ段階まで強くなりました。</li>
+<li>ハイ=メイジ: 全領域で習得が早まり、消費MP が軽くなりました。</li>
+<li>赤魔道師: 仙術・自然・カオスなどで、2 冊目までの魔法が早く、軽くなりました。</li>
+<li>レンジャーと魔法戦士の秘術: メイジと同じ値になりました。</li>
+<li>盗賊: 移行前は序盤だけ極端に遅い形で、段階では表せません。序盤の習得が早まりました。</li>
+<li>レンジャーのトランプ: 少し弱くなりました（第二領域を −3 に揃えたため）。</li>
+</ul>
+<p>職業ごとの全魔法の「移行前 → 移行後」は、仮仕様のページの職業別の一覧にあります。
+その一覧の「新」の値は、<code>develop</code> の定義から求めた値と全 3,008 行で一致します（このページを作るときに照合しました）。</p>
+<ul>
+<li><a href="Analysis-ClassMagicAptitude.html">職業×領域ごとの変わる行の数と、職業別の一覧への入口（仮仕様のページの「職業×領域の段階（初期値）と現行値との違い」）</a></li>
+<li><a href="Analysis-ClassMagicAptitude-Endgame.html">終盤の 4 魔法（魔力の嵐・地獄の劫火・深淵招来・神威）: Lv50 時点の成功率と消費MP</a></li>
+</ul>
+<h2>仮仕様から変わった点</h2>
+<p>式、動きの 3 つの数（30・15・3）、職業×領域の段階、<code>aptitude_as_second</code>、<code>max_book</code>、<code>unlearnable</code>、<code>overrides</code> は、仮仕様と全件同じです。
+違うのは次の点です。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>項目</th>
+<th>仮仕様</th>
+<th>マージされた形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技能領域（歌・武芸・呪術）</td>
+<td>職業×領域の表に段階 0 で載せる（ハイ=メイジの呪術、吟遊詩人の歌、剣術家の武芸）</td>
+<td>定義には書かない（書くとエラー）。職業によらず基準値のまま。結果の値は同じ</td>
+</tr>
+<tr>
+<td>習得できない魔法の表し方</td>
+<td>習得レベル 99・ほかの 3 値は 0</td>
+<td>習得レベルの値なし。スポイラーでは <code>--</code></td>
+</tr>
+<tr>
+<td>魔法を使わない職業</td>
+<td><code>first_spell_level</code> は変えない（99 と書く）</td>
+<td><code>first_spell_level</code> を省略する</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>2.0</code></td>
+<td><code>2</code>（整数）</td>
+</tr>
+<tr>
+<td>段階などの範囲</td>
+<td>決めていない</td>
+<td>段階は −9〜9、<code>aptitude_steps</code> は 0〜100・0〜50・0〜20。導いた値が範囲外ならエラー</td>
+</tr>
+<tr>
+<td>冗長な書き方</td>
+<td>決めていない</td>
+<td>エラーにする（上の「定義の検査」）</td>
+</tr>
+<tr>
+<td>そろっていることの検査</td>
+<td>CI の検査を更新する、とだけ記載</td>
+<td>全職業、選べる領域の過不足、13 領域 × 32 魔法と巻の対応を、読み込みと CI の両方で確かめる</td>
+</tr>
+<tr>
+<td>習得できる巻数の判定</td>
+<td>赤魔道師の固定の条件を <code>max_book</code> に置き換える</td>
+<td>加えて、判定を <code>PlayerRealm::can_use_book()</code> の 1 つにまとめ、どの職業にも効く形にした</td>
+</tr>
+<tr>
+<td>選んでいない領域の魔法書を読むときの値</td>
+<td>記載なし</td>
+<td>第二領域に選べる領域なら、第二領域用の表を使う</td>
+</tr>
+<tr>
+<td>比べた行数</td>
+<td>3,008 行（技能領域の 96 行を含む）</td>
+<td>2,912 行（技能領域を含まない）。変わる行 2,034・大きな変化 1,001 は同じ</td>
+</tr>
+</tbody>
+</table></div>
+<h2>互換性</h2>
+<ul>
+<li>セーブデータの形式は変わっていません（魔法は番号で保存されます）。</li>
+<li>習得レベルが上がった魔法は、移行前のセーブデータを読み込んだときに「忘れた」と表示されることがあります。レベルが届けば、また思い出します。</li>
+<li>古い形式（<code>version</code> が 2 でない）の <code>ClassMagicDefinitions.jsonc</code> と、基準値の無い <code>SpellDefinitions.jsonc</code> は読み込めません。</li>
+</ul>
+<h2>マージされた PR</h2>
+<p>挙動の変わらないものを先に入れ、値が変わるものを 1 本にまとめる、という仮仕様の進め方のとおりに入りました。日付は 2026 年、日本時間です。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>PR</th>
+<th>マージ日</th>
+<th>内容</th>
+<th>ゲームの値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6141">#6141</a></td>
+<td>11/16</td>
+<td><code>SpellDefinitions.jsonc</code> の全 416 魔法に基準値 4 つを持たせる（読み込みと検査だけ）</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6143">#6143</a></td>
+<td>11/16</td>
+<td>職業魔法の表を第一領域用と第二領域用に分け、領域の位置で引く</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6148">#6148</a></td>
+<td>11/17</td>
+<td>歌・武芸・呪術の値を基準値から引き、<code>technic_info</code> を削除する</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6149">#6149</a></td>
+<td>11/19</td>
+<td>領域に <code>max_book</code> を持たせ、赤魔道師の固定の条件を置き換える</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6155">#6155</a></td>
+<td>11/21</td>
+<td>習得できない魔法と魔法を使わない職業を、99 ではなく値なしで表す（<code>unlearnable</code> の追加）</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6159">#6159</a></td>
+<td>11/21</td>
+<td>習得レベルを直接比べられない形にする（<code>magic_type</code> の習得レベルを private に）</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6160">#6160</a></td>
+<td>11/22</td>
+<td><strong>職業別の値を得意さの段階から求める</strong>（式の追加、定義の version 2、<code>ClassMagicDefinitions.md</code>）</td>
+<td><strong>変わる</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6161">#6161</a></td>
+<td>11/22</td>
+<td>ルートの定義の誤りの見出しを直し、全領域を使う職業の判定を 1 つの関数にまとめる</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6162">#6162</a></td>
+<td>11/22</td>
+<td>必殺剣の一覧で、定義に抜けた枠があると選んだのと違う技が出るのを直す</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6166">#6166</a></td>
+<td>11/22</td>
+<td>レビューでの提案 3 件（自動拾いの全領域職の判定、版の診断、必殺剣の一覧の数）</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6168">#6168</a></td>
+<td>11/23</td>
+<td>選んでいない領域の魔法書を読むときの表、魔法の定義がそろっていることの検査、診断に領域名を出す</td>
+<td>表示だけ変わる</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6174">#6174</a></td>
+<td>11/23</td>
+<td><code>max_book</code> の 4 を読み込みでもエラーにし、スポイラーの第二領域の表の判定にテストを足す</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hengband/hengband/pull/6177">#6177</a></td>
+<td>11/23</td>
+<td>職業のレコードが丸ごと抜けた定義を、読み込みと CI で弾く</td>
+<td>変わらない</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<blockquote>
+<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.md</code>, <code>lib/edit/SpellDefinitions.jsonc</code>, <code>src/spell/magic-aptitude.cpp</code>, <code>src/definitions-reader/magic-reader.cpp</code>, <code>src/player/player-realm.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
+生成 / Generated: 2026-12-23 04:13 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+</blockquote>
+</main></div>
+<script src="app.js"></script>
+</body></html>
