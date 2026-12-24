@@ -142,6 +142,302 @@
 <p><a href="Classes.html">← 職業一覧 / Classes</a> ・ <a href="index.html">🏠 ホーム / Home</a></p>
 <h2>概要</h2>
 <p>踊り子は、ひらりとかわしながら戦い、舞を見せて敵を惑わす軽装の戦士です。魔法は使えませんが、止まらずに動き続けるほど「拍」が溜まり、回避や技の威力が高まります。広い場所で多くの敵に見られているときに最も力を発揮し、狭い通路や足を止めた殴り合いは苦手です。自ら光を放つため隠密は苦手です。舞の効きには魅力が影響します。</p>
+<h2>固有システム・特殊能力</h2>
+<p>踊り子は MP を使わず、「拍」を溜めて戦う職業である。拍は 0〜10 の値で、動き続けると溜まり、足を止めると減る。拍があるだけで回避 (AC)・光源・歩く速さが上がり、技の威力と「舞」の効きも拍で決まる。処理は <code>player-dancer.cpp</code>、計算式は <code>dancer-beat-calculator.cpp</code>、技は <code>mind-dancer.cpp</code> にある。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>能力</th>
+<th style="text-align:right">最低Lv</th>
+<th style="text-align:right">消費</th>
+<th>能力値</th>
+<th style="text-align:right">難度</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舞う</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>CHR</td>
+<td style="text-align:right">0</td>
+<td>舞を 1 つ選んで舞い続け、拍に応じた効果を得る。舞を切り替えるかやめると拍が半分になる。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>拍の増減</h3>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>きっかけ</th>
+<th>拍の変化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 マス移動する</td>
+<td>+1。直前の移動から向きを変えると +2（同じ向きと、真後ろへ戻る向きは +1）</td>
+</tr>
+<tr>
+<td>足さばき（ステップ斬り・すれ違い・パ・ド・ドゥ）の攻撃をする</td>
+<td>+1（移動の分とは別に溜まる）</td>
+</tr>
+<tr>
+<td>移動しない行動をする（通常の打撃を含む）</td>
+<td>−2。ローブ『アメノウズメ』を着ていると −1</td>
+</tr>
+<tr>
+<td>舞を切り替える、舞をやめる</td>
+<td>半分になる。この行動では上の −2 を受けない。舞っていない状態から舞い始めるときは減らない</td>
+</tr>
+<tr>
+<td>1 回のダメージが最大 HP の 1/4 を超える</td>
+<td>−3</td>
+</tr>
+<tr>
+<td>範囲攻撃を見切る</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>決め技（必要な拍が 1 の技）を使う</td>
+<td>0 になる</td>
+</tr>
+<tr>
+<td>休憩する、階を移る、麻痺する、朦朧とする</td>
+<td>0 になる</td>
+</tr>
+<tr>
+<td>アイテムを使う（食べる・飲む・読む・杖・魔法棒・ロッド・発動）</td>
+<td>0 になる</td>
+</tr>
+</tbody>
+</table></div>
+<h3>拍の上限（舞台の広さと観客）</h3>
+<p>観客がいる間は、拍の上限が「舞台の広さ」で決まる。</p>
+<ul>
+<li>観客は、見えていて、敵対していて、眠っておらず、距離 20 以内で射線が通るモンスターである。見えていないモンスターは数えない。</li>
+<li>舞台の広さは、自分を中心とした 5×5 マスのうち、自分のマスを除いた通れるマスの数である（最大 24）。敵のいるマスは数え、ペットのいるマスは数えない。</li>
+<li>上限は <code>通れるマスの数 / 2</code>（最大 10）。20 マス以上あれば 10 になる。幅 1 のまっすぐな通路では通れるマスが 4 なので、上限は 2 である。</li>
+<li>観客がいないときは、舞台の広さを問わず上限は 10 である。</li>
+<li>重い防具を着ていると上限が半分になる。基準は、体・頭・外套・腕・足の防具の重さの合計が <code>100 + Lv × 4</code>（0.1 ポンド単位）を超えることで、「装備が重くて軽やかに舞えない。」と通知される。</li>
+</ul>
+<p>状態欄には、舞の頭文字（舞っていなければ「拍」）と今の拍が出る。色は観客の数を表し、0 体で白、1〜4 体で黄、5 体以上で明るい赤になる。息切れの間は暗い灰色になる。</p>
+<h3>拍で得る効果</h3>
+<p>舞を選ばなくても、拍があれば次の効果を得る。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>効果</th>
+<th>条件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回避</td>
+<td>拍 1〜</td>
+<td>AC が <code>拍 × (Lv + 10) / 10</code> 上がる。観客 1 体につき 10%（最大 100%）上乗せされる。Lv50・拍 10 で +60、観客が 10 体以上なら +120</td>
+</tr>
+<tr>
+<td>見切り</td>
+<td>拍 1〜</td>
+<td>モンスターの範囲攻撃（ブレス、球、ロケットの爆発）のダメージを <code>拍 × 4</code>% 減らし、拍を 1 使う。ボルトとビームは対象外。見切った被弾では上の −3 を受けない</td>
+</tr>
+<tr>
+<td>残像</td>
+<td>直前の行動が移動</td>
+<td>直前にいたマスに残像が出る。モンスターの打撃は <code>拍 × 5 − モンスターのレベル / 3</code>%（ユニークは 1/4）の確率で残像へ向かい、空を切る。残像のマスが隣で別のモンスターがいれば、そのモンスターを殴る。ボルト（ロケットを除く）も同じ確率で残像のマスへ放たれるが、射線上に自分がいれば当たる</td>
+</tr>
+<tr>
+<td>軽業</td>
+<td>拍 1〜</td>
+<td>罠を踏んだとき、<code>拍 × 8</code>% の確率で跳び越える</td>
+</tr>
+<tr>
+<td>軽い足取り</td>
+<td>拍 5〜</td>
+<td>歩く行動力が 100 から 80 になる（広域マップでは効かない）</td>
+</tr>
+<tr>
+<td>スポットライト</td>
+<td>拍 5〜</td>
+<td>光源の半径が +1、拍 10 で +2 になる</td>
+</tr>
+</tbody>
+</table></div>
+<h3>舞</h3>
+<p>職業能力「舞う」で舞を 1 つ選び、やめるまで維持する。舞の効果は拍が 1 以上の間だけ働く。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>舞</th>
+<th style="text-align:right">解禁Lv</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>誘いの舞</td>
+<td style="text-align:right">1</td>
+<td>観客が呪文・射撃・ブレスを使おうとしたとき、<code>拍 × 6 − モンスターのレベル / 2</code>%（ユニークは半分）の確率でやめさせる。</td>
+</tr>
+<tr>
+<td>惑わしの舞</td>
+<td style="text-align:right">5</td>
+<td>行動のたびに、観客 1 体ごとに <code>拍 × 3</code>% の確率で混乱させようとする。混乱の強さは <code>Lv + 拍 × 5</code>。</td>
+</tr>
+<tr>
+<td>見切りの舞</td>
+<td style="text-align:right">8</td>
+<td>距離 <code>拍 × 2</code> 以内の視線の通るモンスターを、透明なものも含めて感知し続ける。盲目でも効く。</td>
+</tr>
+<tr>
+<td>鼓舞の舞</td>
+<td style="text-align:right">12</td>
+<td>加速 <code>拍 / 2</code>（最大 +5）を得る。行動のたびに、視界のペットを拍と同じターン数だけ加速させる。</td>
+</tr>
+<tr>
+<td>幻惑の舞</td>
+<td style="text-align:right">20</td>
+<td>残像に惑わせる確率が 1.5 倍になる。自分を狙ったボルトとビームが <code>拍 × 4 − モンスターのレベル / 4</code>%（ユニークは半分）の確率で隣のマスへ逸れる。</td>
+</tr>
+<tr>
+<td>剣の舞</td>
+<td style="text-align:right">40</td>
+<td>移動するたびに、隣の見えている敵すべてを 1 回ずつ攻撃する。移動の行動力のままで、追加の行動力は使わない。毒針では舞えない。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>技一覧</h3>
+<p>技は MP ではなく拍で使う。必要な拍が 1 の技は「決め技」で、使うと拍を全て使い、効果は使った拍で決まる。必要な拍が 0 の技は拍を使わない。</p>
+<p>表の難度は <code>mind_powers</code> の基本失敗率であり、実際の失敗率ではない。実際の失敗率は、解禁Lv を超えた分のレベルと魅力に応じて下がる。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>名称</th>
+<th style="text-align:right">解禁Lv</th>
+<th style="text-align:right">必要な拍</th>
+<th style="text-align:right">難度</th>
+<th>効果/ダメージ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ステップ斬り</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10</td>
+<td>1 マス動いてから、隣のモンスターを足さばきの攻撃回数で攻撃する。拍は移動と攻撃の両方で溜まる。</td>
+</tr>
+<tr>
+<td>扇の一閃</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td>前方の扇形（届く距離 3、広がり 2）に <a href="Analysis-AttributeType-MISSILE.html">魔力の矢</a> 属性のダメージ <code>拍 × (Lv + 10) / 3</code>。Lv50・拍 10 で 200。</td>
+</tr>
+<tr>
+<td>舞台の下見</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td>距離 <code>拍 × 3</code> までの地形を知る。</td>
+</tr>
+<tr>
+<td>呼び込み</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15</td>
+<td>視界内の見えている眠っている敵を全て起こし、観客にする。</td>
+</tr>
+<tr>
+<td>舞台づくり</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">25</td>
+<td>自分を中心とした半径 2 の壁を崩す。行動力を 300（3 ターン分）使う。</td>
+</tr>
+<tr>
+<td>すれ違い</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15</td>
+<td>隣の見えているモンスターを足さばきの攻撃回数で攻撃し、その向こう側のマスへすり抜ける。</td>
+</tr>
+<tr>
+<td>跳躍</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">25</td>
+<td>距離が拍以内で射線の通る地点へ跳ぶ。反テレポートで防がれる。</td>
+</tr>
+<tr>
+<td>影踏み</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">30</td>
+<td>距離が拍以内で射線の通る敵の向こう側へ回り込み、<code>拍 / 2</code> 回（最低 1 回）攻撃する。各攻撃は武器 1 回分で、当たれば必ず会心になる。素手と毒針では使えない。</td>
+</tr>
+<tr>
+<td>パ・ド・ドゥ</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">30</td>
+<td>隣の見えている敵と位置を入れ替えてから、その敵を足さばきの攻撃回数で攻撃する。動かないモンスターとは入れ替われない。</td>
+</tr>
+<tr>
+<td>喝采</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">35</td>
+<td>観客を全て朦朧とさせる（強さ <code>Lv + 拍 × 5</code>）。HP を <code>拍 × 観客の数 × 3</code> 回復する。</td>
+</tr>
+<tr>
+<td>薔薇投げ</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">40</td>
+<td>1 体に魔力の矢属性のボルトでダメージ <code>拍 × (Lv + 10) / 2</code>。Lv50・拍 10 で 300。反射されることがある。</td>
+</tr>
+<tr>
+<td>魅了</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">40</td>
+<td>観客 1 体ごとに <code>拍 × 8 + Lv − モンスターのレベル</code>%（最大 95%）の確率で友好的にする。ユニーク、クエストの敵、混乱しないモンスターには効かない。反感を持っていると誰にも効かない。</td>
+</tr>
+<tr>
+<td>輪舞</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">40</td>
+<td>使った拍の回数だけ、隣の見えている敵すべてを 1 回ずつ攻撃する。毒針では使えない。</td>
+</tr>
+<tr>
+<td>乱舞</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">45</td>
+<td>使った拍の回数まで、まだ攻撃していない観客をランダムに選んで隣へ飛び込み、足さばきの攻撃回数で攻撃する。毒針では使えない。</td>
+</tr>
+<tr>
+<td>終幕</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">50</td>
+<td>観客全てに魔力の矢属性のダメージ <code>拍 × Lv</code>。Lv50・拍 10 で 500。その後の 3 行動は息が切れて拍が溜まらない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>足さばきの攻撃回数は <code>1 + Lv / 15</code> 回で、通常の攻撃回数より 1 回少ない数が上限になる（最低 1 回）。Lv15 で 2 回、Lv30 で 3 回、Lv45 で 4 回まで増える。</p>
+<h2>戦闘・装備上の特徴</h2>
+<p>通常の打撃は移動しない行動なので、殴り続けると拍が 1 回につき 2 ずつ減る。拍を保って攻撃するには、移動と攻撃を兼ねる足さばき（ステップ斬り・すれ違い・パ・ド・ドゥ）か、Lv40 からの剣の舞を使う。</p>
+<p>足さばきは乗馬中には使えない。見えている罠と、店・建物・クエストの出入口のマスへは踏み込まない。恐怖の状態や、打撃のできないダンジョンでは、攻撃を伴う技は手番も拍も使わずに断られ、剣の舞も斬らない。</p>
+<p>毒針を持っていると、剣の舞・輪舞・乱舞・影踏みは使えない。影踏みは会心の出る武器が要るので、素手でも使えない。影踏みでは突然変異の自然攻撃は加わらない。</p>
+<p>跳躍、影踏みの回り込み、乱舞の飛び込みはテレポートとして扱われる。反テレポートの間、跳躍と影踏みは拍を使ったうえで防がれ、乱舞は隣の観客だけを狙う。</p>
+<p>拍の上限は舞台の広さで決まるので、観客に見られながら狭い通路で戦うと拍が溜まらない。広い場所へ出るか、舞台づくりで壁を崩して舞台を広げる。重い防具は上限をさらに半分にする。</p>
+<p>拍 5 以上で自分の光源が広がるので、暗がりに隠れる戦い方には向かない。技能面の一般的な解析は <a href="Analysis-Skills.html">技能</a> を参照。</p>
 <h2>基礎スペック</h2>
 <div class="tablewrap"><table class="sortable">
 <thead>
@@ -912,7 +1208,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/player-info/class-info.cpp</code>, <code>lib/edit/ClassSkillDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/birth/birth-explanations-table.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-24 04:21 UTC · hengband <code>6eb7c9624b</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-24 04:26 UTC · hengband <code>6eb7c9624b</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
