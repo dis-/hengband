@@ -2071,9 +2071,63 @@
 <p>赤魔道師は 2 冊目までしか使えないので、暗黒のオーラは使えない。</p>
 <h3>闇の掌握</h3>
 <ul>
-<li>決まっていること: 3 冊目の前半に置く。暗黒属性の極小の球で、威力は大きめ。基準 Lv25・25MP・難度 85。ダメージは Lv×5（Lv25 で 125、Lv50 で 250）。</li>
-<li>仮の値: 半径 0（狙った 1 マスだけに当たる）。</li>
-<li>補足: 球の扱いなので、ボルトと違って敵に反射されない。周りの配下を巻き込まない。</li>
+<li>決まっていること: 3 冊目の前半に置く。暗黒属性の極小の球で、威力は大きめ。基準 Lv25・25MP・難度 85。ダメージは Lv×5（Lv25 で 125、Lv50 で 250）。半径は 0（狙った 1 マスだけに当たる）。</li>
+<li>半径: 既存の呪文で「極小の球」「ごく小さな球」と説明されているものは、どれも半径 0 である。闇の掌握も同じにした。</li>
+</ul>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>呪文</th>
+<th>領域・巻</th>
+<th>基準 Lv</th>
+<th>MP</th>
+<th>難度</th>
+<th>ダメージ</th>
+<th>説明の表現</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>闇の掌握</td>
+<td>暗黒 3（案）</td>
+<td>25</td>
+<td>25</td>
+<td>85</td>
+<td>Lv×5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>呪殺弾</td>
+<td>暗黒 1</td>
+<td>2</td>
+<td>2</td>
+<td>25</td>
+<td>(3＋(Lv−1)/5)d4</td>
+<td>ごく小さな球</td>
+</tr>
+<tr>
+<td>力の拳</td>
+<td>カオス 1</td>
+<td>14</td>
+<td>9</td>
+<td>45</td>
+<td>(8＋(Lv−5)/4)d8</td>
+<td>ごく小さな分解の球</td>
+</tr>
+<tr>
+<td>深淵招来</td>
+<td>悪魔 4</td>
+<td>47</td>
+<td>90</td>
+<td>80</td>
+<td>300＋Lv×4（Lv50 で 500）</td>
+<td>非常に強力な極小の深淵の球</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>半径 0 の球の性質: 狙った 1 体にだけ当たる。球の扱いなので、ボルトと違って敵に反射されない。メイジ系の職業でも、ビームに変わることは無い。周りの配下（骨の召喚のスケルトンなど）を巻き込まない。</li>
+<li>半径 1 を見送った理由: 半径 1 にすると、隣のマスにも約半分のダメージが入る。単体向けという役割がぼやけ、隣で戦う配下も巻き込む。範囲の攻撃は、霊魂焼却と暗黒の嵐が受け持つ。</li>
 <li>他の領域の単体向けの攻撃・同じ時期の球との比較:</li>
 </ul>
 <div class="tablewrap"><table class="sortable">
@@ -3107,7 +3161,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-26 06:17 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-26 06:24 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
