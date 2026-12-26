@@ -141,12 +141,12 @@
 </aside><main class="content"><h1>暗黒領域の調整案（仮仕様）</h1>
 <p><a href="Analysis.html">← 解析 / Analysis</a></p>
 <blockquote>
-<p>⚠️ <strong>仮仕様（検討中）</strong>。本家への提案前の設計案で、呪文の名前・配置・数値のすべてが変わる可能性があります。実装はまだしていません。</p>
+<p>⚠️ <strong>仮仕様（案は一旦確定）</strong>。本家への提案前の設計案です。本家と相談する中で変わる可能性があります。実装はまだしていません。</p>
 </blockquote>
 <ul>
 <li>対象: 暗黒領域（<code>RealmType::DEATH</code>）の 32 呪文</li>
 <li>基準: 変愚蛮怒 develop の <code>lib/edit/SpellDefinitions.jsonc</code> と <code>src/realm/realm-death.cpp</code>（2026-12-21 時点）</li>
-<li>状態: 検討の途中。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点はすべて決まった。6 章の 9〜12 番は、案の弱い点として残している。</li>
+<li>状態: 案として一旦確定した（2026-12-26）。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点はすべて決まった。6 章の 9〜12 番は、案の弱い点と分かったうえで、そのままにしている。</li>
 </ul>
 <h2>1. 目的</h2>
 <p>現状の暗黒領域は、メイジ向けの領域としては完成度が高い。一方で、近接主体のキャラクターが持つ領域としては魅力に乏しい。この案は、近接主体のキャラクターが暗黒領域を選ぶ理由を作る。</p>
@@ -3417,7 +3417,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>6. 残っている論点</h2>
+<h2>6. 論点と決定</h2>
 <div class="tablewrap"><table class="sortable">
 <thead>
 <tr>
@@ -3470,22 +3470,22 @@
 <tr>
 <td>9</td>
 <td>序盤のメイジの守り</td>
-<td>黒い眠りと恐慌が無くなり、1 冊目で敵をしのぐ手段は、攻撃と吸血と、骨の召喚で作る壁になる</td>
+<td>そのままにする。黒い眠りと恐慌が無くなり、1 冊目で敵をしのぐ手段は、攻撃と吸血と、骨の召喚で作る壁になる</td>
 </tr>
 <tr>
 <td>10</td>
 <td>中盤の範囲攻撃</td>
-<td>殺戮雲を削ったので、生命のない敵をまとめて攻撃する手段は霊魂焼却（基準 Lv40）まで無い</td>
+<td>そのままにする。殺戮雲を削ったので、生命のない敵をまとめて攻撃する手段は霊魂焼却（基準 Lv40）まで無い</td>
 </tr>
 <tr>
 <td>11</td>
 <td>経験値の保護</td>
-<td>経験値復活を削り、不死者の衣は経験値保持を含まないので、失った経験値を取り戻す手段も、吸われるのを防ぐ手段も領域に無い</td>
+<td>そのままにする。経験値復活を削り、不死者の衣は経験値保持を含まないので、失った経験値を取り戻す手段も、吸われるのを防ぐ手段も領域に無い</td>
 </tr>
 <tr>
 <td>12</td>
 <td>序盤の感知</td>
-<td>無生命感知を 4 冊目の無生物感知に置き換えたので、3 冊目までで感知できるモンスターは邪悪なものだけになる。邪悪でない生命のないモンスターは 4 冊目まで感知できない</td>
+<td>そのままにする。無生命感知を 4 冊目の無生物感知に置き換えたので、3 冊目までで感知できるモンスターは邪悪なものだけになる。邪悪でない生命のないモンスターは 4 冊目まで感知できない</td>
 </tr>
 <tr>
 <td>13</td>
@@ -3737,7 +3737,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-26 12:44 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-26 12:52 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
