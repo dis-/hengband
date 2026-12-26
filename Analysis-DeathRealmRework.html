@@ -146,7 +146,7 @@
 <ul>
 <li>対象: 暗黒領域（<code>RealmType::DEATH</code>）の 32 呪文</li>
 <li>基準: 変愚蛮怒 develop の <code>lib/edit/SpellDefinitions.jsonc</code> と <code>src/realm/realm-death.cpp</code>（2026-12-21 時点）</li>
-<li>状態: 案として一旦確定した（2026-12-26）。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点はすべて決まった。6 章の 9〜12 番は、案の弱い点と分かったうえで、そのままにしている。</li>
+<li>状態: 案として一旦確定した（2026-12-26）。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点は決まった。6 章の 9〜12 番は、案の弱い点と分かったうえで、そのままにしている。最後に、難度を調整する（6 章の 17 番）。</li>
 </ul>
 <h2>1. 目的</h2>
 <p>現状の暗黒領域は、メイジ向けの領域としては完成度が高い。一方で、近接主体のキャラクターが持つ領域としては魅力に乏しい。この案は、近接主体のキャラクターが暗黒領域を選ぶ理由を作る。</p>
@@ -3417,6 +3417,203 @@
 </tr>
 </tbody>
 </table></div>
+<h3>難度の比較（ほかの領域と）</h3>
+<p>暗黒は、強力だが難度が高い領域として作る。次の表は、領域ごとの難度の平均である（32 呪文の基準の値。全体の平均が高い順）。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>領域</th>
+<th>全体の平均</th>
+<th>1 冊目</th>
+<th>2 冊目</th>
+<th>3 冊目</th>
+<th>4 冊目</th>
+<th>難度 80 以上の数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破邪</td>
+<td>66.3</td>
+<td>42.2</td>
+<td>63.8</td>
+<td>75.6</td>
+<td>83.8</td>
+<td>13</td>
+</tr>
+<tr>
+<td><strong>暗黒（案）</strong></td>
+<td><strong>65.9</strong></td>
+<td><strong>33.1</strong></td>
+<td><strong>66.9</strong></td>
+<td><strong>80.0</strong></td>
+<td><strong>83.8</strong></td>
+<td><strong>17</strong></td>
+</tr>
+<tr>
+<td>匠</td>
+<td>62.8</td>
+<td>31.9</td>
+<td>63.8</td>
+<td>73.1</td>
+<td>82.5</td>
+<td>11</td>
+</tr>
+<tr>
+<td>悪魔</td>
+<td>62.4</td>
+<td>32.8</td>
+<td>65.0</td>
+<td>67.5</td>
+<td>84.4</td>
+<td>14</td>
+</tr>
+<tr>
+<td>カオス</td>
+<td>62.0</td>
+<td>34.0</td>
+<td>55.0</td>
+<td>78.1</td>
+<td>80.8</td>
+<td>15</td>
+</tr>
+<tr>
+<td>暗黒（現行）</td>
+<td>61.8</td>
+<td>33.4</td>
+<td>61.9</td>
+<td>66.9</td>
+<td>85.0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>自然</td>
+<td>61.3</td>
+<td>36.6</td>
+<td>52.5</td>
+<td>78.1</td>
+<td>78.1</td>
+<td>11</td>
+</tr>
+<tr>
+<td>仙術</td>
+<td>59.8</td>
+<td>34.0</td>
+<td>67.5</td>
+<td>66.9</td>
+<td>70.6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>生命</td>
+<td>57.8</td>
+<td>36.9</td>
+<td>53.1</td>
+<td>68.8</td>
+<td>72.5</td>
+<td>9</td>
+</tr>
+<tr>
+<td>秘術</td>
+<td>52.4</td>
+<td>33.6</td>
+<td>50.0</td>
+<td>54.1</td>
+<td>72.0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>トランプ</td>
+<td>38.2</td>
+<td>29.6</td>
+<td>37.5</td>
+<td>42.5</td>
+<td>43.1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>全体: 案の平均は 65.9 で、現行の 61.8 から 4.1 上がる。10 領域の中の順位は、現行の 6 番目から 2 番目に上がる。いちばん高い破邪（66.3）との差は 0.4 で、ほぼ並ぶ。難度 80 以上の呪文は 17 個で、どの領域より多い。</li>
+<li>巻ごと: 3 冊目（80.0）は、どの領域より高い。2 冊目（66.9）は仙術（67.5）に次ぐ 2 番目である。4 冊目（83.8）は破邪と並ぶ 2 番目で、悪魔（84.4）より低い。現行（85.0）からは 1.2 下がる。1 冊目（33.1）は 7 番目で、低い側である。</li>
+<li>評価: 全体では高い側にできている。ただし、頭一つ抜けてはいない。高いのは補助の呪文と 3 冊目以降で、1 冊目と攻撃呪文は、ほかの領域と同じか低い。</li>
+</ul>
+<p>次の表は、基準 Lv が近い（±3 の）ほかの領域の呪文の平均より、難度が 9 以上低い呪文である。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>呪文</th>
+<th>巻</th>
+<th>基準 Lv</th>
+<th>難度</th>
+<th>近い Lv のほかの領域の平均</th>
+<th>差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急速回復</td>
+<td>1</td>
+<td>7</td>
+<td>30</td>
+<td>43</td>
+<td>−13</td>
+</tr>
+<tr>
+<td>吸血</td>
+<td>1</td>
+<td>9</td>
+<td>30</td>
+<td>47</td>
+<td>−17</td>
+</tr>
+<tr>
+<td>骨の召喚</td>
+<td>1</td>
+<td>10</td>
+<td>35</td>
+<td>48</td>
+<td>−13</td>
+</tr>
+<tr>
+<td>エントロピーの球</td>
+<td>2</td>
+<td>12</td>
+<td>40</td>
+<td>51</td>
+<td>−11</td>
+</tr>
+<tr>
+<td>暗黒の矢</td>
+<td>2</td>
+<td>15</td>
+<td>40</td>
+<td>52</td>
+<td>−12</td>
+</tr>
+<tr>
+<td>吸血の矢</td>
+<td>2</td>
+<td>21</td>
+<td>50</td>
+<td>59</td>
+<td>−9</td>
+</tr>
+<tr>
+<td>生命吸収</td>
+<td>3</td>
+<td>36</td>
+<td>60</td>
+<td>73</td>
+<td>−13</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>低い呪文: 7 つのうち 5 つが攻撃呪文である。エントロピーの球と生命吸収は、現行の値のままである。難度を上げるなら、この 7 つが候補になる。</li>
+<li>目安: この 7 つを 10 ずつ上げると、全体の平均は 68.1 になり、破邪を 1.8 上回る。1 冊目は 36.9（生命と並ぶ 2 番目）、2 冊目は 70.6（1 番目）になる。</li>
+<li>逆に高い呪文: 悪霊召喚（基準 Lv10・難度 80）、死者召喚（25・95）、死者の秘伝（30・95）、不死者の衣（18・80）、闇の掌握（25・85）、暗黒のオーラ（20・80）は、近い Lv の呪文の平均より 20 以上高い。</li>
+</ul>
 <h2>6. 論点と決定</h2>
 <div class="tablewrap"><table class="sortable">
 <thead>
@@ -3506,6 +3703,11 @@
 <td>16</td>
 <td>盗賊とレンジャーが習得できない呪文</td>
 <td>決まった。盗賊は、4 冊目の終盤の攻撃呪文を習得できない（死の光線は習得できる）。一覧は、反魂の術・抹殺・周辺抹殺・暗黒の嵐・死の息吹・地獄の劫火の 6 つ。死の言魂は習得できるようになる。レンジャーは、抹殺・周辺抹殺・暗黒の嵐・死の息吹・地獄の劫火・幽体化の 6 つ（7 章）</td>
+</tr>
+<tr>
+<td>17</td>
+<td>難度の水準</td>
+<td>調整する。暗黒は、強力だが難度が高い領域として作る。案の平均は 65.9 で、破邪（66.3）と並ぶ 2 番目である。1 冊目と攻撃呪文が低い（5 章の「難度の比較」）</td>
 </tr>
 </tbody>
 </table></div>
@@ -3737,7 +3939,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-26 12:52 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-26 12:57 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
