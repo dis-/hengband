@@ -141,12 +141,12 @@
 </aside><main class="content"><h1>暗黒領域の調整案（仮仕様）</h1>
 <p><a href="Analysis.html">← 解析 / Analysis</a></p>
 <blockquote>
-<p>⚠️ <strong>仮仕様（案は一旦確定）</strong>。本家に提案中の設計案です（<a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a>）。本家と相談する中で変わる可能性があります。実装は、本家への PR に分けて進めています。4 段の PR（#6389、#6393、#6395、#6396）は、本家の develop に入りました。死の光線の抵抗の判定の変更（#6398）も、本家の develop に入りました。モンスター消滅・抹殺・周辺抹殺の威力の変更は、<a href="https://github.com/hengband/hengband/pull/6399">hengband/hengband#6399</a> に出しています。</p>
+<p>⚠️ <strong>設計案（実装は本家に入り、一旦完了）</strong>。本家に提案した設計案です（<a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a>。2026-12-29 に閉じました）。実装は、本家への 6 本の PR に分けました。4 段の PR（#6389、#6393、#6395、#6396）、死の光線の抵抗の判定の変更（#6398）、モンスター消滅・抹殺・周辺抹殺の威力の変更（<a href="https://github.com/hengband/hengband/pull/6399">hengband/hengband#6399</a>）は、6 本とも本家の develop に入りました。</p>
 </blockquote>
 <ul>
 <li>対象: 暗黒領域（<code>RealmType::DEATH</code>）の 32 呪文</li>
 <li>基準: 変愚蛮怒 develop の <code>lib/edit/SpellDefinitions.jsonc</code> と <code>src/realm/realm-death.cpp</code>（2026-12-21 時点）</li>
-<li>状態: 案として一旦確定した（2026-12-26）。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点は決まった。6 章の 9〜12 番は、案の弱い点と分かったうえで、そのままにしている。難度も、ほかの領域と比べて調整し、一旦確定した（2026-12-27。6 章の 17 番）。呪文失敗のペナルティを巻ごとに重くする案も確定した（2026-12-27。6 章の 18 番）。死の光線の抵抗の判定を変える案を足した（2026-12-29。6 章の 19 番）。モンスター消滅・抹殺・周辺抹殺の威力を、暗黒領域が得意な職業で 2 倍にする案を足した（2026-12-29。6 章の 20 番）。本家の Issue <a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a> に出して、相談している。</li>
+<li>状態: 案として一旦確定した（2026-12-26）。32 個の枠すべてに呪文が入り、空きは無い。呪文の値と、6 章の論点は決まった。6 章の 9〜12 番は、案の弱い点と分かったうえで、そのままにしている。難度も、ほかの領域と比べて調整し、一旦確定した（2026-12-27。6 章の 17 番）。呪文失敗のペナルティを巻ごとに重くする案も確定した（2026-12-27。6 章の 18 番）。死の光線の抵抗の判定を変える案を足した（2026-12-29。6 章の 19 番）。モンスター消滅・抹殺・周辺抹殺の威力を、暗黒領域が得意な職業で 2 倍にする案を足した（2026-12-29。6 章の 20 番）。本家の Issue <a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a> に出した。実装は 6 本の PR に分け、6 本とも本家の develop に入った。Issue は閉じて、一旦完了とした（2026-12-29）。</li>
 </ul>
 <h2>1. 目的</h2>
 <p>現状の暗黒領域は、メイジ向けの領域としては完成度が高い。一方で、近接主体のキャラクターが持つ領域としては魅力に乏しい。この案は、近接主体のキャラクターが暗黒領域を選ぶ理由を作る。</p>
@@ -2974,7 +2974,7 @@
 <li>確率の変わり方: モンスターのレベルが元の威力以下なら、抵抗される確率は半分になる。</li>
 <li>ほかの出どころとの比較: 抹殺の巻物と周辺抹殺の巻物は 300、モンスター消滅の魔法棒は 250、抹殺の杖と、抹殺・周辺抹殺の発動は 200 である。Lv50 の術者の威力は、現行の 100 から、杖・発動と同じ 200 になる。</li>
 <li>変えないもの: 元素使いのモンスター消滅（Lv＋50）、巻物・杖・魔法棒・発動、魔道具術師が取り込んだ杖と魔法棒、鏡使いの封魔結界、カオスパトロンの報酬で起きる抹殺と周辺抹殺。暗黒領域の悪霊召喚と、カオス領域のワンダーが、出目によって起こす抹殺（Lv＋50）も変えない。</li>
-<li>実装: <a href="https://github.com/hengband/hengband/pull/6399">hengband/hengband#6399</a> に出している。</li>
+<li>実装: <a href="https://github.com/hengband/hengband/pull/6399">hengband/hengband#6399</a> で、本家の develop に入った。</li>
 </ul>
 <h3>無生物感知</h3>
 <ul>
@@ -4216,12 +4216,12 @@
 <li><strong>呪文失敗のペナルティ。</strong> 魔法のコマンドの失敗時の処理にある、暗黒の分岐を書き換える。恐怖・混乱・経験値の減少・能力値の低下は既存の処理で、新しい効果は要らない。</li>
 <li><strong>死の光線の抵抗の判定。</strong> モンスターへの効果の処理にある、死の光線の属性の判定を書き換える。同じ属性を使う呪殺弾の特殊効果と、割れた死の薬も、同じ式になる。</li>
 <li><strong>抹殺の系統の威力。</strong> 職業ごとの領域の得意さの段階は、読み込みのときに習得 Lv・MP・難度を求めるのに使うだけで、実行時には残っていない。段階を保存して、呪文の効果から読めるようにする。</li>
-<li><strong>バランスの変更である。</strong> 特に暗黒の嵐の強化は、近接向けの調整という出発点から外れるメイジ側の強化なので、本家の Issue <a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a> で相談する。</li>
+<li><strong>バランスの変更である。</strong> 特に暗黒の嵐の強化は、近接向けの調整という出発点から外れるメイジ側の強化なので、本家の Issue <a href="https://github.com/hengband/hengband/issues/6387">hengband/hengband#6387</a> の「相談したい点」に書いた。</li>
 </ul>
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/SpellDefinitions.jsonc</code>, <code>lib/edit/ClassMagicDefinitions.jsonc</code>, <code>src/realm/realm-death.cpp</code>, <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-12-28 23:24 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 04:32 UTC · hengband <code>850059b4b6</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
