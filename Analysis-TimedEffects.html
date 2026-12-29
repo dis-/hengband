@@ -250,7 +250,7 @@
 <tbody>
 <tr>
 <td>無敵化</td>
-<td>invuln</td>
+<td><code>effects()-&gt;invulnerability()</code></td>
 <td>一時的に無敵になる</td>
 </tr>
 <tr>
@@ -320,6 +320,11 @@
 <td>一時的に急速回復の能力を得る</td>
 </tr>
 <tr>
+<td>時限暗視</td>
+<td>tim_night_sight</td>
+<td>光源なしでも周囲が見える（暗黒領域「不死者の目」）。忍者と吸血鬼（種族・変身）は常に持つ</td>
+</tr>
+<tr>
 <td>一時反射</td>
 <td>tim_reflect</td>
 <td>飛び道具を反射する</td>
@@ -354,6 +359,11 @@
 <td>聖なるオーラ</td>
 <td>tim_sh_holy</td>
 <td>聖なる防御オーラ</td>
+</tr>
+<tr>
+<td>暗黒のオーラ</td>
+<td>tim_sh_dark</td>
+<td>打撃してきたモンスターに <code>(2 + レベル/10)d6</code> の暗黒ダメージを返す。暗黒耐性を持つ相手には効かない</td>
 </tr>
 <tr>
 <td>目には目を</td>
@@ -428,6 +438,11 @@
 <td>tim_res_time</td>
 <td>時間逆転</td>
 </tr>
+<tr>
+<td>エルドリッチホラー耐性</td>
+<td>tim_res_horror</td>
+<td>狂気。姿を見たときは <code>25 + レベル</code>%、悪夢では <code>10 + レベル</code>% の確率で無効にする（アンデッドの種族と同じ確率で、重ならない）</td>
+</tr>
 </tbody>
 </table></div>
 <ul>
@@ -455,6 +470,11 @@
 <td>魔法に対する防御が向上する</td>
 </tr>
 <tr>
+<td>死神の手</td>
+<td>tim_reaper_hand</td>
+<td>生命のあるモンスターへの打撃と投擲の倍率が最低 1.5 倍（Lv45 以上は 2 倍）になり、打撃でHPを吸収する</td>
+</tr>
+<tr>
 <td>オクレ兄さん</td>
 <td>tsuyoshi</td>
 <td>最大HPが上昇する強化状態。解除時には反動でSTR・CONが減少し、HPが急減する</td>
@@ -467,13 +487,13 @@
 <h2>内部処理に関する補足</h2>
 <ul>
 <li>効果の付与は主に <code>src/status/buff-setter.cpp</code>（加速・肌石化・魔法の鎧・祝福・ヒーロー・狂戦士化・幽体化・変身・オクレ兄さん）、<code>src/status/sight-setter.cpp</code>（テレパシー・透明視認・赤外線視力）、<code>src/status/element-resistance.cpp</code>（各種属性耐性）で行われます。</li>
-<li>加速・減速・盲目・麻痺・混乱・恐怖・幻覚・毒・切り傷・朦朧・対邪悪結界は、専用クラスとして <code>src/timed-effect/</code> 以下に分離管理されています（例: <code>PlayerAcceleration</code>、<code>PlayerProtection</code>）。これらは負値を受け付けず、<code>set(0)</code> で解除されます。</li>
+<li>加速・減速・盲目・麻痺・混乱・恐怖・幻覚・毒・切り傷・朦朧・対邪悪結界・無敵化は、専用クラスとして <code>src/timed-effect/</code> 以下に分離管理されています（例: <code>PlayerAcceleration</code>、<code>PlayerProtection</code>）。これらは負値を受け付けず、<code>set(0)</code> で解除されます。</li>
 <li>加速・ヒーロー・祝福・隠密・テレパシーなどは、対応する吟遊詩人の「歌」を歌っている間も同等の効果として判定されるため（例: <code>is_fast</code>、<code>is_hero</code>、<code>is_blessed</code>）、一時効果の残りターンが 0 になっても歌の継続中は効果が持続します。</li>
 </ul>
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/status/buff-setter.cpp</code> ほか）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

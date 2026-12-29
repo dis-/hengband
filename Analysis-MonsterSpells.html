@@ -231,8 +231,13 @@
 <td>150</td>
 </tr>
 <tr>
-<td>遅鈍 / 重力 (BR_INER/GRAV)</td>
+<td>遅鈍 (BR_INER)</td>
 <td>HP/6</td>
+<td>200</td>
+</tr>
+<tr>
+<td>重力 (BR_GRAV)</td>
+<td>HP/3</td>
 <td>200</td>
 </tr>
 <tr>
@@ -485,7 +490,7 @@ BA_COLD (非powerful): dam = 10, dice = 1d(rlev*3/2)
 </tr>
 <tr>
 <td>魔力吸収 (DRAIN_MANA)</td>
-<td>dam=rlev、1d(rlev)</td>
+<td>1 + 1d(rlev) / 2</td>
 </tr>
 </tbody>
 </table></div>
@@ -493,7 +498,7 @@ BA_COLD (非powerful): dam = 10, dice = 1d(rlev*3/2)
 <p>対プレイヤー時のみ、プレイヤーの現在HPに比例する特殊式（<code>monspell_damage()</code> に <code>player_ptr-&gt;chp</code> が渡される）。</p>
 <pre><code>mult = プレイヤー現在HP
 div  = 100
-dam  = 40 * (mult / div)   ダイス = 1d20
+dam  = 40 * mult / div   ダイス = 1d20
 </code></pre>
 <p>つまり基本部分はおおよそプレイヤー現在HPの40%、加えて 1d20 相当（<code>* mult / div</code> を経由）が乗る。対モンスター時は式を用いずダミー値20が使われる。</p>
 <hr>
@@ -541,7 +546,7 @@ dam  = 40 * (mult / div)   ダイス = 1d20
 <td><code>monspell_bluemage_damage()</code></td>
 <td>プレイヤー現在HP(<code>chp</code>)</td>
 <td>プレイヤーレベル×2、powerful=false</td>
-<td>青魔法</td>
+<td>青魔法（魔力吸収だけは別の式で、プレイヤーレベル + 1d(プレイヤーレベル)）</td>
 </tr>
 </tbody>
 </table></div>
@@ -549,7 +554,7 @@ dam  = 40 * (mult / div)   ダイス = 1d20
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/mspell/mspell-damage-calculator.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

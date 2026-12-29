@@ -244,11 +244,6 @@
 <td>ゲーム属性変更のサブメニューを開く</td>
 </tr>
 <tr>
-<td>H</td>
-<td>モンスターの群れ生成</td>
-<td>モンスターの大群を召喚する</td>
-</tr>
-<tr>
 <td>i</td>
 <td>鑑定</td>
 <td>アイテムを鑑定する</td>
@@ -270,23 +265,13 @@
 </tr>
 <tr>
 <td>m</td>
+<td>モンスター設定コマンドメニュー</td>
+<td>モンスター関連のサブメニューを開く</td>
+</tr>
+<tr>
+<td>M</td>
 <td>魔法の地図</td>
 <td>フロアの地図を表示する</td>
-</tr>
-<tr>
-<td>n</td>
-<td>指定モンスター生成</td>
-<td>引数のモンスターIDのモンスターを生成する</td>
-</tr>
-<tr>
-<td>N</td>
-<td>指定モンスターをペット生成</td>
-<td>引数のモンスターIDのモンスターをペットとして生成する</td>
-</tr>
-<tr>
-<td>Ctrl+N</td>
-<td>指定モンスターをクローン生成</td>
-<td>引数のモンスターIDのモンスターをクローンとして生成する</td>
 </tr>
 <tr>
 <td>o</td>
@@ -312,16 +297,6 @@
 <td>r</td>
 <td>カオスパトロンの報酬</td>
 <td>現在のカオスパトロンから報酬を得る</td>
-</tr>
-<tr>
-<td>s</td>
-<td>フロア相当のモンスター生成</td>
-<td>フロアの深さに応じたモンスターを（引数の数だけ）生成する</td>
-</tr>
-<tr>
-<td>S</td>
-<td>フロア相当のモンスター召喚</td>
-<td>フロアの深さに応じたモンスターを（引数の数だけ）召喚する</td>
 </tr>
 <tr>
 <td>t</td>
@@ -428,6 +403,95 @@
 </tr>
 </tbody>
 </table></div>
+<h2>モンスター設定サブメニュー（m）</h2>
+<p>デバッグコマンド <code>m</code> で開くモンスター関連のサブメニューです。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>キー</th>
+<th>機能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a / A</td>
+<td>睡眠を付与 / 解除</td>
+<td>方向かターゲットで選んだ、視界内のモンスター1体に効果を付ける（大文字は解除）</td>
+</tr>
+<tr>
+<td>b / B</td>
+<td>加速を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>c / C</td>
+<td>減速を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>d / D</td>
+<td>朦朧を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>e / E</td>
+<td>混乱を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>f / F</td>
+<td>恐怖を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>g / G</td>
+<td>無敵を付与 / 解除</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>h</td>
+<td>モンスターの群れ生成</td>
+<td>モンスターの大群を召喚する</td>
+</tr>
+<tr>
+<td>i</td>
+<td>指定モンスター生成</td>
+<td>引数のモンスターIDのモンスターを生成する</td>
+</tr>
+<tr>
+<td>j</td>
+<td>指定モンスターをペットとして生成</td>
+<td>引数のモンスターIDのモンスターをペットとして生成する</td>
+</tr>
+<tr>
+<td>k</td>
+<td>指定モンスターをクローンとして生成</td>
+<td>引数のモンスターIDのモンスターをクローンとして生成する</td>
+</tr>
+<tr>
+<td>l</td>
+<td>フロア相当のモンスター生成</td>
+<td>フロアの深さに応じたモンスターを（引数の数だけ）生成する</td>
+</tr>
+<tr>
+<td>L</td>
+<td>フロア相当のモンスター召喚</td>
+<td>フロアの深さに応じたモンスターを（引数の数だけ）召喚する</td>
+</tr>
+<tr>
+<td>m</td>
+<td>フロア相当のユニーク生成</td>
+<td>標準階層までの、出現できるユニークを生成する</td>
+</tr>
+<tr>
+<td>M</td>
+<td>フロア相当のユニーク召喚</td>
+<td>標準階層+5までの、出現できるユニークを召喚する</td>
+</tr>
+</tbody>
+</table></div>
+<p>時限効果の付与ではターン数を入力します（空欄は100）。モンスターの耐性は考慮しません。</p>
 <h2>アイテム設定サブメニュー（I）</h2>
 <p>デバッグコマンド <code>I</code> で開くアイテム関連のサブメニューです。ドロップ系コマンドは引数で個数を指定できます。</p>
 <div class="tablewrap"><table class="sortable">
@@ -572,7 +636,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/wizard/</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

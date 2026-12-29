@@ -156,27 +156,77 @@
 <pre><code>発動判定: randint1(100) &lt; spell_id
 </code></pre>
 <p><code>spell_id</code> は魔法書内の呪文位置に応じた 0 始まりの通し番号で、番号が大きい（＝高位）呪文ほど逆流が発動しやすくなります。呪文番号 0 の呪文では <code>randint1(100) &lt; 0</code> が成立しないため、この逆流は発生しません。</p>
-<p>発動判定を満たした場合、以下の 2 通りに分岐します。<code>sval</code> は暗黒の魔法書の巻数（0 始まり）です。</p>
+<p>発動判定を満たすと <code>DeathSpellBacklash::inflict()</code>（<code>src/spell-realm/death-spell-backlash.cpp</code>）が呼ばれます。害は巻が進むほど重くなります。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>害</th>
+<th>1冊目</th>
+<th>2冊目</th>
+<th>3冊目</th>
+<th>4冊目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正気喪失（起きたらほかの害は受けない）</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>HP減少</td>
+<td>1d6</td>
+<td>2d6</td>
+<td>3d6</td>
+<td>4d6</td>
+</tr>
+<tr>
+<td>恐怖（4+1d4 ターン）</td>
+<td>受ける</td>
+<td>受ける</td>
+<td>受ける</td>
+<td>受ける</td>
+</tr>
+<tr>
+<td>混乱（4+1d4 ターン）</td>
+<td>—</td>
+<td>受ける</td>
+<td>受ける</td>
+<td>受ける</td>
+</tr>
+<tr>
+<td>経験値喪失（<code>spell_id * 250</code>）</td>
+<td>—</td>
+<td>1/6</td>
+<td>1/3</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>耐久力低下</td>
+<td>—</td>
+<td>—</td>
+<td>1/6</td>
+<td>1/6</td>
+</tr>
+</tbody>
+</table></div>
 <h3>(A) 4冊目の魔法書 かつ 1/2 の確率: 正気喪失</h3>
-<pre><code>条件: sval == 3 かつ one_in_(2)
-効果: sanity_blast(必要領域魔法版) が発動
-</code></pre>
-<p><code>sval == 3</code>（4 冊目の暗黒の魔法書）の呪文で逆流が発動し、さらに 1/2 の確率を引いたとき、<code>sanity_blast</code>（<code>src/player/eldritch-horror.cpp</code>）が「暗黒領域魔法の詠唱失敗による」モードで呼ばれます。このとき「ネクロノミコンを読んで正気を失った！」というメッセージが表示され、以下の判定に進みます。</p>
+<p>4 冊目の呪文で逆流が発動し、さらに 1/2 の確率を引くと、<code>sanity_blast</code>（<code>src/player/eldritch-horror.cpp</code>）が「暗黒領域魔法の詠唱失敗による」モードで呼ばれます。このとき「ネクロノミコンを読んで正気を失った！」というメッセージが表示され、以下の判定に進みます。</p>
 <pre><code>判定強度 power = 100
 セーヴィングスロー: 5回連続で (プレイヤーの技能 skill_sav - power) の判定に全て成功すれば無効化
 </code></pre>
-<p>5 回の判定に一度でも失敗すると、<code>randint1(22)</code> による乱数で選ばれた正気喪失の効果（低能・臆病といった突然変異の付与、記憶喪失、能力値低下など）のいずれかが発生します（具体的にどの効果になるかは <code>sanity_blast</code> 内の分岐で決まります）。</p>
-<h3>(B) それ以外: HP減少（暗黒魔法の逆流）</h3>
-<p>上記 (A) の条件を満たさない場合（4 冊目以外の魔法書、または 4 冊目でも 1/2 を外した場合）は、HP へのダメージが発生します。</p>
-<pre><code>メッセージ: 「痛い！」
-ダメージ: (sval + 1)d6  （原因表記: 「暗黒魔法の逆流」）
-</code></pre>
-<p>すなわちダイス <code>Dice::roll(sval + 1, 6)</code> により、<code>sval + 1</code> 個の 6 面ダイスの合計値だけ HP が減少します。巻数（<code>sval</code>）が大きい魔法書ほどダメージが大きくなります。ダメージ種別は <code>DAMAGE_LOSELIFE</code> です。</p>
-<p>さらに、このダメージ発生時には経験値喪失の追加判定があります。</p>
-<pre><code>条件: spell_id &gt; 15 かつ one_in_(6) かつ プレイヤーが経験値保持(hold_exp)を持たない
-効果: 経験値を spell_id * 250 だけ喪失
-</code></pre>
-<p><code>spell_id</code> が 15 より大きい（＝より高位の）呪文で、1/6 の確率を引き、かつ経験値保持能力を持たない場合に限り、<code>spell_id * 250</code> の経験値を失います。</p>
+<p>5 回の判定に一度でも失敗すると、<code>randint1(22)</code> による乱数で選ばれた正気喪失の効果（低能・臆病といった突然変異の付与、記憶喪失、能力値低下など）のいずれかが発生します。</p>
+<h3>(B) それ以外: 逆流の害</h3>
+<p>「痛い！」と表示され、次の順に害を受けます。</p>
+<ol>
+<li><strong>HP減少</strong>: 巻の番号と同じ個数の d6（原因表記「暗黒魔法の逆流」）。ダメージ種別は <code>DAMAGE_LOSELIFE</code> です。これで死亡した場合、以降の処理はありません。</li>
+<li><strong>恐怖</strong>: 4+1d4 ターン。恐怖耐性があれば受けません。</li>
+<li><strong>混乱</strong>（2 冊目から）: 4+1d4 ターン。混乱耐性があれば受けません。</li>
+<li><strong>経験値喪失</strong>（2 冊目から）: 2 冊目は 1/6、3 冊目からは 1/3 の確率で <code>spell_id * 250</code> を失います。経験値保持があれば失いません。</li>
+<li><strong>耐久力低下</strong>（3 冊目から）: 1/6 の確率で耐久力が下がります。維持があれば下がりません（悪夢モードでは維持していても下がることがあります）。</li>
+</ol>
 <h2>失敗判定に関するその他の徳変化</h2>
 <p>上記処理の最後に、失敗率に関連した徳判定が行われます。</p>
 <pre><code>randint1(100) &gt;= chance ならば
@@ -188,19 +238,15 @@
 <li>呪文個別の失敗時副作用: なし（<code>do_death_spell</code> は FAIL 分岐を持たない）</li>
 <li>逆流の発動判定: <code>randint1(100) &lt; spell_id</code>
 <ul>
-<li>4冊目(<code>sval == 3</code>) かつ <code>one_in_(2)</code>: 正気喪失（<code>sanity_blast</code>、判定強度 power = 100、5回セーヴ）</li>
-<li>それ以外: HP減少 <code>(sval + 1)d6</code>（種別 DAMAGE_LOSELIFE、原因「暗黒魔法の逆流」）
-<ul>
-<li>加えて <code>spell_id &gt; 15</code> かつ <code>one_in_(6)</code> かつ 経験値保持なし で <code>spell_id * 250</code> の経験値喪失</li>
-</ul>
-</li>
+<li>4冊目 かつ <code>one_in_(2)</code>: 正気喪失（<code>sanity_blast</code>、判定強度 power = 100、5回セーヴ）</li>
+<li>それ以外: HP減少 <code>(巻の番号)d6</code> と恐怖。2冊目から混乱と経験値喪失、3冊目から耐久力低下が加わる</li>
 </ul>
 </li>
 </ul>
 <hr>
 <blockquote>
-<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/cmd-action/cmd-spell.cpp</code>, <code>src/realm/realm-death.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/cmd-action/cmd-spell.cpp</code>, <code>src/spell-realm/death-spell-backlash.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

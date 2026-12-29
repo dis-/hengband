@@ -184,7 +184,7 @@
 <h2>達成条件 / Objective</h2>
 <p>指定の <strong>アーティファクトを発見</strong> すると達成。</p>
 <h2>対象アーティファクト候補 / Target artifact candidates</h2>
-<p>このクエストは下記 <strong>25 種</strong> のうち、まだ生成されていない1つがランダムに対象アーティファクトとして選ばれる（<code>parse_qtw_QR</code>、<code>src/floor/fixed-map-generator.cpp</code>）。すべて生成済みの場合は「全滅」クエストに変化する。</p>
+<p>このクエストは下記 <strong>25 種</strong> のうち、まだ生成されていない1つがランダムに対象アーティファクトとして選ばれる（<code>src/system/dungeon/quest-fixed-map.cpp</code>）。すべて生成済みの場合は「全滅」クエストに変化する。</p>
 <div class="tablewrap"><table class="sortable">
 <thead>
 <tr>
@@ -306,7 +306,7 @@
 </blockquote>
 <p><strong>失敗時</strong></p>
 <blockquote>
-<p>あの武器を見つけられなかったのですか？おそらく、モンスターどもが持っていって<br>しまったんでしょうな。とても残念です。アレはこの街から悪を一掃する<br>のにとても役に立ったでしょうに。</p>
+<p>あの武器を見つけられなかったのですか？おそらく、モンスターどもが持っていって<br>しまったんでしょうな。とても残念です。アレはこの街から悪を一掃する<br>のにとても役に立ったでしょうに。<br>なんてことだ…もう蔵を取り戻す術はないのか…？</p>
 </blockquote>
 <h2>出現モンスター / Monsters</h2>
 <div class="tablewrap"><table class="sortable">
@@ -323,24 +323,12 @@
 <td><code>4</code></td>
 <td>d（White）</td>
 <td><a href="Monster-549-mature-white-dragon.html">ホワイト・ドラゴン / Mature white dragon</a></td>
-<td>4</td>
+<td>3</td>
 </tr>
 <tr>
 <td><code>6</code></td>
 <td>d（Blue）</td>
 <td><a href="Monster-560-mature-blue-dragon.html">ブルー・ドラゴン / Mature blue dragon</a></td>
-<td>4</td>
-</tr>
-<tr>
-<td><code>m</code></td>
-<td>$（Light Blue）</td>
-<td><a href="Monster-239-creeping-mithril-coins.html">ミスリルのクリーピングコイン / Creeping mithril coins</a></td>
-<td>3</td>
-</tr>
-<tr>
-<td><code>w</code></td>
-<td>v（Blue）</td>
-<td><a href="Monster-355-water-vortex.html">ウォーター・ボルテックス / Water vortex</a></td>
 <td>3</td>
 </tr>
 <tr>
@@ -368,9 +356,9 @@
 <td>2</td>
 </tr>
 <tr>
-<td><code>M</code></td>
-<td>?（White）</td>
-<td><a href="Monster-352-scroll-mimic.html">ミミック(巻物) / Scroll mimic</a></td>
+<td><code>m</code></td>
+<td>$（Light Blue）</td>
+<td><a href="Monster-239-creeping-mithril-coins.html">ミスリルのクリーピングコイン / Creeping mithril coins</a></td>
 <td>2</td>
 </tr>
 <tr>
@@ -380,15 +368,15 @@
 <td>2</td>
 </tr>
 <tr>
-<td><code>c</code></td>
-<td>v（Light Gray）</td>
-<td><a href="Monster-358-cold-vortex.html">コールド・ボルテックス / Cold vortex</a></td>
+<td><code>w</code></td>
+<td>v（Blue）</td>
+<td><a href="Monster-355-water-vortex.html">ウォーター・ボルテックス / Water vortex</a></td>
 <td>2</td>
 </tr>
 <tr>
-<td><code>*</code></td>
-<td>*（Light Blue）</td>
-<td><a href="Monster-912-floating-orb.html">宙に浮かぶ宝珠 / Floating orb</a></td>
+<td><code>c</code></td>
+<td>v（Light Gray）</td>
+<td><a href="Monster-358-cold-vortex.html">コールド・ボルテックス / Cold vortex</a></td>
 <td>2</td>
 </tr>
 <tr>
@@ -428,6 +416,12 @@
 <td>2</td>
 </tr>
 <tr>
+<td><code>M</code></td>
+<td>?（White）</td>
+<td><a href="Monster-352-scroll-mimic.html">ミミック(巻物) / Scroll mimic</a></td>
+<td>1</td>
+</tr>
+<tr>
 <td><code>R</code></td>
 <td>#（Dark Gray）</td>
 <td><a href="Monster-426-roper.html">ローパー / Roper</a></td>
@@ -437,6 +431,12 @@
 <td><code>!</code></td>
 <td>?（Red）</td>
 <td><a href="Monster-557-raal-s-tome-of-destruction.html">ラアルの破壊集大成 / Raal's Tome of Destruction</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>*（Light Blue）</td>
+<td><a href="Monster-912-floating-orb.html">宙に浮かぶ宝珠 / Floating orb</a></td>
 <td>1</td>
 </tr>
 <tr>
@@ -473,11 +473,52 @@
 </table></div>
 <h2>地形・マップ / Map</h2>
 <p>初期位置と固定配置。記号の意味は下の凡例を参照。</p>
+<p>マップは 4 種類あり、そのうちの 1 つが使われる。下の図は 1 種類目で、違うのは次のマスだけである。</p>
+<div class="tablewrap"><table class="sortable">
+<thead>
+<tr>
+<th>マス</th>
+<th>1 種類目</th>
+<th>2 種類目</th>
+<th>3 種類目</th>
+<th>4 種類目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 行目 26 桁目</td>
+<td><code>a</code></td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+</tr>
+<tr>
+<td>18 行目 51 桁目</td>
+<td><code>b</code></td>
+<td><code>a</code></td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+</tr>
+<tr>
+<td>19 行目 2 桁目</td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+<td><code>a</code></td>
+<td><code>b</code></td>
+</tr>
+<tr>
+<td>35 行目 28 桁目</td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+<td><code>b</code></td>
+<td><code>a</code></td>
+</tr>
+</tbody>
+</table></div>
 <img src="images/quest-map-4.svg" alt="quest map">
 <details><summary>ASCIIマップ</summary>
 <pre><code>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXX.+b+a+b+..XXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXX.+b+b+b+..XXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXX$......5........XXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXX..v..........$..XXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXX........R.........XXXXXXXXXXXXXXXXX
@@ -493,9 +534,7 @@ XXXXX.....O..9.XXXXXXXXXX..XXXXXXXXXX7..6......XXXXX
 XX...%..4...9%....XXXXXXX..XXXXXXX....7......%..S.XX
 XX.d..%....9%...g.XXXXXXX..XXXXXXX.s...7....%.....XX
 X+.....%..9%.c....+XXXXX++++XXXXX+....w.7..%......+X
-Xb......%9%.......+D....+&lt;.+....D+..m....7%......6aX
 Xb......%9%.......+D....+&lt;.+....D+..m....7%......6bX
-Xa4.....M%........+D....+..+....D+.......%*.w.....bX
 Xb4.....M%........+D....+..+....D+.......%*.w.....bX
 X+......%9%.......+XXXXX++++XXXXX+......%7........+X
 XX.c...%..9%....g.XXXXXXX..XXXXXXX.s...%7.........XX
@@ -512,7 +551,6 @@ XXXXXXXXXXXXXXXXX^^.%@^......%%%%%.XXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXX.3.%..........%...XXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXX.............%..XXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXX...f...3...u....XXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXX.+b+b+a+..XXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXX.+b+b+b+..XXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 </code></pre>
@@ -591,8 +629,8 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 </table></div>
 <hr>
 <blockquote>
-<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/quests/*.txt</code>, <code>lib/edit/QuestPreferences.txt</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-09 08:50 UTC · hengband <code>fb8802bf02</code> · <code>tools/generate-wiki.mjs</code></p>
+<p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>lib/edit/quests/*.jsonc</code>, <code>lib/edit/QuestPreferences.jsonc</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
+生成 / Generated: 2026-12-29 10:26 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

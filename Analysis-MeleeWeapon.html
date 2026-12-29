@@ -356,6 +356,7 @@ sides = 武器のダイス面数(o_ptr-&gt;damage_dice.sides)
 </table></div>
 <p>弱点判定があるのは火炎（HURT_FIRE）と冷気（HURT_COLD）のみ。酸・電撃・毒は免疫でなければ一律2.5倍となる。</p>
 <p>なお、プレイヤーの一時的属性攻撃（<code>special_attack</code> の ATTACK_ACID/COLD/ELEC/FIRE/POIS）や、松明の隠しブランド、ルーンの武器（HEX_RUNESWORD＝SLAY_GOOD付与）、破邪の詠唱（悪魔・不死へのスレイ付与）も、ここで同じブランド/スレイとして扱われる。</p>
+<p>暗黒領域の「死神の手」（<code>tim_reaper_hand</code>）が有効な間は、生命のあるモンスターに対する倍率が最低 15（1.5倍）、Lv45 以上では最低 20（2.0倍）になる。ほかのスレイと同じく最大値だけが採用され、打撃ではHPの吸収も付く。</p>
 <h3>その他の倍率補正</h3>
 <p>同関数内で以下の追加補正が順に適用される。</p>
 <div class="tablewrap"><table class="sortable">
@@ -535,7 +536,7 @@ while one_in_(vorpal_chance):
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/player-attack/player-attack.cpp</code>, <code>src/combat/slaying.cpp</code> ほか）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

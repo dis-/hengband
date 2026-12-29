@@ -188,9 +188,10 @@
 <p><code>effect_monster_death_ray</code> による処理。</p>
 <p>生きていないモンスター（<code>has_living_flag()</code> が偽、すなわちアンデッド・悪魔・無生物など）に対しては、「には完全な耐性がある！」と表示されダメージ 0 となる（完全無効）。</p>
 <p>生きているモンスターに対しては、以下のいずれかを満たすと耐性判定に成功し、「には耐性がある！」と表示されダメージ 0 となる。</p>
-<pre><code>耐性成立 = (ユニークかつ 1d888 != 666)
-        または ((モンスターのレベル + 1d20) &gt; 1d(caster_lev/2 + 1d10) かつ 1d100 != 66)
+<pre><code>耐性成立 = (ユニークかつ 1/888 に外れる)
+        または (1d(モンスターのレベル * 2 + 20) &gt; 1d(術者のレベル) かつ 1/100 の貫通に外れる)
 </code></pre>
+<p>抵抗の出目は 1 から振るので、レベルの高いモンスターにも光線が効く可能性は残る。</p>
 <p>耐性が成立しなければ、そのままのダメージが通る。</p>
 <h2>プレイヤーへの効果</h2>
 <p><code>effect_player_death_ray</code> による処理。目が見えない場合「何か非常に冷たいもので攻撃された！」と表示される。ダメージは補正される。</p>
@@ -204,7 +205,7 @@
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/effect/attribute-types.h</code>, <code>src/effect/effect-player-switcher.cpp</code>, <code>src/effect/effect-monster-switcher.cpp</code>, <code>src/effect/effect-feature.cpp</code>, <code>src/effect/effect-item.cpp</code>, <code>src/term/gameterm.cpp</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>

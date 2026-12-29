@@ -215,14 +215,15 @@ if (爆発攻撃 explode) ダメージ = 0   // 爆発はダイスによる基�
 <li>ACが負の場合はこの式によりダメージが増加する。</li>
 </ul>
 <h3>SUPERHURT（痛恨の一撃）</h3>
-<p><code>SUPERHURT</code> 効果は以下の条件で「痛恨の一撃」となり、AC軽減を適用した上でダメージを2倍にする。</p>
+<p><code>SUPERHURT</code> 効果は以下の条件で「痛恨の一撃」となり、AC軽減後のダメージの2倍と、軽減前のダメージのうち大きいほうになる。</p>
 <pre><code>痛恨条件:
     ( randint1(rlev*2 + 300) &gt; (AC + 200)  または  one_in_(13) )
     かつ 幻影(multishadow)状態でない
-→ ダメージ -= ダメージ * min(AC,150) / 250
+→ 軽減後 = ダメージ - ダメージ * min(AC,150) / 250
+   ダメージ = max(ダメージ, 軽減後 * 2)
    「痛恨の一撃！」
-   ダメージ = max(ダメージ, ダメージ * 2)   // 実質2倍
 </code></pre>
+<p>AC が 125 を超えると「軽減後の2倍」が軽減前を下回るので、軽減前のダメージがそのまま入る。</p>
 <p>条件を満たさない場合は通常の <code>HURT</code> と同じ処理にフォールスルーする。</p>
 <h2>切り傷・朦朧の付与</h2>
 <p><code>describe_monster_attack_method()</code>（<code>monster-attack-describer.cpp</code>）で攻撃方法に応じて <code>do_cut</code>（切り傷）/ <code>do_stun</code>（朦朧）フラグが立つ（下の method 一覧を参照）。両方が立った場合は <code>select_cut_stun()</code> で 1/2 ずつどちらか一方を無効化する。</p>
@@ -632,7 +633,7 @@ if (爆発攻撃 explode) ダメージ = 0   // 爆発はダイスによる基�
 <td>SUPERHURT</td>
 <td>60</td>
 <td>物理</td>
-<td>AC軽減あり。条件付きで「痛恨の一撃」＝ダメージ2倍</td>
+<td>AC軽減あり。条件付きで「痛恨の一撃」＝軽減後の2倍（軽減前は下回らない）</td>
 </tr>
 <tr>
 <td>INERTIA</td>
@@ -684,7 +685,7 @@ if (爆発攻撃 explode) ダメージ = 0   // 爆発はダイスによる基�
 <hr>
 <blockquote>
 <p>🤖 この解説ページは <code>tools/generate-wiki.mjs</code> により生成されています（出典: <code>src/monster-attack/</code>）。<strong>手動で編集しないでください</strong> — 変更は次回の再生成で上書きされます。内容の修正は生成スクリプトを編集してください。
-生成 / Generated: 2026-07-08 10:57 UTC · hengband <code>6f8eeac1e4</code> · <code>tools/generate-wiki.mjs</code></p>
+生成 / Generated: 2026-12-29 10:24 UTC · hengband <code>98510d4161</code> · <code>tools/generate-wiki.mjs</code></p>
 </blockquote>
 </main></div>
 <script src="app.js"></script>
